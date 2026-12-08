@@ -29,6 +29,25 @@ restaurant.Name = "Yod Abyssinia Traditional";
 // restaurant.Id = 99; // Compile error CS8852: Init-only property 'Restaurant.Id' can only be assigned in an object initializer
 Console.WriteLine($"Renamed: {restaurant.DisplayName} (Id={restaurant.Id})");
 
+// Exercise 4: record vs class equality
+Console.WriteLine("\n=== Exercise 4: Record vs Class Equality ===");
+var customerRecord1 = new Customer("Abebe", "+251911223344");
+var customerRecord2 = new Customer("Abebe", "+251911223344");
+Console.WriteLine($"Record equality (==): {customerRecord1 == customerRecord2}");
+
+var customerClass1 = new CustomerClass("Abebe", "+251911223344");
+var customerClass2 = new CustomerClass("Abebe", "+251911223344");
+Console.WriteLine($"Class equality (==):  {customerClass1 == customerClass2}");
+// Records compare by value (their properties), whereas classes compare by reference (memory address) by default.
+
+record Customer(string Name, string PhoneNumber);
+
+class CustomerClass(string Name, string PhoneNumber)
+{
+    public string Name { get; } = Name;
+    public string PhoneNumber { get; } = PhoneNumber;
+}
+
 class Restaurant
 {
     public int Id { get; init; }
