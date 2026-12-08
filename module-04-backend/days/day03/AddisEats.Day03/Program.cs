@@ -88,6 +88,36 @@ var page3NewestFirst = orders
     .ToList();
 Console.WriteLine($"Page 3 (10/page, newest first): {string.Join(", ", page3NewestFirst.Select(o => $"#{o.Id}"))}");
 
+// Exercise 6: IDiscountPolicy interface and open/closed third policy
+Console.WriteLine("\n=== Exercise 6: IDiscountPolicy ===");
+decimal orderSubtotal = 1000m;
+PrintDiscountedTotal("Ten Percent Off", orderSubtotal, new TenPercentDiscountPolicy());
+PrintDiscountedTotal("50 ETB Off", orderSubtotal, new FiftyEtbOffDiscountPolicy());
+PrintDiscountedTotal("VIP 15% Off (3rd policy)", orderSubtotal, new VipFifteenPercentDiscountPolicy());
+
+static void PrintDiscountedTotal(string label, decimal amount, IDiscountPolicy policy) =>
+    Console.WriteLine($"{label,-26}: {amount:N2} -> {policy.Apply(amount):N2} ETB");
+
+interface IDiscountPolicy
+{
+    decimal Apply(decimal amount);
+}
+
+class TenPercentDiscountPolicy : IDiscountPolicy
+{
+    public decimal Apply(decimal amount) => amount * 0.90m;
+}
+
+class FiftyEtbOffDiscountPolicy : IDiscountPolicy
+{
+    public decimal Apply(decimal amount) => Math.Max(0m, amount - 50m);
+}
+
+class VipFifteenPercentDiscountPolicy : IDiscountPolicy
+{
+    public decimal Apply(decimal amount) => amount * 0.85m;
+}
+
 record Order(int Id, string CustomerName, string Area, decimal TotalEtb, DateTime CreatedAt);
 
 record Customer(string Name, string PhoneNumber);
