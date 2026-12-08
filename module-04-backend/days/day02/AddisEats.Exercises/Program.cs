@@ -39,3 +39,19 @@ decimal decimalDivision = (decimal)7 / 2;
 Console.WriteLine($"int division (7 / 2): {intDivision}");
 Console.WriteLine($"decimal division ((decimal)7 / 2): {decimalDivision}");
 // Use decimal for a delivery fee split three ways so fractional cents/birr are preserved accurately instead of being silently truncated.
+
+// Exercise 6: Value vs Reference Semantics
+Console.WriteLine("\n--- Exercise 6: Value vs Reference Semantics ---");
+
+// int is a value type: assigning originalQty to copiedQty copies the actual value, so changing copiedQty does not affect originalQty.
+int originalQty = 2;
+int copiedQty = originalQty;
+copiedQty = 5;
+Console.WriteLine($"originalQty: {originalQty}, copiedQty: {copiedQty}");
+
+// List<string> is a reference type: assigning originalCart to copiedCart copies the reference (pointer) to the same list in memory, so modifying copiedCart also mutates originalCart.
+List<string> originalCart = ["Doro Wat", "Injera"];
+List<string> copiedCart = originalCart;
+copiedCart.Add("Shiro");
+Console.WriteLine($"originalCart: [{string.Join(", ", originalCart)}]");
+Console.WriteLine($"copiedCart:   [{string.Join(", ", copiedCart)}]");
