@@ -40,6 +40,56 @@ var customerClass2 = new CustomerClass("Abebe", "+251911223344");
 Console.WriteLine($"Class equality (==):  {customerClass1 == customerClass2}");
 // Records compare by value (their properties), whereas classes compare by reference (memory address) by default.
 
+// Exercise 5: LINQ Chains on List<Order>
+Console.WriteLine("\n=== Exercise 5: LINQ Queries on List<Order> ===");
+var baseTime = new DateTime(2026, 12, 8, 12, 0, 0);
+List<Order> orders = Enumerable.Range(1, 25)
+    .Select(i => new Order(
+        Id: i,
+        CustomerName: i switch
+        {
+            <= 5 => "Zewdu",
+            <= 10 => "Abebe",
+            <= 15 => "Sara",
+            <= 20 => "Hanna",
+            _ => "Dawit"
+        },
+        Area: (i % 3) switch
+        {
+            0 => "Bole",
+            1 => "Kazanchis",
+            _ => "Piassa"
+        },
+        TotalEtb: 300m + (i * 45m),
+        CreatedAt: baseTime.AddMinutes(i * 10)))
+    .ToList();
+
+var boleOver500 = orders
+    .Where(o => o.Area == "Bole" && o.TotalEtb > 500m)
+    .ToList();
+Console.WriteLine($"Bole orders > 500 ETB ({boleOver500.Count}): {string.Join(", ", boleOver500.Select(o => $"#{o.Id} ({o.TotalEtb:N2})"))}");
+
+var sortedCustomers = orders
+    .Select(o => o.CustomerName)
+    .Distinct()
+    .OrderBy(name => name)
+    .ToList();
+Console.WriteLine($"Sorted customers: {string.Join(", ", sortedCustomers)}");
+
+decimal kazanchisRevenue = orders
+    .Where(o => o.Area == "Kazanchis")
+    .Sum(o => o.TotalEtb);
+Console.WriteLine($"Kazanchis total revenue: {kazanchisRevenue:N2} ETB");
+
+var page3NewestFirst = orders
+    .OrderByDescending(o => o.CreatedAt)
+    .Skip((3 - 1) * 10)
+    .Take(10)
+    .ToList();
+Console.WriteLine($"Page 3 (10/page, newest first): {string.Join(", ", page3NewestFirst.Select(o => $"#{o.Id}"))}");
+
+record Order(int Id, string CustomerName, string Area, decimal TotalEtb, DateTime CreatedAt);
+
 record Customer(string Name, string PhoneNumber);
 
 class CustomerClass(string Name, string PhoneNumber)
