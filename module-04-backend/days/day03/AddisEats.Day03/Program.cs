@@ -1,19 +1,10 @@
+using AddisEats.Catalog;
+
 // Exercise 1: DeliveryFee with switch expression and optional parameter
 Console.WriteLine("=== Exercise 1: DeliveryFee ===");
 Console.WriteLine($"Positional (Bole, true):   {DeliveryFee("Bole", true):N2} ETB");
 Console.WriteLine($"Named (isVip: false):      {DeliveryFee(area: "Kazanchis", isVip: false):N2} ETB");
 Console.WriteLine($"Default (Piassa):          {DeliveryFee("Piassa"):N2} ETB");
-
-static decimal DeliveryFee(string area, bool isVip = false) =>
-    isVip
-        ? 0m
-        : area.Trim().ToLowerInvariant() switch
-        {
-            "bole" => 60m,
-            "kazanchis" => 75m,
-            "piassa" => 90m,
-            _ => 100m
-        };
 
 // Exercise 2: Method Overloading & Return-Type Overload Error
 Console.WriteLine("\n=== Exercise 2: Describe Overloads ===");
@@ -100,6 +91,20 @@ Console.WriteLine("\n=== Exercise 7: Exception Handling & finally ===");
 RunAmountCheck(250m);
 RunAmountCheck(-10m);
 
+static decimal DeliveryFee(string area, bool isVip = false) =>
+    isVip
+        ? 0m
+        : area.Trim().ToLowerInvariant() switch
+        {
+            "bole" => 60m,
+            "kazanchis" => 75m,
+            "piassa" => 90m,
+            _ => 100m
+        };
+
+static void PrintDiscountedTotal(string label, decimal amount, IDiscountPolicy policy) =>
+    Console.WriteLine($"{label,-26}: {amount:N2} -> {policy.Apply(amount):N2} ETB");
+
 static void RunAmountCheck(decimal amount)
 {
     try
@@ -115,58 +120,6 @@ static void RunAmountCheck(decimal amount)
     {
         Console.WriteLine($"[finally] Cleanup completed for amount {amount:N2}");
     }
-}
-
-static void PrintDiscountedTotal(string label, decimal amount, IDiscountPolicy policy) =>
-    Console.WriteLine($"{label,-26}: {amount:N2} -> {policy.Apply(amount):N2} ETB");
-
-static class AmountValidator
-{
-    public static void EnsurePositive(decimal amount)
-    {
-        if (amount <= 0m)
-        {
-            throw new ArgumentException("Amount must be greater than 0 ETB.", nameof(amount));
-        }
-    }
-}
-
-interface IDiscountPolicy
-{
-    decimal Apply(decimal amount);
-}
-
-class TenPercentDiscountPolicy : IDiscountPolicy
-{
-    public decimal Apply(decimal amount) => amount * 0.90m;
-}
-
-class FiftyEtbOffDiscountPolicy : IDiscountPolicy
-{
-    public decimal Apply(decimal amount) => Math.Max(0m, amount - 50m);
-}
-
-class VipFifteenPercentDiscountPolicy : IDiscountPolicy
-{
-    public decimal Apply(decimal amount) => amount * 0.85m;
-}
-
-record Order(int Id, string CustomerName, string Area, decimal TotalEtb, DateTime CreatedAt);
-
-record Customer(string Name, string PhoneNumber);
-
-class CustomerClass(string Name, string PhoneNumber)
-{
-    public string Name { get; } = Name;
-    public string PhoneNumber { get; } = PhoneNumber;
-}
-
-class Restaurant
-{
-    public int Id { get; init; }
-    public string Name { get; set; } = string.Empty;
-    public string Area { get; set; } = string.Empty;
-    public string DisplayName => $"{Name} ({Area})";
 }
 
 static class Describer
