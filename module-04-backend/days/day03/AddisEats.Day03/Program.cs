@@ -14,3 +14,25 @@ static decimal DeliveryFee(string area, bool isVip = false) =>
             "piassa" => 90m,
             _ => 100m
         };
+
+// Exercise 2: Method Overloading & Return-Type Overload Error
+Console.WriteLine("\n=== Exercise 2: Describe Overloads ===");
+Describer.Describe(14);
+Describer.Describe("Doro Wat");
+Describer.Describe(450.50m);
+
+static class Describer
+{
+    public static void Describe(int restaurantId) =>
+        Console.WriteLine($"Describe(int) chosen -> Restaurant #{restaurantId}");
+
+    public static void Describe(string dishName) =>
+        Console.WriteLine($"Describe(string) chosen -> Dish: {dishName}");
+
+    public static void Describe(decimal priceEtb) =>
+        Console.WriteLine($"Describe(decimal) chosen -> Price: {priceEtb:N2} ETB");
+
+    // Adding a 4th overload differing only by return type causes compiler error CS0111:
+    // error CS0111: Type 'Describer' already defines a member called 'Describe' with the same parameter types
+    // public static string Describe(int restaurantId) => $"Restaurant #{restaurantId}";
+}
