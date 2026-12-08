@@ -1,7 +1,10 @@
+using AddisEats.Api.Services;
+
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
+builder.Services.AddSingleton<IClock, SystemClock>();
 
 var app = builder.Build();
 
