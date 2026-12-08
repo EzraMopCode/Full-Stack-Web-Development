@@ -5,6 +5,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 builder.Services.AddSingleton<IClock, SystemClock>();
+builder.Services.AddScoped<IPaymentProvider, CbeBirrProvider>(); // Switched from TeleBirrProvider in 1 line without changing PaymentsController
 
 var app = builder.Build();
 
