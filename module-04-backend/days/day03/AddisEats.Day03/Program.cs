@@ -95,8 +95,41 @@ PrintDiscountedTotal("Ten Percent Off", orderSubtotal, new TenPercentDiscountPol
 PrintDiscountedTotal("50 ETB Off", orderSubtotal, new FiftyEtbOffDiscountPolicy());
 PrintDiscountedTotal("VIP 15% Off (3rd policy)", orderSubtotal, new VipFifteenPercentDiscountPolicy());
 
+// Exercise 7: ArgumentException + try / catch / finally
+Console.WriteLine("\n=== Exercise 7: Exception Handling & finally ===");
+RunAmountCheck(250m);
+RunAmountCheck(-10m);
+
+static void RunAmountCheck(decimal amount)
+{
+    try
+    {
+        AmountValidator.EnsurePositive(amount);
+        Console.WriteLine($"Valid ETB amount: {amount:N2}");
+    }
+    catch (ArgumentException ex)
+    {
+        Console.WriteLine($"Caught ArgumentException: {ex.Message}");
+    }
+    finally
+    {
+        Console.WriteLine($"[finally] Cleanup completed for amount {amount:N2}");
+    }
+}
+
 static void PrintDiscountedTotal(string label, decimal amount, IDiscountPolicy policy) =>
     Console.WriteLine($"{label,-26}: {amount:N2} -> {policy.Apply(amount):N2} ETB");
+
+static class AmountValidator
+{
+    public static void EnsurePositive(decimal amount)
+    {
+        if (amount <= 0m)
+        {
+            throw new ArgumentException("Amount must be greater than 0 ETB.", nameof(amount));
+        }
+    }
+}
 
 interface IDiscountPolicy
 {
