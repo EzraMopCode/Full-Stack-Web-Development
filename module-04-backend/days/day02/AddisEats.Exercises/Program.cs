@@ -20,3 +20,13 @@ Console.WriteLine($"deliveryDistanceKm ({deliveryDistanceKm.GetType().Name}): {d
 Console.WriteLine($"isRestaurantOpen ({isRestaurantOpen.GetType().Name}): {isRestaurantOpen}");
 Console.WriteLine($"spiceLevel ({spiceLevel.GetType().Name}): {spiceLevel}");
 Console.WriteLine($"deliveryZone ({deliveryZone.GetType().Name}): {deliveryZone}");
+
+// Exercise 4: Right-Aligned Receipt Formatting
+Console.WriteLine("\n--- Exercise 4: Receipt ---");
+decimal subtotal = 1480.5m;
+decimal deliveryFee = 60m;
+decimal total = subtotal + deliveryFee;
+
+Console.WriteLine($"{"Subtotal:",-14}{subtotal,10:N2}");
+Console.WriteLine($"{"Delivery Fee:",-14}{deliveryFee,10:N2}");
+Console.WriteLine($"{"Total (ETB):",-14}{total,10:N2}");
