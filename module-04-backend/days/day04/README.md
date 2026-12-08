@@ -29,3 +29,11 @@ System.InvalidOperationException: Unable to resolve service for type 'AddisEats.
 ```
 
 **What it told me:** The exact missing interface (`AddisEats.Api.Services.IPaymentProvider`) and the exact controller (`PaymentsController`) that could not be constructed without a DI registration.
+
+---
+
+## Exercise 8: `UseAuthentication` vs `UseAuthorization` Middleware Order
+
+When `app.UseAuthorization()` is placed before `app.UseAuthentication()` on a project with a `[Authorize]` endpoint (`GET /api/v1/health/secure`), requests fail authorization (`401 Unauthorized`) even with valid credentials because `HttpContext.User` has not been populated yet.
+
+**Why order matters:** `UseAuthentication()` must run before `UseAuthorization()` so the middleware identifies who the caller is (`HttpContext.User`) before `UseAuthorization()` decides whether that user is allowed to access the endpoint.

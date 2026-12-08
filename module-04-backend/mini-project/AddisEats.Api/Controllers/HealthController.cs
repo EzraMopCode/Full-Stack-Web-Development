@@ -1,4 +1,5 @@
 using AddisEats.Api.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace AddisEats.Api.Controllers;
@@ -16,4 +17,8 @@ public class HealthController(IWebHostEnvironment environment, IClock clock) : C
             environment = environment.EnvironmentName
         });
     }
+
+    [Authorize]
+    [HttpGet("secure")]
+    public IActionResult GetSecure() => Ok(new { status = "authorized" });
 }
