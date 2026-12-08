@@ -10,6 +10,8 @@ builder.Services.AddAuthorization();
 builder.Services.AddSingleton<IClock, SystemClock>();
 builder.Services.AddScoped<IPaymentProvider, CbeBirrProvider>(); // Switched from TeleBirrProvider in 1 line without changing PaymentsController
 builder.Services.Configure<DeliveryOptions>(builder.Configuration.GetSection(DeliveryOptions.SectionName));
+builder.Services.Configure<MenuOptions>(builder.Configuration.GetSection(MenuOptions.SectionName));
+builder.Services.AddScoped<IMenuService, MenuService>();
 
 var app = builder.Build();
 
