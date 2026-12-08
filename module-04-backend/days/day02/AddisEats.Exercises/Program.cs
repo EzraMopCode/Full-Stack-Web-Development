@@ -77,3 +77,17 @@ Console.WriteLine($"Using ?? length: {lengthWithCoalescing}");
 // 3. Null-conditional operator (?.)
 int? lengthWithConditional = deliveryNote?.Length;
 Console.WriteLine($"Using ?. length: {lengthWithConditional ?? 0}");
+
+// Exercise 8: Safe ETB Amount Parsing with TryParse
+Console.WriteLine("\n--- Exercise 8: ETB Amount Input ---");
+Console.Write("Enter an ETB amount: ");
+string? rawAmount = Console.ReadLine();
+
+if (!decimal.TryParse(rawAmount, out decimal etbAmount) || etbAmount <= 0m)
+{
+    Console.WriteLine("Invalid input: please enter a positive numeric ETB amount.");
+}
+else
+{
+    Console.WriteLine($"Accepted ETB amount: {etbAmount:N2} ETB");
+}
