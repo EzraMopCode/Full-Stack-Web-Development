@@ -72,3 +72,22 @@ Accept: application/json
 | (f) | A courier attempts to edit a menu | `403 Forbidden` | The caller is authenticated, but their role lacks permission to modify menus. |
 | (g) | Someone requests order `99999`, which does not exist | `404 Not Found` | No order resource exists at `/api/v1/orders/99999`. |
 | (h) | Your code throws an unhandled exception | `500 Internal Server Error` | An unexpected failure occurred on the server while processing a valid request. |
+
+---
+
+## Part 6: Public API Contract Analysis (`GitHub REST API`)
+
+Public API chosen: **GitHub REST API** (`https://api.github.com`)
+
+### Three Things Its Contract Promises
+1. **Consistent JSON response & error shape**: Endpoints return UTF-8 JSON objects, and errors include a clear `message` field alongside standard HTTP status codes (`401`, `403`, `404`, `422`).
+2. **Explicit rate-limiting headers**: Every response includes `X-RateLimit-Limit`, `X-RateLimit-Remaining`, and `X-RateLimit-Reset` so clients can throttle or back off safely.
+3. **Pagination via `Link` headers**: List endpoints accept `per_page` and `page` query parameters and provide `next`/`prev`/`last` URLs in the `Link` response header.
+
+### One Undocumented Detail Worth Knowing Before Depending on It
+- **Exact latency & cold-start/degradation behavior under partial outages**: While rate limits are documented, the contract does not specify p95/p99 response-time SLAs or how quickly `X-RateLimit` counters recover during secondary (abuse) rate-limit triggers—meaning production callers still need timeouts, retries with jitter, and circuit breakers.
+
+---
+
+## Mini-Project
+See the Addis Eats API endpoint contract in [`endpoints.md`](../../mini-project/endpoints.md).
