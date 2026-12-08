@@ -55,3 +55,25 @@ List<string> copiedCart = originalCart;
 copiedCart.Add("Shiro");
 Console.WriteLine($"originalCart: [{string.Join(", ", originalCart)}]");
 Console.WriteLine($"copiedCart:   [{string.Join(", ", copiedCart)}]");
+
+// Exercise 7: Nullable String Length (3 Safe Ways)
+Console.WriteLine("\n--- Exercise 7: Nullable Handling ---");
+string? deliveryNote = null;
+
+// 1. Explicit null check
+if (deliveryNote is not null)
+{
+    Console.WriteLine($"Explicit check length: {deliveryNote.Length}");
+}
+else
+{
+    Console.WriteLine("Explicit check length: 0 (note is null)");
+}
+
+// 2. Null-coalescing operator (??)
+int lengthWithCoalescing = (deliveryNote ?? string.Empty).Length;
+Console.WriteLine($"Using ?? length: {lengthWithCoalescing}");
+
+// 3. Null-conditional operator (?.)
+int? lengthWithConditional = deliveryNote?.Length;
+Console.WriteLine($"Using ?. length: {lengthWithConditional ?? 0}");
