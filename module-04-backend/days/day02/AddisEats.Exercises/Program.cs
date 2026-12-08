@@ -30,3 +30,12 @@ decimal total = subtotal + deliveryFee;
 Console.WriteLine($"{"Subtotal:",-14}{subtotal,10:N2}");
 Console.WriteLine($"{"Delivery Fee:",-14}{deliveryFee,10:N2}");
 Console.WriteLine($"{"Total (ETB):",-14}{total,10:N2}");
+
+// Exercise 5: Integer Division Truncation vs Decimal
+Console.WriteLine("\n--- Exercise 5: Division ---");
+int intDivision = 7 / 2;
+decimal decimalDivision = (decimal)7 / 2;
+
+Console.WriteLine($"int division (7 / 2): {intDivision}");
+Console.WriteLine($"decimal division ((decimal)7 / 2): {decimalDivision}");
+// Use decimal for a delivery fee split three ways so fractional cents/birr are preserved accurately instead of being silently truncated.
