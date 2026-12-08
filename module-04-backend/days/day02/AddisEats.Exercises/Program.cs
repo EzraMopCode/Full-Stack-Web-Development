@@ -2,3 +2,21 @@
 Console.WriteLine("Ezra Mesele");
 Console.WriteLine(DateTime.Now.ToString("dd MMM yyyy"));
 Console.WriteLine("CodeOps Module 4 — .NET track");
+
+// Exercise 3: Primitive Types with Addis Eats Values
+Console.WriteLine("\n--- Exercise 3: Primitive Types ---");
+int restaurantId = 14;
+long transactionReference = 9000123456789L;
+decimal dishPriceEtb = 450.75m;
+double deliveryDistanceKm = 4.6;
+bool isRestaurantOpen = true;
+char spiceLevel = 'H';
+string deliveryZone = "Bole";
+
+Console.WriteLine($"restaurantId ({restaurantId.GetType().Name}): {restaurantId}");
+Console.WriteLine($"transactionReference ({transactionReference.GetType().Name}): {transactionReference}");
+Console.WriteLine($"dishPriceEtb ({dishPriceEtb.GetType().Name}): {dishPriceEtb}");
+Console.WriteLine($"deliveryDistanceKm ({deliveryDistanceKm.GetType().Name}): {deliveryDistanceKm}");
+Console.WriteLine($"isRestaurantOpen ({isRestaurantOpen.GetType().Name}): {isRestaurantOpen}");
+Console.WriteLine($"spiceLevel ({spiceLevel.GetType().Name}): {spiceLevel}");
+Console.WriteLine($"deliveryZone ({deliveryZone.GetType().Name}): {deliveryZone}");
