@@ -17,3 +17,15 @@ Using `CapturedClock` (which captures `DateTime.UtcNow` once in its constructor)
   - Result: Does **not** change across requests.
 
 **Explanation:** Transient creates a fresh instance every time a service is injected, whereas Scoped reuses one instance per HTTP request and creates a new one for the next request. Singleton creates a single instance once for the entire application lifetime and shares it across all requests.
+
+---
+
+## Exercise 7: Missing `AddScoped` Registration Exception
+
+After removing `builder.Services.AddScoped<IPaymentProvider, CbeBirrProvider>();` and calling `GET /api/v1/payments/provider`, the server threw:
+
+```text
+System.InvalidOperationException: Unable to resolve service for type 'AddisEats.Api.Services.IPaymentProvider' while attempting to activate 'AddisEats.Api.Controllers.PaymentsController'.
+```
+
+**What it told me:** The exact missing interface (`AddisEats.Api.Services.IPaymentProvider`) and the exact controller (`PaymentsController`) that could not be constructed without a DI registration.
