@@ -9,13 +9,10 @@ namespace AddisEats.Api.Controllers;
 public class RestaurantsController(IRestaurantService restaurantService) : ControllerBase
 {
     [HttpGet]
-    [ProducesResponseType(typeof(IReadOnlyList<RestaurantDto>), StatusCodes.Status200OK)]
-    public IActionResult GetAll(
-        [FromQuery] string? area = null,
-        [FromQuery] int page = 1,
-        [FromQuery] int limit = 10)
+    [ProducesResponseType(typeof(PagedResponse<RestaurantDto>), StatusCodes.Status200OK)]
+    public ActionResult<PagedResponse<RestaurantDto>> GetAll([FromQuery] RestaurantQuery query)
     {
-        IReadOnlyList<RestaurantDto> results = restaurantService.Search(area, page, limit);
+        PagedResponse<RestaurantDto> results = restaurantService.Search(query);
         return Ok(results);
     }
 

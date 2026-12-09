@@ -7,24 +7,32 @@ public class RestaurantService : IRestaurantService
 {
     private static readonly List<Restaurant> Restaurants = RestaurantSeedData.CreateInitialRestaurants();
 
-    public IReadOnlyList<RestaurantDto> Search(string? area, int page, int limit)
+    public PagedResponse<RestaurantDto> Search(RestaurantQuery query)
     {
-        IEnumerable<Restaurant> query = Restaurants;
+        IEnumerable<Restaurant> filtered = Restaurants;
 
-        if (!string.IsNullOrWhiteSpace(area))
+        if (!string.IsNullOrWhiteSpace(query.Area))
         {
-            query = query.Where(r => r.Area.Equals(area.Trim(), StringComparison.OrdinalIgnoreCase));
+            string targetArea = query.Area.Trim();
+            filtered = filtered.Where(r => r.Area.Equals(targetArea, StringComparison.OrdinalIgnoreCase));
         }
 
-        int safePage = Math.Max(1, page);
-        int safeLimit = Math.Clamp(limit, 1, 50);
+        if (query.MaxFeeEtb.HasValue)
+        {
+            filtered = filtered.Where(r => r.DeliveryFeeEtb <= query.MaxFeeEtb.Value);
+        }
 
-        return query
-            .OrderBy(r => r.Id)
+        List<Restaurant> matched = filtered.OrderBy(r => r.Id).ToList();
+        int safePage = Math.Max(1, query.Page);
+        int safeLimit = Math.Clamp(query.Limit, 1, 50);
+
+        List<RestaurantDto> pageItems = matched
             .Skip((safePage - 1) * safeLimit)
             .Take(safeLimit)
             .Select(r => r.ToDto())
             .ToList();
+
+        return new PagedResponse<RestaurantDto>(pageItems, safePage, safeLimit, matched.Count);
     }
 
     public RestaurantDto? GetById(int id) =>

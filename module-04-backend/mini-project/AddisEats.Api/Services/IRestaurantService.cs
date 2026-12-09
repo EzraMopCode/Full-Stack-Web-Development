@@ -5,7 +5,7 @@ namespace AddisEats.Api.Services;
 
 public interface IRestaurantService
 {
-    IReadOnlyList<RestaurantDto> Search(string? area, int page, int limit);
+    PagedResponse<RestaurantDto> Search(RestaurantQuery query);
     RestaurantDto? GetById(int id);
     IReadOnlyList<MenuItemDto>? GetMenuByRestaurantId(int id);
 }
