@@ -539,3 +539,18 @@ Registered globally; logs the action name and its bound arguments
 before, and the result status after. This could not be middleware
 because middleware only sees the raw request — the action name and
 bound arguments exist only inside MVC, after routing and binding.
+
+### Exercise 8 — The pipeline, line by line
+1. `ExceptionHandlingMiddleware` — outermost, wraps everything.
+2. `CorrelationIdMiddleware` — id before any logging happens.
+3. `RequestTimingMiddleware` — measures everything below it.
+4. Swagger (Development only) — short-circuits `/swagger`.
+5. `UseHttpsRedirection` — before anything reads the request.
+6. `UseCors("frontend")` — preflight answered before routing.
+7. `Map("/admin", ...)` — branch leaves the main chain here.
+8. `UseRouting` — selects the endpoint without running it.
+9. Rate limiter — commented, Day 63; after routing so limits can
+   differ per endpoint.
+10. `UseAuthentication` — who the caller is (scheme Day 61).
+11. `UseAuthorization` — whether they may proceed (Day 62).
+12. `MapControllers` — terminal; the controller finally runs.
