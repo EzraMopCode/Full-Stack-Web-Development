@@ -1,7 +1,10 @@
 namespace AddisEats.Api.Services;
 
-// The real clock. It reads the system time on every call.
+// The time is captured once, when this object is constructed.
+// That makes the DI lifetime visible: a new object means a new time.
 public class SystemClock : IClock
 {
-    public DateTime UtcNow => DateTime.UtcNow;
+    private readonly DateTime _capturedAtConstruction = DateTime.UtcNow;
+
+    public DateTime UtcNow => _capturedAtConstruction;
 }

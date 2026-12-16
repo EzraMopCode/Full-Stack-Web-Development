@@ -24,3 +24,17 @@ environment name.
 `IClock` is registered as scoped and injected into `HealthController`.
 The endpoint still returns 200; the time now comes from the service,
 not from `DateTime.UtcNow` inside the controller.
+
+### Exercise 4 — Service lifetimes
+`SystemClock` now captures the time at construction. Calling
+`GET /api/v1/health` twice per lifetime:
+
+| Lifetime | Call 1 | Call 2 | Changes? |
+| --- | --- | --- | --- |
+| Transient | time A | time B | Yes — a new object is made every time it is asked for. |
+| Scoped | time A | time B | Yes across calls — one object per HTTP request, so each call is a new request. Inside one request, the same object is reused. |
+| Singleton | time A | time A | No — one object for the whole application. |
+
+Transient and scoped look the same with one injection per request;
+they differ inside a single request, where transient makes a new
+object per ask and scoped reuses one. Final registration kept: scoped.
