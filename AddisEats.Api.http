@@ -38,3 +38,6 @@ PATCH {{host}}/api/v1/orders/1/status
 Content-Type: application/json
 
 { "status": "Preparing" }
+
+### unknown query parameter is ignored -> same result as without it
+GET {{host}}/api/v1/restaurants?area=Bole&unknown=1

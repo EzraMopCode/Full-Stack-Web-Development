@@ -347,3 +347,11 @@ for the exercise, each original breaking one naming rule:
   six REST round trips each returning fields nobody renders. The
   cost is caching and query-complexity control, which a dashboard
   behind login can afford.
+
+### Exercise 8 — Unknown query parameters
+Decision: **ignore** them, consistently on every endpoint (the
+framework default). Ignoring is friendlier to older and newer
+clients sending parameters this version does not know yet, and it
+keeps additive changes safe. The cost is that a client typo like
+`?arae=Bole` silently returns everything instead of an error; that
+trade-off is accepted and documented here.
