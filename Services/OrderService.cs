@@ -97,15 +97,24 @@ public class OrderService : IOrderService
         }
     }
 
-    // Null means "no such order"; the controller turns it into 404.
-    public Order? UpdateStatus(int id, OrderStatus status)
+    public Result<Order> UpdateStatus(int id, OrderStatus status)
     {
         lock (Gate)
         {
             var order = Orders.FirstOrDefault(o => o.Id == id);
-            if (order is null) return null;
+            if (order is null)
+                return Result<Order>.Fail("ORDER_NOT_FOUND",
+                    $"We could not find order {id}.", 404);
+            if (order.Status == OrderStatus.Delivered &&
+                status != OrderStatus.Delivered)
+                return Result<Order>.Fail("ORDER_ALREADY_DELIVERED",
+                    "This order was already delivered.", 409);
+            if (order.Status == OrderStatus.Cancelled &&
+                status != OrderStatus.Cancelled)
+                return Result<Order>.Fail("ORDER_ALREADY_CANCELLED",
+                    "This order was already cancelled.", 409);
             order.Status = status;
-            return order;
+            return Result<Order>.Ok(order);
         }
     }
 }

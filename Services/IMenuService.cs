@@ -8,5 +8,5 @@ public interface IMenuService
     IReadOnlyList<MenuItem> GetAll(string? category);
     MenuItem? GetById(int id);
     IReadOnlyList<MenuItem> ForRestaurant(int restaurantId, string? category);
-    MenuItem Add(int restaurantId, string name, string category, decimal priceEtb);
+    Common.Result<MenuItem> Add(int restaurantId, string name, string category, decimal priceEtb);
 }

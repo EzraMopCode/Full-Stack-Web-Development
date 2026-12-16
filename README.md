@@ -461,3 +461,14 @@ from the code, not observed live; trace ids vary per request):
 Not yet producible: `UNAUTHORIZED`/`FORBIDDEN` need authentication
 (Day 61), `PAYMENT_DECLINED` needs a payment flow, and
 `RESTAURANT_CLOSED` only fires outside 08:00–22:00 Addis time.
+
+### Capstone — Week 12 validation alignment
+Annotations with custom messages on every request type;
+`EthiopianMobileAttribute` and `EtbAmountAttribute` written and
+applied; one `IValidatableObject` rule; no monetary total accepted
+from a client anywhere; `Result<T>` from every service method that
+can fail (`Place`, `UpdateStatus`, menu `Add`); exception middleware
+first, logging with a trace id and returning ProblemDetails with no
+stack trace; every own error now carries `code` and `traceId`. The
+`.http` file covers every rejection path. `RestaurantQuery` keeps
+its Day 57 clamp instead of range annotations, by design.

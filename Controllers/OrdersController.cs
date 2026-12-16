@@ -18,7 +18,7 @@ public class OrdersController : ControllerBase
     public ActionResult<OrderDto> GetOne(int id)
     {
         var found = _orders.GetById(id);
-        if (found is null) return OrderNotFound(id);
+        if (found is null) return OrderNotFound(id, HttpContext.TraceIdentifier);
         return found.ToDto();
     }
 
@@ -40,25 +40,13 @@ public class OrdersController : ControllerBase
     public ActionResult<OrderDto> UpdateStatus(
         int id, [FromBody] UpdateOrderStatusRequest req)
     {
-        var existing = _orders.GetById(id);
-        if (existing is null) return OrderNotFound(id);
-        if (existing.Status == OrderStatus.Delivered &&
-            req.Status != OrderStatus.Delivered)
-            return ProblemResults.Create(409, "ORDER_ALREADY_DELIVERED",
-                "Order already delivered",
-                "This order was already delivered.");
-        if (existing.Status == OrderStatus.Cancelled &&
-            req.Status != OrderStatus.Cancelled)
-            return ProblemResults.Create(409, "ORDER_ALREADY_CANCELLED",
-                "Order already cancelled",
-                "This order was already cancelled.");
-
-        var updated = _orders.UpdateStatus(id, req.Status)!;
-        return updated.ToDto();
+        var result = _orders.UpdateStatus(id, req.Status);
+        if (!result.IsSuccess) return result.Error!.ToProblem(this);
+        return result.Value!.ToDto();
     }
 
-    private static ObjectResult OrderNotFound(int id)
+    private static ObjectResult OrderNotFound(int id, string traceId)
         => ProblemResults.Create(404, "ORDER_NOT_FOUND",
             "Order not found",
-            $"We could not find order {id}.");
+            $"We could not find order {id}.", traceId);
 }

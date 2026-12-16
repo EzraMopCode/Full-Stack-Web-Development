@@ -39,13 +39,17 @@ public class MenuController : ControllerBase
             ? Ok(found.ToDto())
             : ProblemResults.Create(404, "MENU_ITEM_NOT_FOUND",
                 "Menu item not found",
-                $"We could not find menu item {id}.");
+                $"We could not find menu item {id}.",
+                HttpContext.TraceIdentifier);
 
     // POST /api/v1/menu -> 201 with Location; bad fields are the automatic 400.
     [HttpPost]
     public ActionResult<MenuItemDto> Create([FromBody] CreateMenuItemRequest request)
     {
-        var created = _menu.Add(request.RestaurantId, request.Name, request.Category, request.PriceEtb);
+        var result = _menu.Add(request.RestaurantId, request.Name,
+                               request.Category, request.PriceEtb);
+        if (!result.IsSuccess) return result.Error!.ToProblem(this);
+        var created = result.Value!;
         return CreatedAtAction(nameof(GetById), new { id = created.Id }, created.ToDto());
     }
 }

@@ -9,5 +9,5 @@ public interface IOrderService
     // Can fail as a business rule, so it returns a Result.
     Result<Order> Place(CreateOrderRequest req);
     Order? GetById(int id);
-    Order? UpdateStatus(int id, OrderStatus status);
+    Result<Order> UpdateStatus(int id, OrderStatus status);
 }
