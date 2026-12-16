@@ -13,6 +13,9 @@ public class OrdersController : ControllerBase
 
     public OrdersController(IOrderService orders) => _orders = orders;
 
+    /// <summary>Reads one order by id.</summary>
+    /// <response code="200">The order.</response>
+    /// <response code="404">No such order.</response>
     // GET /api/v1/orders/{id} -> 200, or 404 when it does not exist.
         [ProducesResponseType(typeof(OrderDto), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
@@ -24,6 +27,15 @@ public class OrdersController : ControllerBase
         return found.ToDto();
     }
 
+    /// <summary>Places a new order for delivery.</summary>
+    /// <response code="201">The order was placed; totals are
+    /// computed by the server.</response>
+    /// <response code="400">A field failed validation.</response>
+    /// <response code="404">The restaurant or an item does not
+    /// exist.</response>
+    /// <response code="409">The restaurant is closed.</response>
+    /// <response code="422">An item is not on this restaurant's
+    /// menu.</response>
     // POST /api/v1/orders -> 201 with a Location header for the new order.
         [ProducesResponseType(typeof(OrderDto), StatusCodes.Status201Created)]
     [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
@@ -42,6 +54,11 @@ public class OrdersController : ControllerBase
                                order.ToDto());
     }
 
+    /// <summary>Changes an order's status, e.g. to Cancelled.</summary>
+    /// <response code="200">The updated order.</response>
+    /// <response code="404">No such order.</response>
+    /// <response code="409">The order is already delivered or
+    /// cancelled.</response>
     // PATCH /api/v1/orders/{id}/status -> 200 with the updated order, or 404.
         [ProducesResponseType(typeof(OrderDto), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]

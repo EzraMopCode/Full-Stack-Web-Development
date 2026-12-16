@@ -41,7 +41,12 @@ builder.Services.AddScoped<AddisEats.Api.Services.IOrderService, AddisEats.Api.S
 builder.Services.Configure<AddisEats.Api.Options.MenuOptions>(
     builder.Configuration.GetSection("Menu"));
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
+builder.Services.AddSwaggerGen(o =>
+{
+    var xml = $"{System.Reflection.Assembly.GetExecutingAssembly()
+        .GetName().Name}.xml";
+    o.IncludeXmlComments(Path.Combine(AppContext.BaseDirectory, xml));
+});
 
 var app = builder.Build();
 

@@ -606,3 +606,9 @@ Every action declares every status it can return, with the right
 body type: `ValidationProblemDetails` for 400, `ProblemDetails`
 for 404/409/422/500, the DTO for success. This is the failure
 column of the Day 57 route table, in code.
+
+### Exercise 6 — XML documentation
+`GenerateDocumentationFile` on with `NoWarn 1591`, XML comments
+included in Swagger, summaries and response tags on the order
+endpoints, realistic Addis examples on `CreateOrderRequest` so
+"try it out" works on the first click.
