@@ -67,3 +67,38 @@ Content-Type: application/json
 
 ### deliberate throw (Development only) -> 500 INTERNAL_ERROR, no stack trace
 GET {{host}}/api/v1/diagnostics/throw
+
+### bad phone and qty together -> 400, both fields reported at once
+POST {{host}}/api/v1/orders
+Content-Type: application/json
+
+{ "restaurantId": 1, "area": "Bole", "phone": "0811234567",
+  "items": [ { "menuItemId": 1, "qty": 0 } ] }
+
+### scheduled without a time -> 400 scheduledFor
+POST {{host}}/api/v1/orders
+Content-Type: application/json
+
+{ "restaurantId": 1, "area": "Bole", "phone": "0911234567",
+  "isScheduled": true, "items": [ { "menuItemId": 1, "qty": 1 } ] }
+
+### restaurant does not exist -> 404 RESTAURANT_NOT_FOUND
+POST {{host}}/api/v1/orders
+Content-Type: application/json
+
+{ "restaurantId": 999, "area": "Bole", "phone": "0911234567",
+  "items": [ { "menuItemId": 1, "qty": 1 } ] }
+
+### item from another restaurant -> 422 MENU_ITEM_NOT_IN_RESTAURANT
+POST {{host}}/api/v1/orders
+Content-Type: application/json
+
+{ "restaurantId": 1, "area": "Bole", "phone": "0911234567",
+  "items": [ { "menuItemId": 7, "qty": 1 } ] }
+
+### price with three decimals -> 400 priceEtb
+POST {{host}}/api/v1/menu
+Content-Type: application/json
+
+{ "restaurantId": 1, "name": "Kitfo", "category": "Mains",
+  "priceEtb": 480.505 }

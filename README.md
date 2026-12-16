@@ -436,3 +436,28 @@ switch expression, and answers ProblemDetails with `code` and
 `{ "type": ".../internal-error", "title": "An unexpected error
 occurred.", "status": 500, "code": "INTERNAL_ERROR", "traceId": "..." }`
 with no stack trace.
+
+### Exercise 8 — Eight catalogue codes from real requests
+Expected bodies (this machine has no dotnet, so these are written
+from the code, not observed live; trace ids vary per request):
+
+1. `VALIDATION_FAILED` 400 — bad phone + qty 0, both fields at once:
+   `{ "title": "One or more validation errors occurred.", "status": 400, "errors": { "Phone": ["Enter a valid Ethiopian mobile number."], "Items[0].Qty": ["Quantity must be between 1 and 50."] }, "code": "VALIDATION_FAILED", "traceId": "..." }`
+2. `RESTAURANT_NOT_FOUND` 404 —
+   `{ "type": "https://addiseats.et/errors/restaurant-not-found", "title": "We could not find that restaurant.", "status": 404, "detail": "We could not find that restaurant.", "code": "RESTAURANT_NOT_FOUND", "traceId": "..." }`
+3. `MENU_ITEM_NOT_FOUND` 404 — same shape, code
+   `MENU_ITEM_NOT_FOUND`, title "We could not find that menu item."
+4. `MENU_ITEM_NOT_IN_RESTAURANT` 422 — same shape, title "That item
+   is not on this restaurant's menu."
+5. `ORDER_NOT_FOUND` 404 — `GET /api/v1/orders/99999`, title "We
+   could not find order 99999."
+6. `ORDER_ALREADY_DELIVERED` 409 — PATCH a delivered order to
+   Cancelled, title "Order already delivered".
+7. `ORDER_ALREADY_CANCELLED` 409 — PATCH a cancelled order to
+   Preparing, title "Order already cancelled".
+8. `INTERNAL_ERROR` 500 — the diagnostics throw, generic title, no
+   stack trace.
+
+Not yet producible: `UNAUTHORIZED`/`FORBIDDEN` need authentication
+(Day 61), `PAYMENT_DECLINED` needs a payment flow, and
+`RESTAURANT_CLOSED` only fires outside 08:00–22:00 Addis time.
