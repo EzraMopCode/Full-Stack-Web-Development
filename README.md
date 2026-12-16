@@ -110,3 +110,8 @@ Weather sample was already deleted on Day 54; `.gitignore` covers
 `Restaurant` is the stored entity; `RestaurantDto` is what HTTP sees.
 `ToDto()` copies only Id, Name, Area and DeliveryFeeEtb, so
 `OwnerPhone` and `CommissionRate` cannot leak in a response.
+
+### Exercise 3 — Seed data
+Twelve restaurants in `Data/RestaurantSeed.cs`, unevenly spread:
+Bole 5, Kazanchis 3, Piassa 2, Megenagna 2, with realistic ETB
+delivery fees.
