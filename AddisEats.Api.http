@@ -64,3 +64,6 @@ Content-Type: application/json
 
 { "restaurantId": 1, "area": "Bole", "phone": "0911234567",
   "totalEtb": 1, "items": [ { "menuItemId": 1, "qty": 2 } ] }
+
+### deliberate throw (Development only) -> 500 INTERNAL_ERROR, no stack trace
+GET {{host}}/api/v1/diagnostics/throw

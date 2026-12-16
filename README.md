@@ -426,3 +426,13 @@ restaurant (free at or above the configured 1000 ETB), and
 `totalEtb` as their sum. Ordering 2 × Doro Wat at restaurant 1
 while sending `"totalEtb": 1` still totals 640 + 80 = **720 ETB**;
 the sent field is ignored. Above 1000 ETB the fee drops to 0.
+
+### Exercise 7 — Exception middleware
+`ExceptionHandlingMiddleware` is registered first in `Program.cs`.
+It logs the full exception once, maps the type to a status with a
+switch expression, and answers ProblemDetails with `code` and
+`traceId` — never the exception message on a 500. A Development-only
+`GET /api/v1/diagnostics/throw` proves it: expected body is
+`{ "type": ".../internal-error", "title": "An unexpected error
+occurred.", "status": 500, "code": "INTERNAL_ERROR", "traceId": "..." }`
+with no stack trace.

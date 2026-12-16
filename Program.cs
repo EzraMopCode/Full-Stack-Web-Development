@@ -42,6 +42,9 @@ builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
 
+// FIRST, before everything else, so it wraps the whole pipeline.
+app.UseMiddleware<AddisEats.Api.Middleware.ExceptionHandlingMiddleware>();
+
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
