@@ -284,3 +284,23 @@ Chosen: option 1, already implemented, because cancellation is a
 status transition and needs no separate resource yet. A future
 `POST /api/v1/auth/login` will be a deliberate verb path, because
 login is not a resource.
+
+### Exercise 4 — Error catalogue
+Every error body uses the ProblemDetails shape (`type`, `title`,
+`status`, `detail`) plus a machine-readable `code` extension.
+Frontends switch on `code`, never on the message.
+
+| Code | Status | When | Message |
+| --- | --- | --- | --- |
+| `VALIDATION_FAILED` | 400 | A field is missing or malformed | Please check the highlighted fields. |
+| `UNAUTHORIZED` | 401 | No credentials, or invalid ones | Please log in again. |
+| `FORBIDDEN` | 403 | Known, and not permitted | You do not have permission to do that. |
+| `RESTAURANT_NOT_FOUND` | 404 | The restaurant id does not exist | We could not find that restaurant. |
+| `MENU_ITEM_NOT_FOUND` | 404 | The menu item id does not exist | We could not find that menu item. |
+| `ORDER_NOT_FOUND` | 404 | The order id does not exist | We could not find that order. |
+| `RESTAURANT_CLOSED` | 409 | Ordering outside opening hours | This restaurant is closed right now. |
+| `ORDER_ALREADY_DELIVERED` | 409 | Changing a delivered order | This order was already delivered. |
+| `ORDER_ALREADY_CANCELLED` | 409 | Changing a cancelled order | This order was already cancelled. |
+| `AMOUNT_INVALID` | 422 | A zero or negative ETB amount | The amount must be greater than zero. |
+| `PAYMENT_DECLINED` | 402 | TeleBirr refused the charge | Your payment was declined. Please try again. |
+| `INTERNAL_ERROR` | 500 | Our code failed | Something went wrong on our side. |
