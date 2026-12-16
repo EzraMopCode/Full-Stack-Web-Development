@@ -1,4 +1,5 @@
 using AddisEats.Api.Models;
+using AddisEats.Api.Models.Dtos;
 using AddisEats.Api.Services;
 using Microsoft.AspNetCore.Mvc;
 
@@ -30,11 +31,11 @@ public class RestaurantsController : ControllerBase
 
     // GET /api/v1/restaurants/{id} -> 200, or 404 when it does not exist.
     [HttpGet("{id:int}")]
-    public IActionResult GetOne(int id)
+    public ActionResult<RestaurantDto> GetOne(int id)
     {
         var found = _service.GetById(id);
         if (found is null) return NotFound();   // 404
-        return Ok(found.ToDto());               // 200, DTO only
+        return found.ToDto();                   // implicit 200, DTO only
     }
 
     // GET /api/v1/restaurants/by-slug/yod-abyssinia

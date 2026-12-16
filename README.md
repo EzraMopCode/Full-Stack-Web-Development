@@ -198,3 +198,9 @@ The request matched multiple endpoints. Matches:
 Fixed two ways: the `:int` constraint from Exercise 1 (a slug like
 `yod-abyssinia` cannot satisfy it), and a distinct literal path,
 `GET /api/v1/restaurants/by-slug/{slug}`, which is the version kept.
+
+### Exercise 6 — ActionResult<T>
+`GetOne` now returns `ActionResult<RestaurantDto>`, so Swagger shows
+the `RestaurantDto` schema for the 200 response instead of an empty
+example. `NotFound()` still works; the generic only documents the
+happy path.
