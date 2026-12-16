@@ -523,3 +523,13 @@ first request, and breaks only when two customers order at once —
 Almaz in Bole and Dawit in Piassa sharing one object. None of our
 middleware constructors take a scoped service: loggers and
 configuration are singletons, which is safe.
+
+### Exercise 6 — Authorization before authentication
+No scratch branch was kept and nothing was observed live (no
+dotnet here). There is also no protected endpoint or auth scheme
+yet — that arrives Days 61–62 — so today the swap changes nothing
+observable: with no `[Authorize]` anywhere, both orders answer
+identically. Once a scheme exists, the reversed order asks "may
+this user proceed" before anyone is identified, so every protected
+route returns 401 for a perfectly valid token. The pipeline keeps
+authentication before authorization.
