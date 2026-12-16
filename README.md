@@ -408,3 +408,12 @@ A scheduled order must carry a time, and a time without
 `isScheduled` is rejected. It cannot be a property attribute
 because the rule compares two fields, and an attribute only ever
 sees its own value.
+
+### Exercise 5 — Result<T>
+`Common/Result.cs` carries `Error(Code, Message, Status)`.
+`IOrderService.Place` returns `Result<Order>` and fails with
+`RESTAURANT_NOT_FOUND` 404, `RESTAURANT_CLOSED` 409 (opening hours
+08:00–22:00 Addis time; scheduled orders skip the check),
+`MENU_ITEM_NOT_FOUND` 404 and `MENU_ITEM_NOT_IN_RESTAURANT` 422.
+Business rules moved out of the controller into the service; the
+controller only translates the Result into ProblemDetails.

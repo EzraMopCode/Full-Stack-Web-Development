@@ -7,7 +7,8 @@ namespace AddisEats.Api.Controllers;
 public static class ProblemResults
 {
     public static ObjectResult Create(int status, string code,
-                                      string title, string detail)
+                                      string title, string detail,
+                                      string? traceId = null)
     {
         var problem = new ProblemDetails
         {
@@ -16,7 +17,11 @@ public static class ProblemResults
             Title = title,
             Status = status,
             Detail = detail,
-            Extensions = { ["code"] = code }
+            Extensions =
+            {
+                ["code"] = code,
+                ["traceId"] = traceId
+            }
         };
         return new ObjectResult(problem)
         {
@@ -24,4 +29,14 @@ public static class ProblemResults
             ContentTypes = { "application/problem+json" }
         };
     }
+}
+
+public static class ErrorProblemExtensions
+{
+    // Result error -> the one ProblemDetails shape, with trace id.
+    public static ObjectResult ToProblem(
+        this AddisEats.Api.Common.Error error, ControllerBase controller)
+        => ProblemResults.Create(error.Status, error.Code,
+            error.Message, error.Message,
+            controller.HttpContext.TraceIdentifier);
 }

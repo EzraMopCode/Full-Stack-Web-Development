@@ -10,14 +10,8 @@ namespace AddisEats.Api.Controllers;
 public class OrdersController : ControllerBase
 {
     private readonly IOrderService _orders;
-    private readonly IRestaurantService _restaurants;
 
-    public OrdersController(IOrderService orders,
-                            IRestaurantService restaurants)
-    {
-        _orders = orders;
-        _restaurants = restaurants;
-    }
+    public OrdersController(IOrderService orders) => _orders = orders;
 
     // GET /api/v1/orders/{id} -> 200, or 404 when it does not exist.
     [HttpGet("{id:int}")]
@@ -32,12 +26,10 @@ public class OrdersController : ControllerBase
     [HttpPost]
     public ActionResult<OrderDto> Create([FromBody] CreateOrderRequest req)
     {
-        // Bad input is a 4xx naming the problem, never a 500.
-        if (_restaurants.GetById(req.RestaurantId) is null)
-            return ProblemResults.Create(404, "RESTAURANT_NOT_FOUND",
-                "Restaurant not found",
-                $"We could not find restaurant {req.RestaurantId}.");
-        var order = _orders.Place(req);
+        // The service decides; the controller only translates.
+        var result = _orders.Place(req);
+        if (!result.IsSuccess) return result.Error!.ToProblem(this);
+        var order = result.Value!;
         return CreatedAtAction(nameof(GetOne),
                                new { id = order.Id },
                                order.ToDto());
