@@ -23,15 +23,18 @@ public class OrderService : IOrderService
 
     private static readonly object Gate = new();
 
+    private readonly ILogger<OrderService> _log;
     private readonly IRestaurantService _restaurants;
     private readonly IMenuService _menu;
     private readonly IClock _clock;
     private readonly DeliveryOptions _delivery;
 
-    public OrderService(IRestaurantService restaurants,
+    public OrderService(ILogger<OrderService> log,
+                        IRestaurantService restaurants,
                         IMenuService menu, IClock clock,
                         IOptions<DeliveryOptions> delivery)
     {
+        _log = log;
         _restaurants = restaurants;
         _menu = menu;
         _clock = clock;
@@ -40,6 +43,11 @@ public class OrderService : IOrderService
 
     public Result<Order> Place(CreateOrderRequest req)
     {
+        // Template, not interpolation: names become queryable fields.
+        // No phone number, no request body — see logging policy.
+        _log.LogInformation(
+            "Placing order for restaurant {RestaurantId} in {Area}",
+            req.RestaurantId, req.Area);
         // Business rules: first failure stops, each with its code.
         var restaurant = _restaurants.GetById(req.RestaurantId);
         if (restaurant is null)
@@ -85,6 +93,9 @@ public class OrderService : IOrderService
                     ? 0m : restaurant.DeliveryFeeEtb;
             order.TotalEtb = order.SubtotalEtb + order.DeliveryFeeEtb;
             Orders.Add(order);
+            _log.LogInformation(
+                "Order {OrderId} placed for {TotalEtb} ETB in {Area}",
+                order.Id, order.TotalEtb, order.Area);
             return Result<Order>.Ok(order);
         }
     }

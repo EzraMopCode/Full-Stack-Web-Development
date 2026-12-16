@@ -565,3 +565,12 @@ Day 54) rather than commented, so nothing regresses; their scheme
 and policies land Days 61–62. Log output from correct and
 reordered pipelines could not be recorded: no dotnet on this
 machine, and no protected endpoint exists yet to reorder against.
+
+## Day 60 — Logging & API Documentation
+
+### Exercise 1 — Message templates
+Every log call uses a template with named placeholders; no string
+concatenation and no `$` strings in any log call. `OrderService`
+now logs placing/placed as business events with `RestaurantId`,
+`Area`, `OrderId` and `TotalEtb` as fields. The category is the
+full type name, so `AddisEats` in config controls all our code.
