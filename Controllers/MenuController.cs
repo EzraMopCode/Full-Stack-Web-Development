@@ -21,6 +21,7 @@ public class MenuController : ControllerBase
     }
 
     // GET /api/v1/menu?category=Mains -> 200 with the list.
+        [ProducesResponseType(typeof(PagedResult<MenuItemDto>), StatusCodes.Status200OK)]
     [HttpGet]
     public ActionResult<PagedResult<MenuItemDto>> GetAll(
         [FromQuery] string? category)
@@ -33,6 +34,8 @@ public class MenuController : ControllerBase
     }
 
     // GET /api/v1/menu/1 -> 200, or 404 when there is no such item.
+        [ProducesResponseType(typeof(MenuItemDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
     [HttpGet("{id:int}")]
     public ActionResult<MenuItemDto> GetById(int id)
         => _menu.GetById(id) is { } found
@@ -43,6 +46,9 @@ public class MenuController : ControllerBase
                 HttpContext.TraceIdentifier);
 
     // POST /api/v1/menu -> 201 with Location; bad fields are the automatic 400.
+        [ProducesResponseType(typeof(MenuItemDto), StatusCodes.Status201Created)]
+    [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
     [HttpPost]
     public ActionResult<MenuItemDto> Create([FromBody] CreateMenuItemRequest request)
     {

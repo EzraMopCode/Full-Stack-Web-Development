@@ -600,3 +600,9 @@ area and totals, never the phone. No tokens, bodies, addresses or
 connection strings anywhere. Test applied: if this log were
 emailed to the wrong person, they would learn order counts and
 areas, not who a customer is or how to act as them.
+
+### Exercise 5 — ProducesResponseType everywhere
+Every action declares every status it can return, with the right
+body type: `ValidationProblemDetails` for 400, `ProblemDetails`
+for 404/409/422/500, the DTO for success. This is the failure
+column of the Day 57 route table, in code.

@@ -12,6 +12,7 @@ public class DiagnosticsController : ControllerBase
 
     public DiagnosticsController(IWebHostEnvironment env) => _env = env;
 
+        [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status500InternalServerError)]
     [HttpGet("throw")]
     public IActionResult Throw()
     {

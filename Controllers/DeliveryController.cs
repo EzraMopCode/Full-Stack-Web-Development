@@ -15,6 +15,7 @@ public class DeliveryController : ControllerBase
         => _delivery = options.Value;
 
     // GET /api/v1/delivery -> 200 with both delivery values.
+        [ProducesResponseType(StatusCodes.Status200OK)]
     [HttpGet]
     public IActionResult Get() => Ok(new
     {

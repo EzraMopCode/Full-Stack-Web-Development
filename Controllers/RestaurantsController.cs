@@ -21,6 +21,8 @@ public class RestaurantsController : ControllerBase
 
     // GET /api/v1/restaurants?area=Bole&maxFeeEtb=80&page=1&limit=5
     // The controller binds the query object and passes it unchanged.
+        [ProducesResponseType(typeof(PagedResult<RestaurantDto>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
     [HttpGet]
     public ActionResult<PagedResult<RestaurantDto>> GetAll(
         [FromQuery] RestaurantQuery q)
@@ -32,6 +34,8 @@ public class RestaurantsController : ControllerBase
     }
 
     // GET /api/v1/restaurants/{id} -> 200, or 404 when it does not exist.
+        [ProducesResponseType(typeof(RestaurantDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
     [HttpGet("{id:int}")]
     public ActionResult<RestaurantDto> GetOne(int id)
     {
@@ -42,6 +46,8 @@ public class RestaurantsController : ControllerBase
 
     // GET /api/v1/restaurants/by-slug/yod-abyssinia
     // A distinct literal path, so it can never collide with {id:int}.
+        [ProducesResponseType(typeof(RestaurantDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
     [HttpGet("by-slug/{slug}")]
     public ActionResult<RestaurantDto> GetBySlug(string slug)
     {
@@ -52,6 +58,8 @@ public class RestaurantsController : ControllerBase
 
     // GET /api/v1/restaurants/{id}/menu?category=Mains
     // No such restaurant -> 404. Restaurant with no items -> 200 [].
+        [ProducesResponseType(typeof(PagedResult<MenuItemDto>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
     [HttpGet("{id:int}/menu")]
     public ActionResult<PagedResult<MenuItemDto>> GetMenu(
         int id, [FromQuery] string? category)

@@ -14,6 +14,8 @@ public class OrdersController : ControllerBase
     public OrdersController(IOrderService orders) => _orders = orders;
 
     // GET /api/v1/orders/{id} -> 200, or 404 when it does not exist.
+        [ProducesResponseType(typeof(OrderDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
     [HttpGet("{id:int}")]
     public ActionResult<OrderDto> GetOne(int id)
     {
@@ -23,6 +25,11 @@ public class OrdersController : ControllerBase
     }
 
     // POST /api/v1/orders -> 201 with a Location header for the new order.
+        [ProducesResponseType(typeof(OrderDto), StatusCodes.Status201Created)]
+    [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status409Conflict)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status422UnprocessableEntity)]
     [HttpPost]
     public ActionResult<OrderDto> Create([FromBody] CreateOrderRequest req)
     {
@@ -36,6 +43,10 @@ public class OrdersController : ControllerBase
     }
 
     // PATCH /api/v1/orders/{id}/status -> 200 with the updated order, or 404.
+        [ProducesResponseType(typeof(OrderDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status409Conflict)]
     [HttpPatch("{id:int}/status")]
     public ActionResult<OrderDto> UpdateStatus(
         int id, [FromBody] UpdateOrderStatusRequest req)

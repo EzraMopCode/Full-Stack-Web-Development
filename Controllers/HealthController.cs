@@ -19,6 +19,7 @@ public class HealthController : ControllerBase
     }
 
     // GET /api/v1/health -> 200 with UTC time and environment name.
+        [ProducesResponseType(StatusCodes.Status200OK)]
     [HttpGet]
     public IActionResult Get() => Ok(new
     {
