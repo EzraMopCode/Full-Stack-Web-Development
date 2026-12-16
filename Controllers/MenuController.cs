@@ -27,7 +27,7 @@ public class MenuController : ControllerBase
                    .Select(m => m.ToDto()));
 
     // GET /api/v1/menu/1 -> 200, or 404 when there is no such item.
-    [HttpGet("{id}")]
+    [HttpGet("{id:int}")]
     public IActionResult GetById(int id)
         => _menu.GetById(id) is { } found ? Ok(found.ToDto()) : NotFound();
 

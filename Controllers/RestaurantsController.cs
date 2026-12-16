@@ -30,7 +30,7 @@ public class RestaurantsController : ControllerBase
     }
 
     // GET /api/v1/restaurants/{id} -> 200, or 404 when it does not exist.
-    [HttpGet("{id}")]
+    [HttpGet("{id:int}")]
     public IActionResult GetOne(int id)
     {
         var found = _service.GetById(id);
@@ -40,7 +40,7 @@ public class RestaurantsController : ControllerBase
 
     // GET /api/v1/restaurants/{id}/menu?category=Mains
     // No such restaurant -> 404. Restaurant with no items -> 200 [].
-    [HttpGet("{id}/menu")]
+    [HttpGet("{id:int}/menu")]
     public IActionResult GetMenu(int id, [FromQuery] string? category)
     {
         if (_service.GetById(id) is null) return NotFound();

@@ -157,3 +157,10 @@ DTOs leave the API.
 | `POST /api/v1/menu` | — | 201 with `Location` | 400 when `priceEtb` is not positive |
 | `GET /api/v1/health` | — | 200 | — |
 | `GET /api/v1/delivery` | — | 200 | — |
+
+## Day 56 — Routing & Controllers
+
+### Exercise 1 — Route constraints
+Every id segment is now `{id:int}`. `GET /api/v1/restaurants/abc`
+returns 404, not 400: no route matches, so from the router's point of
+view that URL does not exist.
