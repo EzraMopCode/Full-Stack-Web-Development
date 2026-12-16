@@ -5,6 +5,7 @@ namespace AddisEats.Api.Controllers;
 // Development-only: proves the exception middleware answers a
 // deliberate throw with a 500, a trace id and no stack trace.
 [ApiController]
+[Tags("Diagnostics")]
 [Route("api/v1/diagnostics")]
 public class DiagnosticsController : ControllerBase
 {

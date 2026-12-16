@@ -43,6 +43,17 @@ builder.Services.Configure<AddisEats.Api.Options.MenuOptions>(
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(o =>
 {
+    o.SwaggerDoc("v1", new Microsoft.OpenApi.Models.OpenApiInfo
+    {
+        Title = "Addis Eats API",
+        Version = "v1",
+        Description = "Ordering and delivery for restaurants in " +
+            "Addis Ababa. Every error uses the ProblemDetails shape " +
+            "with a machine-readable `code` — switch on the code, " +
+            "never parse the message. One 409 can mean " +
+            "RESTAURANT_CLOSED or ORDER_ALREADY_DELIVERED; only " +
+            "the code distinguishes them."
+    });
     var xml = $"{System.Reflection.Assembly.GetExecutingAssembly()
         .GetName().Name}.xml";
     o.IncludeXmlComments(Path.Combine(AppContext.BaseDirectory, xml));

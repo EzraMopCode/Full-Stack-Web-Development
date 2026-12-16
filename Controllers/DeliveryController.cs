@@ -5,6 +5,7 @@ using Microsoft.Extensions.Options;
 namespace AddisEats.Api.Controllers;
 
 [ApiController]
+[Tags("Delivery")]
 [Route("api/v1/delivery")]
 public class DeliveryController : ControllerBase
 {

@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace AddisEats.Api.Controllers;
 
 [ApiController]
+[Tags("Health")]
 [Route("api/v1/health")]
 public class HealthController : ControllerBase
 {

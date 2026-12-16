@@ -612,3 +612,8 @@ column of the Day 57 route table, in code.
 included in Swagger, summaries and response tags on the order
 endpoints, realistic Addis examples on `CreateOrderRequest` so
 "try it out" works on the first click.
+
+### Exercise 7 — Tags and document header
+Every controller is tagged; the OpenApiInfo header names the API
+and tells clients to switch on the error `code`. No screenshot:
+Swagger cannot run on this machine (no dotnet).

@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace AddisEats.Api.Controllers;
 
 [ApiController]
+[Tags("Orders")]
 [Route("api/v1/[controller]")]
 public class OrdersController : ControllerBase
 {

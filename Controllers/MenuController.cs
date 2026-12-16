@@ -8,6 +8,7 @@ using Microsoft.Extensions.Options;
 namespace AddisEats.Api.Controllers;
 
 [ApiController]
+[Tags("Menu")]
 [Route("api/v1/menu")]
 public class MenuController : ControllerBase
 {
