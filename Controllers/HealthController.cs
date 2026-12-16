@@ -7,16 +7,22 @@ namespace AddisEats.Api.Controllers;
 public class HealthController : ControllerBase
 {
     private readonly IWebHostEnvironment _environment;
+    private readonly AddisEats.Api.Services.IClock _clock;
 
     // The framework gives us the environment; we never use "new" here.
-    public HealthController(IWebHostEnvironment environment)
-        => _environment = environment;
+    public HealthController(
+        IWebHostEnvironment environment,
+        AddisEats.Api.Services.IClock clock)
+    {
+        _environment = environment;
+        _clock = clock;
+    }
 
     // GET /api/v1/health -> 200 with UTC time and environment name.
     [HttpGet]
     public IActionResult Get() => Ok(new
     {
-        UtcNow = DateTime.UtcNow,
+        UtcNow = _clock.UtcNow,
         Environment = _environment.EnvironmentName
     });
 }
