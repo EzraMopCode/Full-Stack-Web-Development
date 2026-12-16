@@ -164,3 +164,11 @@ DTOs leave the API.
 Every id segment is now `{id:int}`. `GET /api/v1/restaurants/abc`
 returns 404, not 400: no route matches, so from the router's point of
 view that URL does not exist.
+
+### Exercise 2 — Route parameter name mismatch
+Renaming `GetOne(int id)` to `GetOne(int restaurantId)` while the
+template stays `{id:int}` makes the endpoint return 404 even for a
+restaurant that exists, because `restaurantId` binds to its default 0.
+It is not a compile error because binding matches names at run time;
+the compiler never checks the template against the parameter list.
+The correct matching name `id` is kept in the code.
