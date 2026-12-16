@@ -15,3 +15,7 @@ Swagger URL: http://localhost:5217/swagger
 ### Exercise 1 — Scaffold
 Scaffolded as a controllers Web API (`dotnet new webapi --use-controllers`),
 weather sample deleted. Swagger loads at the URL above in Development.
+
+### Exercise 2 — Health endpoint
+`GET /api/v1/health` returns 200 with the current UTC time and the
+environment name.
