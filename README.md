@@ -71,3 +71,10 @@ System.InvalidOperationException: Unable to resolve service for type
 
 The message told me exactly which service registration was missing and
 which controller needed it. The registration is restored in `Program.cs`.
+
+### Exercise 8 — Middleware order
+With `UseAuthorization()` placed before `UseAuthentication()`, a
+protected endpoint rejects even a valid caller with 401, because nobody
+has been identified yet when the permission check runs. The correct
+order is restored in `Program.cs`: authentication first, then
+authorization — identify the caller before deciding what they may do.

@@ -2,6 +2,7 @@
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
+builder.Services.AddAuthentication();
 builder.Services.Configure<AddisEats.Api.Options.DeliveryOptions>(
     builder.Configuration.GetSection("Delivery"));
 builder.Services.AddScoped<AddisEats.Api.Services.IClock, AddisEats.Api.Services.SystemClock>();
@@ -18,6 +19,8 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+// Authentication (who are you) must run before authorization (are you allowed).
+app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
 app.Run();
