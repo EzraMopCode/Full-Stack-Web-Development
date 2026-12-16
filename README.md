@@ -581,3 +581,11 @@ Warning, default Information. Expected volume for one request:
 framework startup/routing lines disappear, leaving our timing line,
 audit lines and business events — a handful instead of dozens.
 Not measured live (no dotnet here).
+
+### Exercise 3 — Correlation id inside OrderService
+The scope opened by `CorrelationIdMiddleware` now carries
+`CorrelationId` and `Path`; a line written deep inside
+`OrderService` inherits both. It got there because the scope is
+ambient for the whole request — downstream code never passes it.
+Filter on the id returned in an error body and the whole request
+appears in order. (Expected from the code, not observed live.)

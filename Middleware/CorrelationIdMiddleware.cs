@@ -26,7 +26,10 @@ public class CorrelationIdMiddleware
         });
 
         using (_log.BeginScope(new Dictionary<string, object>
-               { ["CorrelationId"] = id }))
+               {
+                   ["CorrelationId"] = id,
+                   ["Path"] = ctx.Request.Path.Value!
+               }))
         {
             await _next(ctx);   // every log line inside carries the id
         }
