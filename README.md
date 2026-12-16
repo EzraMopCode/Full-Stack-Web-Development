@@ -492,3 +492,10 @@ logging), timing third (measures everything below). Console logging
 has `IncludeScopes` on, so the expected timing line carries the id:
 `=> CorrelationId:<id> GET /api/v1/restaurants -> 200 in 12ms`
 (expected from the code; no dotnet on this machine to observe it).
+
+### Exercise 4 — ApiKeyMiddleware on a Map branch
+`/admin` is a `Map` branch with its own pipeline. Without
+`X-Api-Key` it short-circuits with 401 `UNAUTHORIZED` in the usual
+ProblemDetails shape and nothing downstream runs; with the key
+(config `Admin:ApiKey`, dev default `addis-admin-dev-key`) it
+answers "Admin area." The main API is unaffected.

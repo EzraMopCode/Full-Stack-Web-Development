@@ -102,3 +102,14 @@ Content-Type: application/json
 
 { "restaurantId": 1, "name": "Kitfo", "category": "Mains",
   "priceEtb": 480.505 }
+
+### admin without key -> 401 UNAUTHORIZED, controller never runs
+GET {{host}}/admin
+
+### admin with key -> 200 Admin area.
+GET {{host}}/admin
+X-Api-Key: addis-admin-dev-key
+
+### correlation id is echoed back on the response
+GET {{host}}/api/v1/restaurants
+X-Correlation-Id: ezra-test-123

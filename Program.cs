@@ -57,6 +57,13 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 app.UseCors("frontend");     // before auth and MapControllers
+// A branch with its own pipeline: /admin leaves the main chain.
+app.Map("/admin", branch =>
+{
+    branch.UseMiddleware<AddisEats.Api.Middleware.ApiKeyMiddleware>();
+    branch.Run(async ctx =>
+        await ctx.Response.WriteAsync("Admin area."));
+});
 // Authentication (who are you) must run before authorization (are you allowed).
 app.UseAuthentication();
 app.UseAuthorization();
