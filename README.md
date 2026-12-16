@@ -126,3 +126,9 @@ as scoped and injected into `RestaurantsController`.
 `limit` (default 20), returning `{ data, page, pageSize }`. Results are
 ordered by name before paging, so at `limit=5` page 2 is different
 from page 1.
+
+### Exercise 6 — Nested menu route
+`GET /api/v1/restaurants/{id}/menu` with optional `category`.
+A menu for a restaurant that does not exist is 404, because the client
+asked about something that is not there; a real restaurant with no
+matching items is 200 with an empty array, because that is truthful.

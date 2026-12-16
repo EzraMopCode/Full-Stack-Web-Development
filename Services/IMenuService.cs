@@ -7,5 +7,6 @@ public interface IMenuService
 {
     IReadOnlyList<MenuItem> GetAll(string? category);
     MenuItem? GetById(int id);
-    MenuItem Add(string name, string category, decimal priceEtb);
+    IReadOnlyList<MenuItem> ForRestaurant(int restaurantId, string? category);
+    MenuItem Add(int restaurantId, string name, string category, decimal priceEtb);
 }
