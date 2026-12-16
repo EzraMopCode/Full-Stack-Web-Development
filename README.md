@@ -78,3 +78,22 @@ protected endpoint rejects even a valid caller with 401, because nobody
 has been identified yet when the permission check runs. The correct
 order is restored in `Program.cs`: authentication first, then
 authorization — identify the caller before deciding what they may do.
+
+### Mini-project — The Addis Eats menu API
+`MenuService` sits behind `IMenuService`, registered as scoped.
+`MenuOptions.DefaultPageSize` comes from `appsettings.json` and is
+injected into `MenuController`.
+
+| Endpoint | Success | Failure |
+| --- | --- | --- |
+| `GET /api/v1/health` | 200 | — |
+| `GET /api/v1/delivery` | 200 | — |
+| `GET /api/v1/menu?category=Mains` | 200 | — |
+| `GET /api/v1/menu/{id}` | 200 | 404 when the item does not exist |
+| `POST /api/v1/menu` | 201 with `Location` header | 400 when `priceEtb` is not positive |
+
+Example POST body:
+
+```json
+{ "name": "Kitfo", "category": "Mains", "priceEtb": 550 }
+```
