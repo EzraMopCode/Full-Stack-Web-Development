@@ -35,14 +35,20 @@ public class MenuController : ControllerBase
     // GET /api/v1/menu/1 -> 200, or 404 when there is no such item.
     [HttpGet("{id:int}")]
     public ActionResult<MenuItemDto> GetById(int id)
-        => _menu.GetById(id) is { } found ? Ok(found.ToDto()) : NotFound();
+        => _menu.GetById(id) is { } found
+            ? Ok(found.ToDto())
+            : ProblemResults.Create(404, "MENU_ITEM_NOT_FOUND",
+                "Menu item not found",
+                $"We could not find menu item {id}.");
 
     // POST /api/v1/menu -> 201 with Location, or 400 for a bad price.
     [HttpPost]
     public ActionResult<MenuItemDto> Create([FromBody] CreateMenuItemRequest request)
     {
         if (request.PriceEtb <= 0m)
-            return BadRequest(new { Error = "PriceEtb must be positive." });
+            return ProblemResults.Create(422, "AMOUNT_INVALID",
+                "Amount invalid",
+                "The amount must be greater than zero.");
 
         var created = _menu.Add(request.RestaurantId, request.Name, request.Category, request.PriceEtb);
         return CreatedAtAction(nameof(GetById), new { id = created.Id }, created.ToDto());

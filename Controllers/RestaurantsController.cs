@@ -36,7 +36,7 @@ public class RestaurantsController : ControllerBase
     public ActionResult<RestaurantDto> GetOne(int id)
     {
         var found = _service.GetById(id);
-        if (found is null) return NotFound();   // 404
+        if (found is null) return RestaurantNotFound(id);
         return found.ToDto();                   // implicit 200, DTO only
     }
 
@@ -46,7 +46,7 @@ public class RestaurantsController : ControllerBase
     public ActionResult<RestaurantDto> GetBySlug(string slug)
     {
         var found = _service.GetBySlug(slug);
-        if (found is null) return NotFound();
+        if (found is null) return RestaurantNotFound(slug);
         return Ok(found.ToDto());
     }
 
@@ -56,9 +56,14 @@ public class RestaurantsController : ControllerBase
     public ActionResult<PagedResult<MenuItemDto>> GetMenu(
         int id, [FromQuery] string? category)
     {
-        if (_service.GetById(id) is null) return NotFound();
+        if (_service.GetById(id) is null) return RestaurantNotFound(id);
         var items = _menu.ForRestaurant(id, category)
                          .Select(m => m.ToDto()).ToList();
         return Ok(new PagedResult<MenuItemDto>(items, 1, items.Count, items.Count));
     }
+
+    private static ObjectResult RestaurantNotFound(object id)
+        => ProblemResults.Create(404, "RESTAURANT_NOT_FOUND",
+            "Restaurant not found",
+            $"We could not find restaurant {id}.");
 }

@@ -234,7 +234,7 @@ Every collection uses the same envelope:
 | GET | `/api/v1/restaurants/{id}/menu` | `id:int` | `category` | 200 envelope, empty `data` when nothing matches | 404 restaurant missing |
 | GET | `/api/v1/menu` | — | `category` | 200 envelope | — |
 | GET | `/api/v1/menu/{id}` | `id:int` | — | 200 | 404 missing |
-| POST | `/api/v1/menu` | — | — | 201 + `Location` | 400 non-positive `priceEtb` |
+| POST | `/api/v1/menu` | — | — | 201 + `Location` | 422 `AMOUNT_INVALID` non-positive `priceEtb` |
 | GET | `/api/v1/orders/{id}` | `id:int` | — | 200 | 404 missing |
 | POST | `/api/v1/orders` | — | — | 201 + `Location` | 400 when the body cannot bind |
 | PATCH | `/api/v1/orders/{id}/status` | `id:int` | — | 200 | 404 missing, 400 unknown status |
@@ -355,3 +355,16 @@ clients sending parameters this version does not know yet, and it
 keeps additive changes safe. The cost is that a client typo like
 `?arae=Bole` silently returns everything instead of an error; that
 trade-off is accepted and documented here.
+
+### Capstone — Week 12 design alignment
+No new features. `limit` is clamped to 1–50 and `page` to at least 1
+in `RestaurantQuery`, so no collection can be unbounded. Every error
+this API produces itself is now the one ProblemDetails shape with a
+catalogue `code`; binding failures already had that shape from the
+framework. A non-positive menu price is 422 `AMOUNT_INVALID` (it
+parsed cleanly, it breaks a business rule). Placing an order for a
+missing restaurant is 404, `qty` below 1 is 422, and changing a
+delivered or cancelled order is 409 — bad input never returns 500.
+200 reads and updates, 201 creates with `Location`; 204 is not used
+yet because this API has no delete operation, and adding one would
+be a new feature.

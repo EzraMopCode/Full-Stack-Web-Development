@@ -41,3 +41,12 @@ Content-Type: application/json
 
 ### unknown query parameter is ignored -> same result as without it
 GET {{host}}/api/v1/restaurants?area=Bole&unknown=1
+
+### limit is capped at 50 -> pageSize 50, never unbounded
+GET {{host}}/api/v1/restaurants?limit=100000
+
+### negative price -> 422 AMOUNT_INVALID problem body
+POST {{host}}/api/v1/menu
+Content-Type: application/json
+
+{ "restaurantId": 1, "name": "Kitfo", "category": "Mains", "priceEtb": 0 }
