@@ -2,6 +2,9 @@
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
+builder.Services.AddCors(o => o.AddPolicy("frontend", p =>
+    p.WithOrigins("http://localhost:5173")    // Vite frontend
+     .AllowAnyHeader().AllowAnyMethod()));
 builder.Services.AddAuthentication();
 builder.Services.Configure<AddisEats.Api.Options.DeliveryOptions>(
     builder.Configuration.GetSection("Delivery"));
@@ -23,6 +26,7 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.UseCors("frontend");     // before auth and MapControllers
 // Authentication (who are you) must run before authorization (are you allowed).
 app.UseAuthentication();
 app.UseAuthorization();

@@ -136,3 +136,8 @@ matching items is 200 with an empty array, because that is truthful.
 ### Exercise 7 — Saved requests
 `AddisEats.Api.http` holds four requests: all restaurants, filtered
 and paged, one restaurant's menu, and the 404 case.
+
+### Exercise 8 — CORS
+CORS policy `frontend` allows the Module 3 Vite app at
+`http://localhost:5173`, applied with `UseCors` before authentication
+and `MapControllers`, so the browser accepts the API responses.
