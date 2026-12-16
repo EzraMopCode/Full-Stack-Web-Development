@@ -554,3 +554,14 @@ bound arguments exist only inside MVC, after routing and binding.
 10. `UseAuthentication` — who the caller is (scheme Day 61).
 11. `UseAuthorization` — whether they may proceed (Day 62).
 12. `MapControllers` — terminal; the controller finally runs.
+
+### Capstone — Week 12 pipeline
+Three custom middleware (exception, correlation, timing) plus the
+ApiKey short-circuit on `/admin`, one audit action filter, no
+scoped service in any middleware constructor, and the pipeline in
+canonical order with the rate limiter commented in its Day 63
+position. Authentication/authorization stay active (present since
+Day 54) rather than commented, so nothing regresses; their scheme
+and policies land Days 61–62. Log output from correct and
+reordered pipelines could not be recorded: no dotnet on this
+machine, and no protected endpoint exists yet to reorder against.

@@ -59,7 +59,7 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
-app.UseCors("frontend");     // before auth and MapControllers
+app.UseCors("frontend");     // preflight answered before routing
 // A branch with its own pipeline: /admin leaves the main chain.
 app.Map("/admin", branch =>
 {
@@ -67,8 +67,10 @@ app.Map("/admin", branch =>
     branch.Run(async ctx =>
         await ctx.Response.WriteAsync("Admin area."));
 });
+app.UseRouting();           // selects the endpoint, does not run it
+// app.UseRateLimiter();    // Day 63 — after routing, per-endpoint limits
 // Authentication (who are you) must run before authorization (are you allowed).
-app.UseAuthentication();
-app.UseAuthorization();
-app.MapControllers();
+app.UseAuthentication();    // scheme arrives Day 61
+app.UseAuthorization();     // policies arrive Day 62
+app.MapControllers();       // terminal: controllers run last
 app.Run();
