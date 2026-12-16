@@ -58,3 +58,16 @@ No controller changed, because controllers depend on the interface.
 `appsettings.json` (`FreeAboveEtb` 1000, `DefaultFeeEtb` 80) and
 injected into `DeliveryController`. `GET /api/v1/delivery` returns
 200 with both values.
+
+### Exercise 7 — Missing registration
+Removing the `AddScoped<IClock, SystemClock>()` registration and calling
+`GET /api/v1/health` gives this exception:
+
+```
+System.InvalidOperationException: Unable to resolve service for type
+'AddisEats.Api.Services.IClock' while attempting to activate
+'AddisEats.Api.Controllers.HealthController'.
+```
+
+The message told me exactly which service registration was missing and
+which controller needed it. The registration is restored in `Program.cs`.
