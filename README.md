@@ -271,3 +271,16 @@ Everything that only narrows a collection — `area`, `areas`,
 `maxFeeEtb`, `category`, `page`, `limit` — is a filter and already
 lives in the query string. Nothing was in the wrong place, so nothing
 moved; the audit itself is the record.
+
+### Exercise 3 — Verbs in paths
+No verb appears in any path in this API: the HTTP method carries the
+verb (`POST /orders` creates, `PATCH /orders/{id}/status` updates).
+The one operation that tempts a verb is cancelling an order, written
+three ways: (1) `PATCH /orders/{id}/status` with
+`{ "status": "Cancelled" }` — state as a sub-resource; (2)
+`POST /orders/{id}/cancellations` with a reason — the event as a
+resource; (3) `POST /orders/{id}/cancel` — a named verb, last resort.
+Chosen: option 1, already implemented, because cancellation is a
+status transition and needs no separate resource yet. A future
+`POST /api/v1/auth/login` will be a deliberate verb path, because
+login is not a resource.
