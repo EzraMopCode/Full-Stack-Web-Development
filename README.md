@@ -178,3 +178,8 @@ The correct matching name `id` is kept in the code.
 `Limit` (default 20), bound with `[FromQuery]` and passed to the
 service unchanged. Filters are nullable, so "not supplied" (null) is
 different from a real value like `maxFeeEtb=0`.
+
+### Exercise 4 — Multi-value filter
+`Areas` is a list, so `?areas=Bole&areas=Piassa` filters across both
+areas (5 + 2 = 7 restaurants). Sending no `areas` returns everything,
+because the list starts empty (`= new()`), never null.

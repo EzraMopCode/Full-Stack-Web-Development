@@ -25,6 +25,7 @@ public class RestaurantService : IRestaurantService
         => _all
             .Where(r => r.IsActive)
             .Where(r => q.Area == null || r.Area == q.Area)
+            .Where(r => q.Areas.Count == 0 || q.Areas.Contains(r.Area))
             .Where(r => q.MaxFeeEtb == null || r.DeliveryFeeEtb <= q.MaxFeeEtb);
 
     // Null means "no such restaurant"; the controller turns it into 404.
