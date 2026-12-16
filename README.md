@@ -480,3 +480,8 @@ Accepts an incoming `X-Correlation-Id` or generates one, sets
 `TraceIdentifier` (so Day 58 error bodies carry it as `traceId`),
 returns it on every response header, and opens a log scope so every
 downstream log line carries it without knowing it exists.
+
+### Exercise 2 — RequestTimingMiddleware
+Logs method, path, status and elapsed milliseconds, at Warning
+above 1000ms so slow requests are findable in one query. The
+`finally` means the line is written even when downstream throws.
