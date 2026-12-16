@@ -417,3 +417,12 @@ sees its own value.
 `MENU_ITEM_NOT_FOUND` 404 and `MENU_ITEM_NOT_IN_RESTAURANT` 422.
 Business rules moved out of the controller into the service; the
 controller only translates the Result into ProblemDetails.
+
+### Exercise 6 — Never trust a client total
+There is no `totalEtb` on the request type, so there is nothing to
+remove — it was never accepted. The server computes
+`subtotalEtb` from menu prices, `deliveryFeeEtb` from the
+restaurant (free at or above the configured 1000 ETB), and
+`totalEtb` as their sum. Ordering 2 × Doro Wat at restaurant 1
+while sending `"totalEtb": 1` still totals 640 + 80 = **720 ETB**;
+the sent field is ignored. Above 1000 ETB the fee drops to 0.

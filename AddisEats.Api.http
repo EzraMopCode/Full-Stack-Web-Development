@@ -50,3 +50,17 @@ POST {{host}}/api/v1/menu
 Content-Type: application/json
 
 { "restaurantId": 1, "name": "Kitfo", "category": "Mains", "priceEtb": 0 }
+
+### Day 58: order with items and phone -> 201, totals computed by server
+POST {{host}}/api/v1/orders
+Content-Type: application/json
+
+{ "restaurantId": 1, "area": "Bole", "phone": "0911234567",
+  "items": [ { "menuItemId": 1, "qty": 2 } ] }
+
+### attempt to order for 1 ETB: totalEtb is not a field, it is ignored
+POST {{host}}/api/v1/orders
+Content-Type: application/json
+
+{ "restaurantId": 1, "area": "Bole", "phone": "0911234567",
+  "totalEtb": 1, "items": [ { "menuItemId": 1, "qty": 2 } ] }

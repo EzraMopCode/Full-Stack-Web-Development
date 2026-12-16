@@ -76,8 +76,14 @@ public class OrderService : IOrderService
                 Area = req.Area,
                 Phone = req.Phone,
                 Items = lines,
-                ScheduledFor = req.IsScheduled ? req.ScheduledFor : null
+                ScheduledFor = req.IsScheduled ? req.ScheduledFor : null,
+                // Money is computed here, from our menu prices.
+                SubtotalEtb = lines.Sum(l => l.UnitPriceEtb * l.Qty)
             };
+            order.DeliveryFeeEtb =
+                order.SubtotalEtb >= _delivery.FreeAboveEtb
+                    ? 0m : restaurant.DeliveryFeeEtb;
+            order.TotalEtb = order.SubtotalEtb + order.DeliveryFeeEtb;
             Orders.Add(order);
             return Result<Order>.Ok(order);
         }
