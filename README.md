@@ -141,3 +141,19 @@ and paged, one restaurant's menu, and the 404 case.
 CORS policy `frontend` allows the Module 3 Vite app at
 `http://localhost:5173`, applied with `UseCors` before authentication
 and `MapControllers`, so the browser accepts the API responses.
+
+### Capstone — Week 11 checkpoint
+Three read endpoints over seeded data: twelve restaurants, six menu
+items each (72 items). No entity is returned from any endpoint; only
+DTOs leave the API.
+
+| Endpoint | Query parameters | Success | Failure |
+| --- | --- | --- | --- |
+| `GET /api/v1/restaurants` | `area`, `page` (1), `limit` (20) | 200 `{ data, page, pageSize }` | — |
+| `GET /api/v1/restaurants/{id}` | — | 200 | 404 when the restaurant does not exist |
+| `GET /api/v1/restaurants/{id}/menu` | `category` | 200, empty array when nothing matches | 404 when the restaurant does not exist |
+| `GET /api/v1/menu` | `category` | 200 | — |
+| `GET /api/v1/menu/{id}` | — | 200 | 404 when the item does not exist |
+| `POST /api/v1/menu` | — | 201 with `Location` | 400 when `priceEtb` is not positive |
+| `GET /api/v1/health` | — | 200 | — |
+| `GET /api/v1/delivery` | — | 200 | — |

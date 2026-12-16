@@ -29,6 +29,15 @@ public class RestaurantsController : ControllerBase
         return Ok(new { data = results, page, pageSize = limit });
     }
 
+    // GET /api/v1/restaurants/{id} -> 200, or 404 when it does not exist.
+    [HttpGet("{id}")]
+    public IActionResult GetOne(int id)
+    {
+        var found = _service.GetById(id);
+        if (found is null) return NotFound();   // 404
+        return Ok(found.ToDto());               // 200, DTO only
+    }
+
     // GET /api/v1/restaurants/{id}/menu?category=Mains
     // No such restaurant -> 404. Restaurant with no items -> 200 [].
     [HttpGet("{id}/menu")]
