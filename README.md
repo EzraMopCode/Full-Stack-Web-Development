@@ -38,3 +38,17 @@ not from `DateTime.UtcNow` inside the controller.
 Transient and scoped look the same with one injection per request;
 they differ inside a single request, where transient makes a new
 object per ask and scoped reuses one. Final registration kept: scoped.
+
+### Exercise 5 — Second payment provider
+`CbeBirrProvider` implements the same `IPaymentProvider` interface as
+`TeleBirrProvider`. Switching the app from TeleBirr to CBE Birr changed
+exactly one line in `Program.cs`:
+
+```csharp
+// before
+builder.Services.AddScoped<IPaymentProvider, TeleBirrProvider>();
+// after
+builder.Services.AddScoped<IPaymentProvider, CbeBirrProvider>();
+```
+
+No controller changed, because controllers depend on the interface.
