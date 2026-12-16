@@ -259,3 +259,15 @@ Every collection uses the same envelope:
 | PATCH | `/api/v1/orders/{id}/status` | Change an order's status | 200 | 400 unknown status; 404 `ORDER_NOT_FOUND`; 409 delivered/cancelled conflict |
 | GET | `/api/v1/health` | Service health | 200 | — |
 | GET | `/api/v1/delivery` | Delivery settings | 200 | — |
+
+### Exercise 2 — Identifier or filter?
+Every path segment, marked: `api` and `v1` are the version prefix;
+`restaurants`, `menu`, `orders`, `health`, `delivery` are collection
+names; `{id}` and `{slug}` are identifiers, so they belong in the
+path; `menu` under a restaurant and `status` under an order are
+sub-resources that belong to their parent; `by-slug` is a literal
+marker so the slug route cannot collide with `{id:int}`.
+Everything that only narrows a collection — `area`, `areas`,
+`maxFeeEtb`, `category`, `page`, `limit` — is a filter and already
+lives in the query string. Nothing was in the wrong place, so nothing
+moved; the audit itself is the record.
