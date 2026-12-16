@@ -395,3 +395,10 @@ checked against the pattern:
 | `091123456` | rejected — too short |
 | `+251811234567` | rejected — 8 after +251 |
 | `0911abc4567` | rejected — letters |
+
+### Exercise 3 — EtbAmountAttribute
+Applied to `priceEtb` on menu creation. `480.50` is accepted;
+`480.505` is rejected ("At most two decimals."), as are `0` and
+negative amounts ("Must be above zero."). This moves the Day 57
+manual 422 price check to layer 3, so it is now part of the
+automatic 400 `VALIDATION_FAILED` with every other field failure.

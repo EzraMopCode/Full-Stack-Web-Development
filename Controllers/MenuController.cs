@@ -41,15 +41,10 @@ public class MenuController : ControllerBase
                 "Menu item not found",
                 $"We could not find menu item {id}.");
 
-    // POST /api/v1/menu -> 201 with Location, or 400 for a bad price.
+    // POST /api/v1/menu -> 201 with Location; bad fields are the automatic 400.
     [HttpPost]
     public ActionResult<MenuItemDto> Create([FromBody] CreateMenuItemRequest request)
     {
-        if (request.PriceEtb <= 0m)
-            return ProblemResults.Create(422, "AMOUNT_INVALID",
-                "Amount invalid",
-                "The amount must be greater than zero.");
-
         var created = _menu.Add(request.RestaurantId, request.Name, request.Category, request.PriceEtb);
         return CreatedAtAction(nameof(GetById), new { id = created.Id }, created.ToDto());
     }
