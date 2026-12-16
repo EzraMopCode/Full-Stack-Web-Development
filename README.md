@@ -115,3 +115,8 @@ Weather sample was already deleted on Day 54; `.gitignore` covers
 Twelve restaurants in `Data/RestaurantSeed.cs`, unevenly spread:
 Bole 5, Kazanchis 3, Piassa 2, Megenagna 2, with realistic ETB
 delivery fees.
+
+### Exercise 4 — Restaurant service
+`IRestaurantService` with `Search`, `GetById` and `CountAll`;
+`RestaurantService` runs the LINQ chain over the seed data. Registered
+as scoped and injected into `RestaurantsController`.
