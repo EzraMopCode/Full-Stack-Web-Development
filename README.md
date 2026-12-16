@@ -499,3 +499,27 @@ has `IncludeScopes` on, so the expected timing line carries the id:
 ProblemDetails shape and nothing downstream runs; with the key
 (config `Admin:ApiKey`, dev default `addis-admin-dev-key`) it
 answers "Admin area." The main API is unaffected.
+
+### Exercise 5 — The lifetime trap
+A convention middleware is built once at startup, so a scoped
+service in its constructor is captured for the life of the app:
+
+```csharp
+// WRONG — captures the first request's instance, forever
+public RequestTimingMiddleware(RequestDelegate next,
+                               IOrderService orders) { }
+// RIGHT — a fresh scoped instance for THIS request
+public async Task InvokeAsync(HttpContext ctx, IOrderService orders)
+{
+    await _next(ctx);
+}
+```
+
+Not observed live (no dotnet here, and no two terminals to race).
+Expected: in Development, scope validation usually refuses the
+captive scoped service at startup with the Day 54 container
+message; with validation off it compiles, starts, works for the
+first request, and breaks only when two customers order at once —
+Almaz in Bole and Dawit in Piassa sharing one object. None of our
+middleware constructors take a scoped service: loggers and
+configuration are singletons, which is safe.
