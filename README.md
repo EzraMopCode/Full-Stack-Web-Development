@@ -617,3 +617,11 @@ endpoints, realistic Addis examples on `CreateOrderRequest` so
 Every controller is tagged; the OpenApiInfo header names the API
 and tells clients to switch on the error `code`. No screenshot:
 Swagger cannot run on this machine (no dotnet).
+
+### Exercise 8 — Exported specification
+`docs/openapi.json` is committed and importable into Postman
+without edits. It was written by hand to match the code because
+the app cannot run on this machine; regenerate it from the running
+app (`curl http://localhost:5217/swagger/v1/swagger.json -o
+docs/openapi.json`) at the first live run and commit the diff.
+No endpoint is expected to fail import.
