@@ -589,3 +589,14 @@ The scope opened by `CorrelationIdMiddleware` now carries
 ambient for the whole request — downstream code never passes it.
 Filter on the id returned in an error body and the whole request
 appears in order. (Expected from the code, not observed live.)
+
+### Exercise 4 — Personal-data audit
+No hour of live logs exists here, so every log call was read
+instead. Findings: the audit filter logged argument **values**,
+which can carry a phone number inside a request object — fixed to
+log argument names only. Timing/exception lines log method, path
+and status (a slug at most, no person). `OrderService` logs ids,
+area and totals, never the phone. No tokens, bodies, addresses or
+connection strings anywhere. Test applied: if this log were
+emailed to the wrong person, they would learn order counts and
+areas, not who a customer is or how to act as them.

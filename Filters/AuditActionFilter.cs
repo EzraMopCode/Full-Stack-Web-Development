@@ -14,8 +14,9 @@ public class AuditActionFilter : IActionFilter
 
     public void OnActionExecuting(ActionExecutingContext ctx)
     {
-        var args = string.Join(", ", ctx.ActionArguments
-            .Select(a => $"{a.Key}={a.Value}"));
+        // Argument NAMES only. Values can carry a phone number or
+        // a whole request body; logs outlive the request.
+        var args = string.Join(", ", ctx.ActionArguments.Keys);
         _log.LogInformation("Action {Action} args [{Args}]",
             ctx.ActionDescriptor.DisplayName, args);
     }
