@@ -120,3 +120,9 @@ delivery fees.
 `IRestaurantService` with `Search`, `GetById` and `CountAll`;
 `RestaurantService` runs the LINQ chain over the seed data. Registered
 as scoped and injected into `RestaurantsController`.
+
+### Exercise 5 — Restaurant collection
+`GET /api/v1/restaurants` with optional `area`, `page` (default 1) and
+`limit` (default 20), returning `{ data, page, pageSize }`. Results are
+ordered by name before paging, so at `limit=5` page 2 is different
+from page 1.
