@@ -22,11 +22,13 @@ public class RestaurantsController : ControllerBase
     // GET /api/v1/restaurants?area=Bole&maxFeeEtb=80&page=1&limit=5
     // The controller binds the query object and passes it unchanged.
     [HttpGet]
-    public IActionResult GetAll([FromQuery] RestaurantQuery q)
+    public ActionResult<PagedResult<RestaurantDto>> GetAll(
+        [FromQuery] RestaurantQuery q)
     {
         var results = _service.Search(q)
                               .Select(r => r.ToDto()).ToList();
-        return Ok(new { data = results, page = q.Page, pageSize = q.Limit });
+        return Ok(new PagedResult<RestaurantDto>(
+            results, q.Page, q.Limit, _service.CountAll(q)));
     }
 
     // GET /api/v1/restaurants/{id} -> 200, or 404 when it does not exist.
@@ -41,7 +43,7 @@ public class RestaurantsController : ControllerBase
     // GET /api/v1/restaurants/by-slug/yod-abyssinia
     // A distinct literal path, so it can never collide with {id:int}.
     [HttpGet("by-slug/{slug}")]
-    public IActionResult GetBySlug(string slug)
+    public ActionResult<RestaurantDto> GetBySlug(string slug)
     {
         var found = _service.GetBySlug(slug);
         if (found is null) return NotFound();
@@ -51,11 +53,12 @@ public class RestaurantsController : ControllerBase
     // GET /api/v1/restaurants/{id}/menu?category=Mains
     // No such restaurant -> 404. Restaurant with no items -> 200 [].
     [HttpGet("{id:int}/menu")]
-    public IActionResult GetMenu(int id, [FromQuery] string? category)
+    public ActionResult<PagedResult<MenuItemDto>> GetMenu(
+        int id, [FromQuery] string? category)
     {
         if (_service.GetById(id) is null) return NotFound();
         var items = _menu.ForRestaurant(id, category)
                          .Select(m => m.ToDto()).ToList();
-        return Ok(items);
+        return Ok(new PagedResult<MenuItemDto>(items, 1, items.Count, items.Count));
     }
 }

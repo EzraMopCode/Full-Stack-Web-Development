@@ -22,18 +22,24 @@ public class MenuController : ControllerBase
 
     // GET /api/v1/menu?category=Mains -> 200 with the list.
     [HttpGet]
-    public IActionResult GetAll([FromQuery] string? category)
-        => Ok(_menu.GetAll(category).Take(_options.DefaultPageSize)
-                   .Select(m => m.ToDto()));
+    public ActionResult<PagedResult<MenuItemDto>> GetAll(
+        [FromQuery] string? category)
+    {
+        var all = _menu.GetAll(category);
+        var page = all.Take(_options.DefaultPageSize)
+                      .Select(m => m.ToDto()).ToList();
+        return Ok(new PagedResult<MenuItemDto>(
+            page, 1, _options.DefaultPageSize, all.Count));
+    }
 
     // GET /api/v1/menu/1 -> 200, or 404 when there is no such item.
     [HttpGet("{id:int}")]
-    public IActionResult GetById(int id)
+    public ActionResult<MenuItemDto> GetById(int id)
         => _menu.GetById(id) is { } found ? Ok(found.ToDto()) : NotFound();
 
     // POST /api/v1/menu -> 201 with Location, or 400 for a bad price.
     [HttpPost]
-    public IActionResult Create([FromBody] CreateMenuItemRequest request)
+    public ActionResult<MenuItemDto> Create([FromBody] CreateMenuItemRequest request)
     {
         if (request.PriceEtb <= 0m)
             return BadRequest(new { Error = "PriceEtb must be positive." });

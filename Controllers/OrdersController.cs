@@ -31,4 +31,14 @@ public class OrdersController : ControllerBase
                                new { id = order.Id },
                                order.ToDto());
     }
+
+    // PATCH /api/v1/orders/{id}/status -> 200 with the updated order, or 404.
+    [HttpPatch("{id:int}/status")]
+    public ActionResult<OrderDto> UpdateStatus(
+        int id, [FromBody] UpdateOrderStatusRequest req)
+    {
+        var updated = _orders.UpdateStatus(id, req.Status);
+        if (updated is null) return NotFound();
+        return updated.ToDto();
+    }
 }

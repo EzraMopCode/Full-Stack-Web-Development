@@ -11,3 +11,30 @@ GET {{host}}/api/v1/restaurants/1/menu
 
 ### the 404 case
 GET {{host}}/api/v1/restaurants/9999
+
+### fails the int route constraint -> 404, not 400
+GET {{host}}/api/v1/restaurants/abc
+
+### multi-value areas filter
+GET {{host}}/api/v1/restaurants?areas=Bole&areas=Piassa
+
+### max delivery fee filter
+GET {{host}}/api/v1/restaurants?maxFeeEtb=80
+
+### by slug
+GET {{host}}/api/v1/restaurants/by-slug/yod-abyssinia
+
+### place an order -> 201 with Location
+POST {{host}}/api/v1/orders
+Content-Type: application/json
+
+{ "restaurantId": 1, "area": "Bole", "qty": 2 }
+
+### read one order
+GET {{host}}/api/v1/orders/1
+
+### update order status
+PATCH {{host}}/api/v1/orders/1/status
+Content-Type: application/json
+
+{ "status": "Preparing" }

@@ -95,7 +95,7 @@ injected into `MenuController`.
 Example POST body:
 
 ```json
-{ "name": "Kitfo", "category": "Mains", "priceEtb": 550 }
+{ "restaurantId": 1, "name": "Kitfo", "category": "Mains", "priceEtb": 550 }
 ```
 
 ## Day 55 — Building the First API
@@ -221,3 +221,22 @@ One response body, before and after:
 // after: enum as a string, nulls omitted
 { "id": 1, "restaurantId": 1, "area": "Bole", "qty": 2, "status": "Placed" }
 ```
+
+### Capstone — Week 12 route table
+Every collection uses the same envelope:
+`{ data, page, pageSize, total }`. Single items are not wrapped.
+
+| Verb | Route | Constraints | Query parameters | Success | Failure |
+| --- | --- | --- | --- | --- | --- |
+| GET | `/api/v1/restaurants` | — | `area`, `areas` (repeat), `maxFeeEtb`, `page` (1), `limit` (20) | 200 envelope | 400 when a value cannot bind, e.g. `page=abc` |
+| GET | `/api/v1/restaurants/{id}` | `id:int` | — | 200 | 404 missing, or constraint fails |
+| GET | `/api/v1/restaurants/by-slug/{slug}` | — | — | 200 | 404 missing |
+| GET | `/api/v1/restaurants/{id}/menu` | `id:int` | `category` | 200 envelope, empty `data` when nothing matches | 404 restaurant missing |
+| GET | `/api/v1/menu` | — | `category` | 200 envelope | — |
+| GET | `/api/v1/menu/{id}` | `id:int` | — | 200 | 404 missing |
+| POST | `/api/v1/menu` | — | — | 201 + `Location` | 400 non-positive `priceEtb` |
+| GET | `/api/v1/orders/{id}` | `id:int` | — | 200 | 404 missing |
+| POST | `/api/v1/orders` | — | — | 201 + `Location` | 400 when the body cannot bind |
+| PATCH | `/api/v1/orders/{id}/status` | `id:int` | — | 200 | 404 missing, 400 unknown status |
+| GET | `/api/v1/health` | — | — | 200 | — |
+| GET | `/api/v1/delivery` | — | — | 200 | — |

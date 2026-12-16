@@ -37,4 +37,16 @@ public class OrderService : IOrderService
             return Orders.FirstOrDefault(o => o.Id == id);
         }
     }
+
+    // Null means "no such order"; the controller turns it into 404.
+    public Order? UpdateStatus(int id, OrderStatus status)
+    {
+        lock (Gate)
+        {
+            var order = Orders.FirstOrDefault(o => o.Id == id);
+            if (order is null) return null;
+            order.Status = status;
+            return order;
+        }
+    }
 }
