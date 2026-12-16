@@ -379,3 +379,19 @@ attribute with a hand-written message. The automatic 400 from
 via `InvalidModelStateResponseFactory`. All field failures report
 together, before the action runs. The old single `qty` field from
 Day 56 is replaced by order lines.
+
+### Exercise 2 — EthiopianMobileAttribute
+Accepts 09 (Ethio Telecom), 07 (Safaricom Ethiopia) and both +251
+forms; the regex is compiled once in a static field. Eight numbers
+checked against the pattern:
+
+| Number | Result |
+| --- | --- |
+| `0911234567` | valid |
+| `0711234567` | valid |
+| `+251911234567` | valid |
+| `+251711234567` | valid |
+| `0811234567` | rejected — 08 is not a mobile prefix |
+| `091123456` | rejected — too short |
+| `+251811234567` | rejected — 8 after +251 |
+| `0911abc4567` | rejected — letters |

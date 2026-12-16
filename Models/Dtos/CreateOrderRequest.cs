@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using AddisEats.Api.Validation;
 
 namespace AddisEats.Api.Models.Dtos;
 
@@ -17,6 +18,7 @@ public class CreateOrderRequest
     public string Area { get; set; } = "";
 
     [Required(ErrorMessage = "A phone number is required.")]
+    [EthiopianMobile]
     public string Phone { get; set; } = "";
 
     [Required(ErrorMessage = "An order needs at least one item.")]
