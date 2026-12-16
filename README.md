@@ -533,3 +533,9 @@ identically. Once a scheme exists, the reversed order asks "may
 this user proceed" before anyone is identified, so every protected
 route returns 401 for a perfectly valid token. The pipeline keeps
 authentication before authorization.
+
+### Exercise 7 — Audit action filter
+Registered globally; logs the action name and its bound arguments
+before, and the result status after. This could not be middleware
+because middleware only sees the raw request — the action name and
+bound arguments exist only inside MVC, after routing and binding.

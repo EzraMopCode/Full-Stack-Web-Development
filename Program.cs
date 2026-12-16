@@ -4,7 +4,10 @@ using System.Text.Json.Serialization;
 // Register services first, then build the request pipeline.
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddControllers().AddJsonOptions(o =>
+builder.Services.AddScoped<AddisEats.Api.Filters.AuditActionFilter>();
+builder.Services.AddControllers(o =>
+    o.Filters.AddService<AddisEats.Api.Filters.AuditActionFilter>())
+    .AddJsonOptions(o =>
 {
     o.JsonSerializerOptions.PropertyNamingPolicy = JsonNamingPolicy.CamelCase;
     o.JsonSerializerOptions.DefaultIgnoreCondition
