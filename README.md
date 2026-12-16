@@ -472,3 +472,11 @@ first, logging with a trace id and returning ProblemDetails with no
 stack trace; every own error now carries `code` and `traceId`. The
 `.http` file covers every rejection path. `RestaurantQuery` keeps
 its Day 57 clamp instead of range annotations, by design.
+
+## Day 59 — Middleware
+
+### Exercise 1 — CorrelationIdMiddleware
+Accepts an incoming `X-Correlation-Id` or generates one, sets
+`TraceIdentifier` (so Day 58 error bodies carry it as `traceId`),
+returns it on every response header, and opens a log scope so every
+downstream log line carries it without knowing it exists.
