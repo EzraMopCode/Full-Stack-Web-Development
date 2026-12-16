@@ -52,3 +52,9 @@ builder.Services.AddScoped<IPaymentProvider, CbeBirrProvider>();
 ```
 
 No controller changed, because controllers depend on the interface.
+
+### Exercise 6 — DeliveryOptions
+`DeliveryOptions` is bound to the `Delivery` section in
+`appsettings.json` (`FreeAboveEtb` 1000, `DefaultFeeEtb` 80) and
+injected into `DeliveryController`. `GET /api/v1/delivery` returns
+200 with both values.

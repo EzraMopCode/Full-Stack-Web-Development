@@ -2,6 +2,8 @@
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
+builder.Services.Configure<AddisEats.Api.Options.DeliveryOptions>(
+    builder.Configuration.GetSection("Delivery"));
 builder.Services.AddScoped<AddisEats.Api.Services.IClock, AddisEats.Api.Services.SystemClock>();
 builder.Services.AddScoped<AddisEats.Api.Services.IPaymentProvider, AddisEats.Api.Services.CbeBirrProvider>();
 builder.Services.AddEndpointsApiExplorer();
