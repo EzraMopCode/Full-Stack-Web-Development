@@ -44,6 +44,10 @@ var app = builder.Build();
 
 // FIRST, before everything else, so it wraps the whole pipeline.
 app.UseMiddleware<AddisEats.Api.Middleware.ExceptionHandlingMiddleware>();
+// Id before any logging, so the timing line already carries it.
+app.UseMiddleware<AddisEats.Api.Middleware.CorrelationIdMiddleware>();
+// Early, so it measures everything below it.
+app.UseMiddleware<AddisEats.Api.Middleware.RequestTimingMiddleware>();
 
 if (app.Environment.IsDevelopment())
 {

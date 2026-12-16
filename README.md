@@ -485,3 +485,10 @@ downstream log line carries it without knowing it exists.
 Logs method, path, status and elapsed milliseconds, at Warning
 above 1000ms so slow requests are findable in one query. The
 `finally` means the line is written even when downstream throws.
+
+### Exercise 3 — Registration positions
+Exception first (outermost), correlation second (id before any
+logging), timing third (measures everything below). Console logging
+has `IncludeScopes` on, so the expected timing line carries the id:
+`=> CorrelationId:<id> GET /api/v1/restaurants -> 200 in 12ms`
+(expected from the code; no dotnet on this machine to observe it).
