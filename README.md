@@ -402,3 +402,9 @@ Applied to `priceEtb` on menu creation. `480.50` is accepted;
 negative amounts ("Must be above zero."). This moves the Day 57
 manual 422 price check to layer 3, so it is now part of the
 automatic 400 `VALIDATION_FAILED` with every other field failure.
+
+### Exercise 4 — IValidatableObject
+A scheduled order must carry a time, and a time without
+`isScheduled` is rejected. It cannot be a property attribute
+because the rule compares two fields, and an attribute only ever
+sees its own value.

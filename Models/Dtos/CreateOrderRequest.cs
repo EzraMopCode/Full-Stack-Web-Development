@@ -5,7 +5,7 @@ namespace AddisEats.Api.Models.Dtos;
 
 // What the client sends on POST. No totalEtb: money is computed
 // on the server from menu prices, never accepted from a client.
-public class CreateOrderRequest
+public class CreateOrderRequest : IValidatableObject
 {
     [Range(1, int.MaxValue, ErrorMessage = "Unknown restaurant.")]
     public int RestaurantId { get; set; }
@@ -24,6 +24,23 @@ public class CreateOrderRequest
     [Required(ErrorMessage = "An order needs at least one item.")]
     [MinLength(1, ErrorMessage = "An order needs at least one item.")]
     public List<OrderLineRequest> Items { get; set; } = new();
+
+    public bool IsScheduled { get; set; }
+    public DateTime? ScheduledFor { get; set; }
+
+    // Runs only after every attribute above has passed.
+    public IEnumerable<ValidationResult> Validate(
+        ValidationContext context)
+    {
+        if (IsScheduled && ScheduledFor is null)
+            yield return new ValidationResult(
+                "A time is required for a scheduled order.",
+                new[] { nameof(ScheduledFor) });
+        if (!IsScheduled && ScheduledFor is not null)
+            yield return new ValidationResult(
+                "Set isScheduled when you send a time.",
+                new[] { nameof(IsScheduled) });
+    }
 }
 
 public class OrderLineRequest

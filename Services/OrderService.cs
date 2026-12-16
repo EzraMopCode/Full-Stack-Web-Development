@@ -32,7 +32,8 @@ public class OrderService : IOrderService
                 Phone = req.Phone,
                 Items = req.Items
                     .Select(i => new OrderLine(i.MenuItemId, i.Qty, 0m))
-                    .ToList()
+                    .ToList(),
+                ScheduledFor = req.IsScheduled ? req.ScheduledFor : null
             };
             Orders.Add(order);
             return order;

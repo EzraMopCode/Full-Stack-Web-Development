@@ -14,5 +14,6 @@ public class Order
     public decimal SubtotalEtb { get; set; }
     public decimal DeliveryFeeEtb { get; set; }
     public decimal TotalEtb { get; set; }
+    public DateTime? ScheduledFor { get; set; }
     public OrderStatus Status { get; set; } = OrderStatus.Placed;
 }
