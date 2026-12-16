@@ -210,3 +210,14 @@ happy path.
 `POST /api/v1/orders` places an order and returns 201 via
 `CreatedAtAction`, with `Location: /api/v1/orders/{newId}` — a header
 that resolves because `GetOne` reads the same store.
+
+### Exercise 8 — JSON options
+camelCase property names, null values omitted, enums as strings.
+One response body, before and after:
+
+```json
+// before: enum as a number, nulls included
+{ "id": 1, "restaurantId": 1, "area": "Bole", "qty": 2, "status": 0 }
+// after: enum as a string, nulls omitted
+{ "id": 1, "restaurantId": 1, "area": "Bole", "qty": 2, "status": "Placed" }
+```

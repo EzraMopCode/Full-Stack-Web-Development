@@ -1,7 +1,16 @@
+using System.Text.Json;
+using System.Text.Json.Serialization;
+
 // Register services first, then build the request pipeline.
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddControllers();
+builder.Services.AddControllers().AddJsonOptions(o =>
+{
+    o.JsonSerializerOptions.PropertyNamingPolicy = JsonNamingPolicy.CamelCase;
+    o.JsonSerializerOptions.DefaultIgnoreCondition
+        = JsonIgnoreCondition.WhenWritingNull;
+    o.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());
+});
 builder.Services.AddCors(o => o.AddPolicy("frontend", p =>
     p.WithOrigins("http://localhost:5173")    // Vite frontend
      .AllowAnyHeader().AllowAnyMethod()));
