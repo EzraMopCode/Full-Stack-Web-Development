@@ -105,3 +105,8 @@ Same `AddisEats.Api` project from Day 54, now with the four folders:
 `Controllers/`, `Services/`, `Models/` (with `Models/Dtos/`), `Data/`.
 Weather sample was already deleted on Day 54; `.gitignore` covers
 `bin/` and `obj/`.
+
+### Exercise 2 — Entity and DTO
+`Restaurant` is the stored entity; `RestaurantDto` is what HTTP sees.
+`ToDto()` copies only Id, Name, Area and DeliveryFeeEtb, so
+`OwnerPhone` and `CommissionRate` cannot leak in a response.
