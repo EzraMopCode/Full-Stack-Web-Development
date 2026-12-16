@@ -574,3 +574,10 @@ concatenation and no `$` strings in any log call. `OrderService`
 now logs placing/placed as business events with `RestaurantId`,
 `Area`, `OrderId` and `TotalEtb` as fields. The category is the
 full type name, so `AddisEats` in config controls all our code.
+
+### Exercise 2 — Levels per category
+`AddisEats` at Debug, `Microsoft` and EntityFrameworkCore at
+Warning, default Information. Expected volume for one request:
+framework startup/routing lines disappear, leaving our timing line,
+audit lines and business events — a handful instead of dozens.
+Not measured live (no dotnet here).
