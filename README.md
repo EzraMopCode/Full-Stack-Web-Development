@@ -304,3 +304,13 @@ Frontends switch on `code`, never on the message.
 | `AMOUNT_INVALID` | 422 | A zero or negative ETB amount | The amount must be greater than zero. |
 | `PAYMENT_DECLINED` | 402 | TeleBirr refused the charge | Your payment was declined. Please try again. |
 | `INTERNAL_ERROR` | 500 | Our code failed | Something went wrong on our side. |
+
+### Exercise 5 — Status code scenarios
+- A search returning no rows: **200** — the request succeeded and
+  found nothing; 404 would falsely say the endpoint does not exist.
+- Cancelling an order already delivered: **409** — the request is
+  fine, but it clashes with the order's current state.
+- A request with a negative ETB total: **422** — it parsed cleanly
+  but breaks a business rule, so it is not a malformed 400.
+- A valid token belonging to a courier editing a menu: **403** — we
+  know who they are (not 401), they are simply not permitted.
