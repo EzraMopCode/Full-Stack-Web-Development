@@ -37,6 +37,16 @@ public class RestaurantsController : ControllerBase
         return Ok(found.ToDto());               // 200, DTO only
     }
 
+    // GET /api/v1/restaurants/by-slug/yod-abyssinia
+    // A distinct literal path, so it can never collide with {id:int}.
+    [HttpGet("by-slug/{slug}")]
+    public IActionResult GetBySlug(string slug)
+    {
+        var found = _service.GetBySlug(slug);
+        if (found is null) return NotFound();
+        return Ok(found.ToDto());
+    }
+
     // GET /api/v1/restaurants/{id}/menu?category=Mains
     // No such restaurant -> 404. Restaurant with no items -> 200 [].
     [HttpGet("{id:int}/menu")]

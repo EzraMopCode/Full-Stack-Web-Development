@@ -7,5 +7,6 @@ public interface IRestaurantService
 {
     IReadOnlyList<Restaurant> Search(RestaurantQuery q);
     Restaurant? GetById(int id);
+    Restaurant? GetBySlug(string slug);
     int CountAll(RestaurantQuery q);
 }

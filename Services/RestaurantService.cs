@@ -31,4 +31,12 @@ public class RestaurantService : IRestaurantService
     // Null means "no such restaurant"; the controller turns it into 404.
     public Restaurant? GetById(int id)
         => _all.FirstOrDefault(r => r.Id == id);
+
+    // "Yod Abyssinia" is reached as /by-slug/yod-abyssinia.
+    public Restaurant? GetBySlug(string slug)
+        => _all.FirstOrDefault(r =>
+            string.Equals(Slugify(r.Name), slug, StringComparison.OrdinalIgnoreCase));
+
+    private static string Slugify(string name)
+        => name.ToLowerInvariant().Replace(' ', '-');
 }

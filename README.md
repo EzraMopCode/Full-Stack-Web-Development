@@ -183,3 +183,18 @@ different from a real value like `maxFeeEtb=0`.
 `Areas` is a list, so `?areas=Bole&areas=Piassa` filters across both
 areas (5 + 2 = 7 restaurants). Sending no `areas` returns everything,
 because the list starts empty (`= new()`), never null.
+
+### Exercise 5 — Ambiguous routes
+Adding `[HttpGet("{slug}")]` next to `[HttpGet("{id}")]` makes both
+templates match one segment, and the app fails with:
+
+```
+Microsoft.AspNetCore.Routing.Matching.AmbiguousMatchException:
+The request matched multiple endpoints. Matches:
+- RestaurantsController.GetOne
+- RestaurantsController.GetBySlug
+```
+
+Fixed two ways: the `:int` constraint from Exercise 1 (a slug like
+`yod-abyssinia` cannot satisfy it), and a distinct literal path,
+`GET /api/v1/restaurants/by-slug/{slug}`, which is the version kept.
