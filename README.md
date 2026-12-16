@@ -240,3 +240,22 @@ Every collection uses the same envelope:
 | PATCH | `/api/v1/orders/{id}/status` | `id:int` | — | 200 | 404 missing, 400 unknown status |
 | GET | `/api/v1/health` | — | — | 200 | — |
 | GET | `/api/v1/delivery` | — | — | 200 | — |
+
+## Day 57 — REST API Design
+
+### Exercise 1 — Complete route table
+
+| Method | Path | Purpose | Success | Failure |
+| --- | --- | --- | --- | --- |
+| GET | `/api/v1/restaurants` | List restaurants, filtered and paged | 200 | 400 binding failure, e.g. `page=abc` |
+| GET | `/api/v1/restaurants/{id}` | Read one restaurant | 200 | 404 `RESTAURANT_NOT_FOUND`; 404 constraint fails |
+| GET | `/api/v1/restaurants/by-slug/{slug}` | Read one restaurant by slug | 200 | 404 `RESTAURANT_NOT_FOUND` |
+| GET | `/api/v1/restaurants/{id}/menu` | List one restaurant's menu | 200, empty `data` allowed | 404 `RESTAURANT_NOT_FOUND` |
+| GET | `/api/v1/menu` | List menu items across restaurants | 200 | — |
+| GET | `/api/v1/menu/{id}` | Read one menu item | 200 | 404 `MENU_ITEM_NOT_FOUND` |
+| POST | `/api/v1/menu` | Create a menu item | 201 + `Location` | 400 binding; 422 `AMOUNT_INVALID` |
+| GET | `/api/v1/orders/{id}` | Read one order | 200 | 404 `ORDER_NOT_FOUND` |
+| POST | `/api/v1/orders` | Place an order | 201 + `Location` | 400 binding; 404 `RESTAURANT_NOT_FOUND`; 422 `VALIDATION_FAILED` |
+| PATCH | `/api/v1/orders/{id}/status` | Change an order's status | 200 | 400 unknown status; 404 `ORDER_NOT_FOUND`; 409 delivered/cancelled conflict |
+| GET | `/api/v1/health` | Service health | 200 | — |
+| GET | `/api/v1/delivery` | Delivery settings | 200 | — |
