@@ -132,3 +132,7 @@ from page 1.
 A menu for a restaurant that does not exist is 404, because the client
 asked about something that is not there; a real restaurant with no
 matching items is 200 with an empty array, because that is truthful.
+
+### Exercise 7 — Saved requests
+`AddisEats.Api.http` holds four requests: all restaurants, filtered
+and paged, one restaurant's menu, and the 404 case.
