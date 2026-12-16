@@ -368,3 +368,14 @@ delivered or cancelled order is 409 — bad input never returns 500.
 200 reads and updates, 201 creates with `Location`; 204 is not used
 yet because this API has no delete operation, and adding one would
 be a new feature.
+
+## Day 58 — Validation & Error Handling
+
+### Exercise 1 — Data annotations
+`CreateOrderRequest` now follows the sheet's validation map:
+`restaurantId`, `area`, `phone` and `items[{menuItemId, qty}]`, every
+attribute with a hand-written message. The automatic 400 from
+`[ApiController]` carries `code: VALIDATION_FAILED` and a `traceId`
+via `InvalidModelStateResponseFactory`. All field failures report
+together, before the action runs. The old single `qty` field from
+Day 56 is replaced by order lines.

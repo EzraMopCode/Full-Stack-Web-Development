@@ -11,6 +11,19 @@ builder.Services.AddControllers().AddJsonOptions(o =>
         = JsonIgnoreCondition.WhenWritingNull;
     o.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());
 });
+// The automatic 400 keeps the ProblemDetails shape and gains
+// our catalogue code, so clients need one error path.
+builder.Services.Configure<Microsoft.AspNetCore.Mvc.ApiBehaviorOptions>(o =>
+{
+    o.InvalidModelStateResponseFactory = ctx =>
+    {
+        var pd = new Microsoft.AspNetCore.Mvc.ValidationProblemDetails(
+            ctx.ModelState) { Status = 400 };
+        pd.Extensions["code"] = "VALIDATION_FAILED";
+        pd.Extensions["traceId"] = ctx.HttpContext.TraceIdentifier;
+        return new Microsoft.AspNetCore.Mvc.BadRequestObjectResult(pd);
+    };
+});
 builder.Services.AddCors(o => o.AddPolicy("frontend", p =>
     p.WithOrigins("http://localhost:5173")    // Vite frontend
      .AllowAnyHeader().AllowAnyMethod()));

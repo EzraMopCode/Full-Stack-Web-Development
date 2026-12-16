@@ -9,7 +9,13 @@ public class OrderService : IOrderService
     // Static so every scoped OrderService sees the same orders.
     private static readonly List<Order> Orders = new()
     {
-        new() { Id = 1, RestaurantId = 1, Area = "Bole", Qty = 2 }
+        new()
+        {
+            Id = 1, RestaurantId = 1, Area = "Bole",
+            Phone = "0911234567",
+            Items = new() { new OrderLine(1, 2, 320m) },
+            SubtotalEtb = 640m, DeliveryFeeEtb = 80m, TotalEtb = 720m
+        }
     };
 
     private static readonly object Gate = new();
@@ -23,7 +29,10 @@ public class OrderService : IOrderService
                 Id = Orders.Max(o => o.Id) + 1,
                 RestaurantId = req.RestaurantId,
                 Area = req.Area,
-                Qty = req.Qty
+                Phone = req.Phone,
+                Items = req.Items
+                    .Select(i => new OrderLine(i.MenuItemId, i.Qty, 0m))
+                    .ToList()
             };
             Orders.Add(order);
             return order;

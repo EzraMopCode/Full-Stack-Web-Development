@@ -1,11 +1,18 @@
 namespace AddisEats.Api.Models;
 
-// The entity: what we store.
+// One line of an order: which item, how many, price at order time.
+public record OrderLine(int MenuItemId, int Qty, decimal UnitPriceEtb);
+
+// The entity: what we store. Totals are computed on the server.
 public class Order
 {
     public int Id { get; init; }
     public int RestaurantId { get; set; }
     public string Area { get; set; } = "";
-    public int Qty { get; set; }
+    public string Phone { get; set; } = "";
+    public List<OrderLine> Items { get; set; } = new();
+    public decimal SubtotalEtb { get; set; }
+    public decimal DeliveryFeeEtb { get; set; }
+    public decimal TotalEtb { get; set; }
     public OrderStatus Status { get; set; } = OrderStatus.Placed;
 }

@@ -37,11 +37,6 @@ public class OrdersController : ControllerBase
             return ProblemResults.Create(404, "RESTAURANT_NOT_FOUND",
                 "Restaurant not found",
                 $"We could not find restaurant {req.RestaurantId}.");
-        if (req.Qty < 1)
-            return ProblemResults.Create(422, "VALIDATION_FAILED",
-                "Validation failed",
-                "Qty must be 1 or greater.");
-
         var order = _orders.Place(req);
         return CreatedAtAction(nameof(GetOne),
                                new { id = order.Id },
