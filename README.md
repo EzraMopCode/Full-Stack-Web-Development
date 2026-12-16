@@ -97,3 +97,11 @@ Example POST body:
 ```json
 { "name": "Kitfo", "category": "Mains", "priceEtb": 550 }
 ```
+
+## Day 55 — Building the First API
+
+### Exercise 1 — Structure
+Same `AddisEats.Api` project from Day 54, now with the four folders:
+`Controllers/`, `Services/`, `Models/` (with `Models/Dtos/`), `Data/`.
+Weather sample was already deleted on Day 54; `.gitignore` covers
+`bin/` and `obj/`.
