@@ -314,3 +314,22 @@ Frontends switch on `code`, never on the message.
   but breaks a business rule, so it is not a malformed 400.
 - A valid token belonging to a courier editing a menu: **403** — we
   know who they are (not 401), they are simply not permitted.
+
+### Exercise 6 — Twelve route rewrites
+The class handout was not in Drive, so this is a practice set written
+for the exercise, each original breaking one naming rule:
+
+| Bad route | Rule broken | Rewrite |
+| --- | --- | --- |
+| `POST /createOrder` | verb in path | `POST /api/v1/orders` |
+| `GET /getRestaurantById?id=14` | verb; identifier in query | `GET /api/v1/restaurants/14` |
+| `GET /restaurant` | singular collection | `GET /api/v1/restaurants` |
+| `GET /menuItems` | camelCase | `GET /api/v1/menu-items` |
+| `GET /Menu_Items` | capitals and underscore | `GET /api/v1/menu-items` |
+| `GET /orders/91.json` | file extension | `GET /api/v1/orders/91` |
+| `GET /restaurants/` | trailing slash | `GET /api/v1/restaurants` |
+| `GET /restaurants/area/Bole` | filter in path | `GET /api/v1/restaurants?area=Bole` |
+| `POST /updateOrderStatus` | verb in path | `PATCH /api/v1/orders/91/status` |
+| `GET /listBoleRestaurants` | verb; filter baked into path | `GET /api/v1/restaurants?area=Bole` |
+| `POST /cancelOrder?id=91` | verb; identifier in query | `PATCH /api/v1/orders/91/status` |
+| `GET /restaurants/14/menu/7/reviews/3` | nesting three levels deep | `GET /api/v1/reviews/3` |
