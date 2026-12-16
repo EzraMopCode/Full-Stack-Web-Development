@@ -1,4 +1,6 @@
 namespace AddisEats.Api.Models.Dtos;
 
-// What the client sends on PATCH: the new status only.
+/// <summary>The new status only, e.g. Cancelled.</summary>
+/// <param name="Status">Placed, Preparing, OnTheWay, Delivered
+/// or Cancelled.</param>
 public record UpdateOrderStatusRequest(OrderStatus Status);

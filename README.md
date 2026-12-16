@@ -625,3 +625,27 @@ the app cannot run on this machine; regenerate it from the running
 app (`curl http://localhost:5217/swagger/v1/swagger.json -o
 docs/openapi.json`) at the first live run and commit the diff.
 No endpoint is expected to fail import.
+
+### Capstone — Logging policy
+Decided once, followed everywhere:
+
+| Event | Level |
+| --- | --- |
+| Request completed (timing middleware) | Information |
+| Order placed | Information |
+| Request over one second | Warning |
+| Validation rejected a request | Information |
+| Business rule rejected a request | Information |
+| Payment declined (future) | Warning |
+| Dependency unreachable (future) | Error |
+| Unhandled exception | Error |
+| Database unreachable (future) | Critical |
+
+Never log: passwords or tokens, full phone numbers, full request
+bodies, connection strings, payment detail, home addresses. Log
+the area and the order id, not the street. One line per request
+from the timing middleware; services log decisions, not steps.
+All log calls use templates, levels are per category, the
+correlation id is on every line, controllers are tagged, every
+action documents its responses, DTOs carry Addis examples, and
+`docs/openapi.json` is committed.
