@@ -204,3 +204,9 @@ Fixed two ways: the `:int` constraint from Exercise 1 (a slug like
 the `RestaurantDto` schema for the 200 response instead of an empty
 example. `NotFound()` still works; the generic only documents the
 happy path.
+
+### Exercise 7 — OrdersController
+`GET /api/v1/orders/{id:int}` returns 200 or 404.
+`POST /api/v1/orders` places an order and returns 201 via
+`CreatedAtAction`, with `Location: /api/v1/orders/{newId}` — a header
+that resolves because `GetOne` reads the same store.

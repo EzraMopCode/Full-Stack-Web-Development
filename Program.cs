@@ -12,6 +12,7 @@ builder.Services.AddScoped<AddisEats.Api.Services.IClock, AddisEats.Api.Services
 builder.Services.AddScoped<AddisEats.Api.Services.IPaymentProvider, AddisEats.Api.Services.CbeBirrProvider>();
 builder.Services.AddScoped<AddisEats.Api.Services.IMenuService, AddisEats.Api.Services.MenuService>();
 builder.Services.AddScoped<AddisEats.Api.Services.IRestaurantService, AddisEats.Api.Services.RestaurantService>();
+builder.Services.AddScoped<AddisEats.Api.Services.IOrderService, AddisEats.Api.Services.OrderService>();
 builder.Services.Configure<AddisEats.Api.Options.MenuOptions>(
     builder.Configuration.GetSection("Menu"));
 builder.Services.AddEndpointsApiExplorer();
