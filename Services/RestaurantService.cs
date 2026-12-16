@@ -7,21 +7,27 @@ public class RestaurantService : IRestaurantService
 {
     private readonly IReadOnlyList<Restaurant> _all = RestaurantSeed.Restaurants;
 
-    public IReadOnlyList<Restaurant> Search(string? area, int page, int limit)
+    // The service takes the query object, never HttpContext,
+    // so it can be tested without starting a server.
+    public IReadOnlyList<Restaurant> Search(RestaurantQuery q)
     {
-        return _all
-            .Where(r => r.IsActive)
-            .Where(r => area == null || r.Area == area)
+        return Filter(q)
             .OrderBy(r => r.Name)              // ALWAYS order before paging
-            .Skip((page - 1) * limit)          // page 1 skips nothing
-            .Take(limit)
+            .Skip((q.Page - 1) * q.Limit)      // page 1 skips nothing
+            .Take(q.Limit)
             .ToList();
     }
+
+    // Same filters, no paging: the total a pager needs.
+    public int CountAll(RestaurantQuery q) => Filter(q).Count();
+
+    private IEnumerable<Restaurant> Filter(RestaurantQuery q)
+        => _all
+            .Where(r => r.IsActive)
+            .Where(r => q.Area == null || r.Area == q.Area)
+            .Where(r => q.MaxFeeEtb == null || r.DeliveryFeeEtb <= q.MaxFeeEtb);
 
     // Null means "no such restaurant"; the controller turns it into 404.
     public Restaurant? GetById(int id)
         => _all.FirstOrDefault(r => r.Id == id);
-
-    public int CountAll(string? area)
-        => _all.Count(r => r.IsActive && (area == null || r.Area == area));
 }

@@ -172,3 +172,9 @@ restaurant that exists, because `restaurantId` binds to its default 0.
 It is not a compile error because binding matches names at run time;
 the compiler never checks the template against the parameter list.
 The correct matching name `id` is kept in the code.
+
+### Exercise 3 — Bound query object
+`RestaurantQuery` carries `Area`, `MaxFeeEtb`, `Page` (default 1) and
+`Limit` (default 20), bound with `[FromQuery]` and passed to the
+service unchanged. Filters are nullable, so "not supplied" (null) is
+different from a real value like `maxFeeEtb=0`.

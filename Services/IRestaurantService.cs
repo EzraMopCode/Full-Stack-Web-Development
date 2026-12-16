@@ -5,7 +5,7 @@ namespace AddisEats.Api.Services;
 // The controller depends on this interface, not on the store.
 public interface IRestaurantService
 {
-    IReadOnlyList<Restaurant> Search(string? area, int page, int limit);
+    IReadOnlyList<Restaurant> Search(RestaurantQuery q);
     Restaurant? GetById(int id);
-    int CountAll(string? area);
+    int CountAll(RestaurantQuery q);
 }

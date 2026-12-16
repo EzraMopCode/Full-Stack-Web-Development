@@ -18,15 +18,14 @@ public class RestaurantsController : ControllerBase
         _menu = menu;
     }
 
-    // GET /api/v1/restaurants?area=Bole&page=1&limit=5
-    // The controller binds, delegates, maps to DTOs and returns.
+    // GET /api/v1/restaurants?area=Bole&maxFeeEtb=80&page=1&limit=5
+    // The controller binds the query object and passes it unchanged.
     [HttpGet]
-    public IActionResult GetAll([FromQuery] string? area,
-        [FromQuery] int page = 1, [FromQuery] int limit = 20)
+    public IActionResult GetAll([FromQuery] RestaurantQuery q)
     {
-        var results = _service.Search(area, page, limit)
+        var results = _service.Search(q)
                               .Select(r => r.ToDto()).ToList();
-        return Ok(new { data = results, page, pageSize = limit });
+        return Ok(new { data = results, page = q.Page, pageSize = q.Limit });
     }
 
     // GET /api/v1/restaurants/{id} -> 200, or 404 when it does not exist.
