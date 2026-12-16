@@ -333,3 +333,17 @@ for the exercise, each original breaking one naming rule:
 | `GET /listBoleRestaurants` | verb; filter baked into path | `GET /api/v1/restaurants?area=Bole` |
 | `POST /cancelOrder?id=91` | verb; identifier in query | `PATCH /api/v1/orders/91/status` |
 | `GET /restaurants/14/menu/7/reviews/3` | nesting three levels deep | `GET /api/v1/reviews/3` |
+
+### Exercise 7 — REST, GraphQL or gRPC?
+- **Public mobile API: REST.** It is cacheable, works through every
+  proxy and browser, and any client can use it without generated
+  code. The fixed response shape is a fair price for that reach.
+- **Internal service-to-service call: gRPC.** Both sides are ours, so
+  a contract-first schema with a generated, type-safe client removes
+  a whole class of drift bugs. It gives up browser-friendliness,
+  which does not matter between our own services.
+- **Dashboard needing six resources on one screen: GraphQL.** One
+  request asks for exactly the fields the screen shows, instead of
+  six REST round trips each returning fields nobody renders. The
+  cost is caching and query-complexity control, which a dashboard
+  behind login can afford.
