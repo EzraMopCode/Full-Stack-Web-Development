@@ -198,6 +198,8 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+if (!app.Environment.IsDevelopment())
+    app.UseHsts();   // production only: would pin localhost
 app.UseCors("frontend");     // preflight answered before routing
 // A branch with its own pipeline: /admin leaves the main chain.
 app.Map("/admin", branch =>

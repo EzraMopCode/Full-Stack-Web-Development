@@ -81,3 +81,17 @@ the old one. Reading code unchanged — only the source moved.
 Auth 5/minute, placing orders 10/minute, partitioned by user
 subject with IP fallback, 429 with Retry-After: 60. Exceeding
 either is expected to answer 429. (Not observed live.)
+
+## Capstone — checklist
+- Identity: hashed, no enumeration, short tokens, rotating refresh. Yes.
+- Permission: explicit protect/anonymous, FallbackPolicy, handlers. Yes.
+- Input: no identity/money/permission bound; caps everywhere; DTOs. Yes.
+- Transport: HTTPS redirect, HSTS outside development, named CORS,
+  four headers, Server removed. Yes.
+- Abuse: auth and order rate limits, Retry-After, per-user partition. Yes.
+- Secrets: none in the repository; user secrets / environment. Yes,
+  old dev key rotated by setting a new one.
+- Disclosure: no stack trace, no personal data in logs, traceId. Yes.
+- Evidence: six answers above, hostile requests in .http. Yes.
+Live hostile-run results still owed: no dotnet on the build
+machine, so every expected response above needs one live pass.

@@ -808,3 +808,6 @@ endpoint. No endpoint returns 401 for a permissions failure.
 Before first run now: `dotnet user-secrets set "Jwt:SigningKey"
 "<a long random value, 32+ characters>"`. The app will not
 start without it, by design. Full record in SECURITY.md.
+
+Day 63 capstone: HSTS outside development, security pass
+complete. See SECURITY.md for the checklist and evidence.
