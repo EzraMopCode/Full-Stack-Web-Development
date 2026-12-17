@@ -937,3 +937,10 @@ Three events (placed, status, cancelled), two channels
 transactional kinds exempt from preferences, generic subjects
 with no name/amount/area, outbox and credentials out of git.
 Sample messages under docs/. No request waits for a send.
+
+## Day 66 — WebSockets & Real-Time
+### Exercise 1 — SignalR hub
+`OrderHub` with `[Authorize]`, mapped at `/hubs/orders`
+beside MapControllers. An unauthenticated connection is
+expected to be refused. The hub is a public surface, listed
+here beside the route table.

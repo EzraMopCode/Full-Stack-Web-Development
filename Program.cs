@@ -159,6 +159,7 @@ builder.Services.AddScoped<
 builder.Services.AddSingleton<
     AddisEats.Api.Notifications.IOrderEventRaiser,
     AddisEats.Api.Notifications.OrderNotificationHandler>();
+builder.Services.AddSignalR();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(o =>
 {
@@ -232,4 +233,5 @@ app.UseRateLimiter();      // after routing, per-endpoint limits
 app.UseAuthentication();    // scheme arrives Day 61
 app.UseAuthorization();     // policies arrive Day 62
 app.MapControllers();       // terminal: controllers run last
+app.MapHub<AddisEats.Api.Hubs.OrderHub>("/hubs/orders");
 app.Run();
