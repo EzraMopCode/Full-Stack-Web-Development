@@ -893,3 +893,8 @@ exempt from preferences. No request waits for a send.
 `EmailMessage` requires HTML and text bodies. Development
 sender writes `.eml` to a gitignored outbox outside the
 project; example.com addresses only.
+
+### Exercise 3 — Templates
+`Templates/order-confirmed.en.html` and `.txt` with
+placeholders; adding Amharic is a new file, not new code.
+The two bodies say the same thing.

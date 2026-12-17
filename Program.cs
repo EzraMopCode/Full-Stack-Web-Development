@@ -146,6 +146,8 @@ builder.Services.AddScoped<AddisEats.Api.Storage.IFileStorage,
 builder.Services.AddScoped<AddisEats.Api.Services.PhotoService>();
 builder.Services.AddScoped<AddisEats.Api.Notifications.IEmailSender,
     AddisEats.Api.Notifications.FileEmailSender>();
+builder.Services.AddScoped<
+    AddisEats.Api.Notifications.TemplateRenderer>();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(o =>
 {
