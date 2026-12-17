@@ -59,6 +59,16 @@ builder.Services.Configure<AddisEats.Api.Options.JwtOptions>(
     builder.Configuration.GetSection("Jwt"));
 builder.Services.Configure<AddisEats.Api.Options.MenuOptions>(
     builder.Configuration.GetSection("Menu"));
+builder.Services.AddAuthorization(o =>
+{
+    // Every endpoint requires a token unless it opts out with
+    // [AllowAnonymous]. Forgetting protection becomes a loud 401
+    // instead of a silent security hole.
+    o.FallbackPolicy = new Microsoft.AspNetCore.Authorization
+        .AuthorizationPolicyBuilder()
+        .RequireAuthenticatedUser()
+        .Build();
+});
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(o =>
 {

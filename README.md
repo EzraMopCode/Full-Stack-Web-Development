@@ -753,3 +753,11 @@ order that is not yours is 403. Decided and documented here.
 `[AllowAnonymous]` written explicitly on the genuinely public
 browse, health, delivery and auth endpoints. Public on purpose,
 never by omission.
+
+### Exercise 3 — FallbackPolicy
+Added. Endpoints that newly require a token: the Development-only
+diagnostics throw — correct, it should never be anonymous. The
+`/admin` Map branch is not an endpoint, so the fallback does not
+touch it; its API key still guards it. Everything public carries
+explicit `[AllowAnonymous]`, so browse/auth keep working.
+(Expected from code; not observed live.)
