@@ -29,6 +29,7 @@ public class OrdersController : ControllerBase
     // GET /api/v1/orders/{id} -> 200, or 404 when it does not exist.
         [ProducesResponseType(typeof(OrderDto), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status403Forbidden)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
     [HttpGet("{id:int}")]
     public async Task<ActionResult<OrderDto>> GetOne(int id)

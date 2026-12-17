@@ -789,3 +789,8 @@ role AND the `verified` claim. This could not be an
 `[Authorize(Roles = ...)]` attribute because attributes express
 OR only and cannot read a second claim at all. The claim ages
 with the token — another argument for fifteen minutes.
+
+### Exercise 8 — 401 and 403 documented
+Every affected endpoint documents both 401 and 403 with the
+ProblemDetails body type, so Swagger shows both wherever they
+can occur. (Swagger not observed live; no dotnet here.)
