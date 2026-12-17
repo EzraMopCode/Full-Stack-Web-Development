@@ -847,3 +847,10 @@ Stored name is a GUID plus the allow-listed extension: no
 collision, no traversal by construction. Original name kept
 via Path.GetFileName for display only. 201 with Location
 pointing at the read endpoint. No server path in any response.
+
+### Exercise 7 — Reads and confirmation pair
+Menu photo read is public with `Cache-Control: public,
+max-age=604800`. Courier confirmation upload requires the
+assigned courier; its read reuses the order Read handler and
+sends `private, no-store`. Clients ask by id, never by stored
+filename, and the content type is the verified one.

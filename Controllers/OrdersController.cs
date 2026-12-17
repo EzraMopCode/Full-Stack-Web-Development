@@ -15,12 +15,17 @@ public class OrdersController : ControllerBase
     private readonly IOrderService _orders;
     private readonly Microsoft.AspNetCore.Authorization
         .IAuthorizationService _auth;
+    private readonly PhotoService _photos;
+    private readonly Storage.IFileStorage _storage;
 
     public OrdersController(IOrderService orders,
-        Microsoft.AspNetCore.Authorization.IAuthorizationService auth)
+        Microsoft.AspNetCore.Authorization.IAuthorizationService auth,
+        PhotoService photos, Storage.IFileStorage storage)
     {
         _orders = orders;
         _auth = auth;
+        _photos = photos;
+        _storage = storage;
     }
 
     /// <summary>Reads one order by id.</summary>
@@ -111,4 +116,68 @@ public class OrdersController : ControllerBase
         => ProblemResults.Create(404, "ORDER_NOT_FOUND",
             "Order not found",
             $"We could not find order {id}.", traceId);
+
+    /// <summary>Assigned courier uploads a delivery confirmation.</summary>
+    [Authorize(Roles = "Courier")]
+    [RequestSizeLimit(5 * 1024 * 1024)]
+    [HttpPost("{id:int}/confirmation-photo")]
+    [ProducesResponseType(StatusCodes.Status201Created)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> UploadConfirmation(
+        int id, IFormFile file, CancellationToken ct)
+    {
+        var order = _orders.GetById(id);
+        if (order is null) return OrderNotFound(id, HttpContext.TraceIdentifier);
+        var can = await _auth.AuthorizeAsync(User, order,
+            AddisEats.Api.Authorization.OrderOperations.UpdateStatus);
+        if (!can.Succeeded) return Forbid();
+        var result = await _photos.SavePhotoAsync(file, ct);
+        if (!result.IsSuccess)
+        {
+            var pd = new ProblemDetails
+            {
+                Status = result.Error!.Status,
+                Title = result.Error.Message
+            };
+            pd.Extensions["code"] = result.Error.Code;
+            pd.Extensions["traceId"] = HttpContext.TraceIdentifier;
+            return StatusCode(result.Error.Status, pd);
+        }
+        var old = order.ConfirmationPhoto;
+        order.ConfirmationPhoto = result.Value;
+        order.ConfirmationOriginalName =
+            Path.GetFileName(file.FileName);
+        if (old is not null) await _storage.DeleteAsync(old, ct);
+        return Created($"/api/v1/orders/{id}/confirmation-photo",
+            new { photo = $"/api/v1/orders/{id}/confirmation-photo" });
+    }
+
+    /// <summary>Reads the confirmation. Private, never cached.</summary>
+    [HttpGet("{id:int}/confirmation-photo")]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> ReadConfirmation(
+        int id, CancellationToken ct)
+    {
+        var order = _orders.GetById(id);
+        if (order?.ConfirmationPhoto is null)
+            return OrderNotFound(id, HttpContext.TraceIdentifier);
+        // The photograph inherits the order's rules.
+        var can = await _auth.AuthorizeAsync(User, order,
+            AddisEats.Api.Authorization.OrderOperations.Read);
+        if (!can.Succeeded) return Forbid();
+        var stream = await _storage.OpenAsync(
+            order.ConfirmationPhoto, ct);
+        if (stream is null)
+            return OrderNotFound(id, HttpContext.TraceIdentifier);
+        Response.Headers.CacheControl = "private, no-store";
+        return File(stream,
+            MenuItemPhotosController.ContentTypeFor(
+                order.ConfirmationPhoto));
+    }
 }

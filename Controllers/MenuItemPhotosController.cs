@@ -51,6 +51,29 @@ public class MenuItemPhotosController : ControllerBase
             new { photo = $"/api/v1/menu-items/{id}/photo" });
     }
 
+    /// <summary>Reads a menu photograph. Public and cacheable.</summary>
+    [AllowAnonymous]
+    [HttpGet("{id:int}/photo")]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> Read(int id, CancellationToken ct)
+    {
+        var item = _menu.GetById(id);
+        if (item?.PhotoStoredName is null) return NotFound();
+        var stream = await _storage.OpenAsync(item.PhotoStoredName, ct);
+        if (stream is null) return NotFound();
+        Response.Headers.CacheControl = "public, max-age=604800";
+        return File(stream, ContentTypeFor(item.PhotoStoredName));
+    }
+
+    internal static string ContentTypeFor(string stored) =>
+        Path.GetExtension(stored).ToLowerInvariant() switch
+        {
+            ".png" => "image/png",
+            ".webp" => "image/webp",
+            _ => "image/jpeg"
+        };
+
     private IActionResult ProblemResult(Common.Error error)
     {
         var pd = new ProblemDetails
