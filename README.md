@@ -854,3 +854,9 @@ max-age=604800`. Courier confirmation upload requires the
 assigned courier; its read reuses the order Read handler and
 sends `private, no-store`. Clients ask by id, never by stored
 filename, and the content type is the verified one.
+
+### Exercise 8 — Replacement cleanup
+Both upload flows delete the previous file after the new one is
+stored and the row repointed, so three uploads leave one file.
+File first, row second: a failure leaves an orphan wasting
+disk, never a row pointing at nothing.
