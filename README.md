@@ -944,3 +944,9 @@ Sample messages under docs/. No request waits for a send.
 beside MapControllers. An unauthenticated connection is
 expected to be refused. The hub is a public surface, listed
 here beside the route table.
+
+### Exercise 2 — Token in query string, /hubs only
+OnMessageReceived reads `access_token` only when the path
+starts with /hubs. The path check matters because proxies log
+URLs, and a logged token is a working credential — accepting
+query tokens everywhere would spread that risk to every route.

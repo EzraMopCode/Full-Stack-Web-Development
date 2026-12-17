@@ -57,8 +57,27 @@ builder.Services
     .AddAuthentication(
         Microsoft.AspNetCore.Authentication.JwtBearer
             .JwtBearerDefaults.AuthenticationScheme)
-    .AddJwtBearer(o => o.TokenValidationParameters = new()
+    .AddJwtBearer(o =>
     {
+        // A WebSocket cannot send an Authorization header, so
+        // the token travels in the query string — for /hubs
+        // paths only, because URLs get logged and a logged
+        // token is a working credential.
+        o.Events = new Microsoft.AspNetCore.Authentication
+            .JwtBearer.JwtBearerEvents
+        {
+            OnMessageReceived = ctx =>
+            {
+                var token = ctx.Request.Query["access_token"];
+                if (!string.IsNullOrEmpty(token) &&
+                    ctx.HttpContext.Request.Path
+                        .StartsWithSegments("/hubs"))
+                    ctx.Token = token;
+                return Task.CompletedTask;
+            }
+        };
+        o.TokenValidationParameters = new()
+        {
         ValidateIssuer = true,            ValidIssuer = jwt.Issuer,
         ValidateAudience = true,          ValidAudience = jwt.Audience,
         ValidateLifetime = true,          ClockSkew = TimeSpan.FromSeconds(30),
@@ -66,6 +85,7 @@ builder.Services
         IssuerSigningKey = new Microsoft.IdentityModel.Tokens
             .SymmetricSecurityKey(
                 System.Text.Encoding.UTF8.GetBytes(jwt.SigningKey))
+        };
     });
 builder.Services.Configure<AddisEats.Api.Options.DeliveryOptions>(
     builder.Configuration.GetSection("Delivery"));
