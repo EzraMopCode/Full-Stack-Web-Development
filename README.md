@@ -870,3 +870,21 @@ Nothing under wwwroot, no client-chosen stored name, stream
 rewound, private photo never cached, replacement leaves one
 file, no server path in any error. Oversized upload expected
 413 from RequestSizeLimit / 400 FILE_TOO_LARGE from validation.
+
+## Day 65 — Email & Notifications
+### Exercise 1 — Notification matrix
+Events our API actually raises today: OrderPlaced,
+OrderStatusChanged (Preparing/OnTheWay/Delivered/Cancelled).
+
+| Event | Customer | Restaurant | Courier |
+| --- | --- | --- | --- |
+| Order placed | Email + SMS | Email | — |
+| Order preparing | SMS | — | — |
+| Out for delivery | SMS | — | — |
+| Delivered | Email | Email (daily digest later) | — |
+| Order cancelled | Email | Email | SMS if assigned |
+| Payment failed | Email + SMS | — | — |
+
+Payment failed is designed, not raised: no payment flow yet.
+Transactional kinds (placed, cancelled, payment failed) are
+exempt from preferences. No request waits for a send.
