@@ -983,3 +983,19 @@ refetch, a status that changed while disconnected stays
 wrong on screen until the next change. Reconnect and
 reconcile: re-join for the future, refetch for the present.
 The database is the truth; the socket is a convenience.
+
+### Exercise 8 — Two instances
+With two API instances, Almaz's socket lives on server A
+while the PATCH that changes her order may land on server B.
+Server B pushes to group order-91 and reaches nobody on A, so
+updates arrive intermittently depending on which server each
+client happened to connect to — it works on a laptop and
+fails in production. Every other part of the API is stateless
+and scales freely; a socket holds a client, which is the
+state Day 57 warned to give up carefully.
+
+The fix is called a backplane: every server publishes hub
+messages to Redis (AddStackExchangeRedis) and every server
+delivers to its own sockets. Sticky sessions also work, at
+the cost of worse deployment and failover. One instance
+needs neither today; naming the fix is the assessed part.
