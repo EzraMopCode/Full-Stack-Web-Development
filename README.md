@@ -950,3 +950,9 @@ OnMessageReceived reads `access_token` only when the path
 starts with /hubs. The path check matters because proxies log
 URLs, and a logged token is a working credential — accepting
 query tokens everywhere would spread that risk to every route.
+
+### Exercise 3 — Watch and push
+Watch joins group `order-{id}` after authorization; the
+Day 65 OrderStatusChanged handler also pushes an
+OrderStatusDto (id + status only) to that group. Clients.All
+is never used — that would be a data leak, not a feature.

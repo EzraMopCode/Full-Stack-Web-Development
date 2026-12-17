@@ -180,6 +180,7 @@ builder.Services.AddSingleton<
     AddisEats.Api.Notifications.IOrderEventRaiser,
     AddisEats.Api.Notifications.OrderNotificationHandler>();
 builder.Services.AddSignalR();
+builder.Services.AddScoped<AddisEats.Api.Hubs.OrderNotifier>();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(o =>
 {

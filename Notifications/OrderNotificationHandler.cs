@@ -59,6 +59,10 @@ public class OrderNotificationHandler : IOrderEventRaiser
         var dispatcher = sp.GetRequiredService<
             NotificationDispatcher>();
         var auth = sp.GetRequiredService<IAuthService>();
+        // Same event, second destination: SMS guarantees,
+        // the socket makes it pleasant.
+        await sp.GetRequiredService<Hubs.OrderNotifier>()
+            .StatusChanged(order.Id, order.Status.ToString());
         var customer = auth.GetById(order.CustomerId);
         if (customer is null) return;
         var kind = order.Status == OrderStatus.Cancelled
