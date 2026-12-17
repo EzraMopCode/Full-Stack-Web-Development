@@ -8,6 +8,10 @@ namespace AddisEats.Api.Services;
 // knows the byte count and can read the magic bytes.
 public class PhotoService
 {
+    private static readonly string[] Allowed =
+        { ".jpg", ".jpeg", ".png", ".webp" };
+    private static readonly string[] AllowedContentTypes =
+        { "image/jpeg", "image/png", "image/webp" };
     private readonly IFileStorage _storage;
     public PhotoService(IFileStorage storage) => _storage = storage;
 
@@ -17,6 +21,19 @@ public class PhotoService
         if (file is null || file.Length == 0)
             return Result<string>.Fail("FILE_EMPTY",
                 "The file is empty.", 400);
+        if (file.Length > 5 * 1024 * 1024)
+            return Result<string>.Fail("FILE_TOO_LARGE",
+                "Maximum size is 5 MB.", 400);
+        // Allow-list, never deny-list; case-insensitive.
+        var extCheck = Path.GetExtension(file.FileName)
+            .ToLowerInvariant();
+        if (!Allowed.Contains(extCheck))
+            return Result<string>.Fail("FILE_TYPE_NOT_ALLOWED",
+                "Only JPEG, PNG and WebP images are accepted.", 400);
+        // Declared type: worth checking, never relying on.
+        if (!AllowedContentTypes.Contains(file.ContentType))
+            return Result<string>.Fail("FILE_TYPE_NOT_ALLOWED",
+                "Only JPEG, PNG and WebP images are accepted.", 400);
         await using var stream = file.OpenReadStream();
         var ext = Path.GetExtension(file.FileName).ToLowerInvariant();
         var stored = $"{Guid.NewGuid():N}{ext}";

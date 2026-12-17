@@ -823,3 +823,7 @@ paths are verified inside the root before any disk access.
 plus owning-restaurant check from the claim, 5 MB
 RequestSizeLimit, full ProducesResponseType. Kestrel cap raised
 to 6 MB so the endpoint limit is the one that answers.
+
+### Exercise 3 — Size, extension, declared type
+Distinct codes: FILE_EMPTY, FILE_TOO_LARGE, FILE_TYPE_NOT_ALLOWED.
+Allow-list with ToLowerInvariant so PHOTO.JPG passes.
