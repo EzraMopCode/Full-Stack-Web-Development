@@ -976,3 +976,10 @@ the client reconnects with backoff and gets a NEW connection
 id with NO group membership — open and completely silent,
 which looks like a server bug. onreconnected re-invokes Watch.
 A "reconnecting" indicator is honest; stale data is not.
+
+### Exercise 7 — Refetch after reconnect
+Re-joining only delivers future updates. Without the HTTP
+refetch, a status that changed while disconnected stays
+wrong on screen until the next change. Reconnect and
+reconcile: re-join for the future, refetch for the present.
+The database is the truth; the socket is a convenience.
