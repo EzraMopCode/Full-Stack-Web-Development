@@ -827,3 +827,10 @@ to 6 MB so the endpoint limit is the one that answers.
 ### Exercise 3 — Size, extension, declared type
 Distinct codes: FILE_EMPTY, FILE_TOO_LARGE, FILE_TYPE_NOT_ALLOWED.
 Allow-list with ToLowerInvariant so PHOTO.JPG passes.
+
+### Exercise 4 — Signature check
+First bytes verified against JPEG/PNG/WebP signatures. A text
+file renamed .jpg is expected to answer 400
+FILE_SIGNATURE_INVALID; a real JPEG succeeds. Not a guarantee —
+re-encoding would be strongest — but layered with allow-list,
+size cap, GUID name and storage outside the web root.

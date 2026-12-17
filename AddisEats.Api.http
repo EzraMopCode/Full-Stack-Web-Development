@@ -204,3 +204,15 @@ Authorization: Bearer PASTE_CUSTOMER_TOKEN_HERE
 Content-Type: application/json
 
 { "restaurantId": 1, "area": "Bole", "phone": "0911234567", "items": [ { "menuItemId": 1, "qty": 1 } ] }
+
+### Day 64: renamed text file as .jpg -> 400 FILE_SIGNATURE_INVALID
+POST {{host}}/api/v1/menu-items/1/photo
+Authorization: Bearer PASTE_RESTAURANT_TOKEN_HERE
+Content-Type: multipart/form-data; boundary=----AddisEats
+
+------AddisEats
+Content-Disposition: form-data; name="file"; filename="doro.jpg"
+Content-Type: image/jpeg
+
+this is not a jpeg
+------AddisEats--

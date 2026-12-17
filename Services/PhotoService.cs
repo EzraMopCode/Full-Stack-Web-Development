@@ -36,6 +36,12 @@ public class PhotoService
                 "Only JPEG, PNG and WebP images are accepted.", 400);
         await using var stream = file.OpenReadStream();
         var ext = Path.GetExtension(file.FileName).ToLowerInvariant();
+        var header = new byte[8];
+        await stream.ReadAsync(header.AsMemory(0, 8), ct);
+        stream.Position = 0;   // rewind before storing
+        if (!Validation.FileSignature.Matches(ext, header))
+            return Result<string>.Fail("FILE_SIGNATURE_INVALID",
+                "The file content is not a valid image.", 400);
         var stored = $"{Guid.NewGuid():N}{ext}";
         await _storage.SaveAsync(stream, stored, ct);
         return Result<string>.Ok(stored);
