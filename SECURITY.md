@@ -44,3 +44,9 @@ RegisterRequest declares FullName, Phone, Password only; the
 service assigns Role = "Customer". Sending `"role":"Restaurant"`
 is discarded by the binder. Already safe before today; hostile
 request saved in the .http file. (Expected from code.)
+
+## Exercise 3 — over-posting money and identity
+CreateOrderRequest has no totalEtb or customerId field. The
+total is computed from menu prices plus delivery fee (2x Doro
+Wat at restaurant 1 = 720 ETB, not 1), and CustomerId comes
+from the token. Already safe; hostile request saved.

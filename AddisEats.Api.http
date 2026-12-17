@@ -186,3 +186,14 @@ POST {{host}}/api/v1/auth/register
 Content-Type: application/json
 
 { "fullName": "Mallory", "phone": "0911111111", "password": "mallory123", "role": "Restaurant" }
+
+### hostile: order with totalEtb and customerId -> both ignored, server computes
+POST {{host}}/api/v1/orders
+Authorization: Bearer PASTE_CUSTOMER_TOKEN_HERE
+Content-Type: application/json
+
+{
+  "restaurantId": 1, "area": "Bole", "phone": "0911234567",
+  "totalEtb": 1, "customerId": 999,
+  "items": [ { "menuItemId": 1, "qty": 2 } ]
+}
