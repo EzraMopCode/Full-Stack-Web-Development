@@ -956,3 +956,9 @@ Watch joins group `order-{id}` after authorization; the
 Day 65 OrderStatusChanged handler also pushes an
 OrderStatusDto (id + status only) to that group. Clients.All
 is never used — that would be a data leak, not a feature.
+
+### Exercise 4 — Frontend client
+`docs/useOrderStatus.js`: accessTokenFactory, automatic
+reconnect with backoff, Watch invoke, stop on unmount.
+Watching a status change appear without a request needs the
+live run.
