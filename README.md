@@ -794,3 +794,12 @@ with the token — another argument for fifteen minutes.
 Every affected endpoint documents both 401 and 403 with the
 ProblemDetails body type, so Swagger shows both wherever they
 can occur. (Swagger not observed live; no dotnet here.)
+
+### Capstone — Week 13 permission model
+Matrix filled, controller-level `[Authorize]` with explicit
+`[AllowAnonymous]`, FallbackPolicy on, `VerifiedRestaurant`
+policy combining role and claim, resource handlers on every
+order operation (Read, Cancel, UpdateStatus), `Forbid()` for
+every permissions failure, 401/403 documented. The `.http` file
+includes a cross-account attempt for every resource-protected
+endpoint. No endpoint returns 401 for a permissions failure.

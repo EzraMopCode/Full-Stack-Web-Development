@@ -87,9 +87,20 @@ public class OrdersController : ControllerBase
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status409Conflict)]
     [HttpPatch("{id:int}/status")]
-    public ActionResult<OrderDto> UpdateStatus(
+    public async Task<ActionResult<OrderDto>> UpdateStatus(
         int id, [FromBody] UpdateOrderStatusRequest req)
     {
+        var existing = _orders.GetById(id);
+        if (existing is null)
+            return OrderNotFound(id, HttpContext.TraceIdentifier);
+        // Cancelling and updating are different operations with
+        // different rules in the matrix.
+        var operation = req.Status == OrderStatus.Cancelled
+            ? AddisEats.Api.Authorization.OrderOperations.Cancel
+            : AddisEats.Api.Authorization.OrderOperations.UpdateStatus;
+        var allowed = await _auth.AuthorizeAsync(
+            User, existing, operation);
+        if (!allowed.Succeeded) return Forbid();   // 403, not 401
         var result = _orders.UpdateStatus(id, req.Status);
         if (!result.IsSuccess) return result.Error!.ToProblem(this);
         return result.Value!.ToDto();

@@ -155,3 +155,28 @@ Content-Type: application/json
 ### cross-account: second customer reads Almaz's order 1 -> 403
 GET {{host}}/api/v1/orders/1
 Authorization: Bearer PASTE_SECOND_CUSTOMER_TOKEN_HERE
+
+### cross-account: second customer cancels Almaz's order -> 403
+PATCH {{host}}/api/v1/orders/1/status
+Authorization: Bearer PASTE_SECOND_CUSTOMER_TOKEN_HERE
+Content-Type: application/json
+
+{ "status": "Cancelled" }
+
+### restaurant reads its own order -> 200
+GET {{host}}/api/v1/orders/1
+Authorization: Bearer PASTE_RESTAURANT_TOKEN_HERE
+
+### assigned courier updates status -> 200
+PATCH {{host}}/api/v1/orders/1/status
+Authorization: Bearer PASTE_COURIER_TOKEN_HERE
+Content-Type: application/json
+
+{ "status": "OnTheWay" }
+
+### customer tries to update status -> 403
+PATCH {{host}}/api/v1/orders/1/status
+Authorization: Bearer PASTE_CUSTOMER_TOKEN_HERE
+Content-Type: application/json
+
+{ "status": "Preparing" }
