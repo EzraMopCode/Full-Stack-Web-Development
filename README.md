@@ -898,3 +898,11 @@ project; example.com addresses only.
 `Templates/order-confirmed.en.html` and `.txt` with
 placeholders; adding Amharic is a new file, not new code.
 The two bodies say the same thing.
+
+### Exercise 4 — Encoding user content
+A customer named `Almaz <script>...</script> Bekele` renders
+in HTML as `Almaz &lt;script&gt;...&lt;/script&gt; Bekele`
+because the renderer HtmlEncodes every substituted value; the
+text body strips the tags. Encode at substitution, not when
+storing: the stored name is correct, unsafe only in HTML.
+(Verified by reading the renderer; live .eml still owed.)
