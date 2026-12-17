@@ -649,3 +649,12 @@ All log calls use templates, levels are per category, the
 correlation id is on every line, controllers are tagged, every
 action documents its responses, DTOs carry Addis examples, and
 `docs/openapi.json` is committed.
+
+## Day 61 — Authentication (JWT)
+
+### Exercise 1 — User entity and seed
+`User` carries an Ethiopian mobile number, a password **hash**
+(never a plain password) and a role. Seeded development users:
+Almaz Bekele `0911234567` / `almaz123` (Customer), Yod Abyssinia
+`0912345678` / `yod12345` (Restaurant), Dawit Tesfaye
+`0711234567` / `dawit123` (Courier). Dev-only credentials.
