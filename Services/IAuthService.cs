@@ -10,4 +10,5 @@ public interface IAuthService
     Result<TokenResponse> Login(LoginRequest req);
     Result<TokenResponse> Refresh(string refreshToken);
     void Logout(string refreshToken);
+    User? GetById(int id);
 }

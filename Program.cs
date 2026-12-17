@@ -156,6 +156,9 @@ builder.Services.AddScoped<
     AddisEats.Api.Notifications.SmsChannel>();
 builder.Services.AddScoped<
     AddisEats.Api.Notifications.NotificationDispatcher>();
+builder.Services.AddSingleton<
+    AddisEats.Api.Notifications.IOrderEventRaiser,
+    AddisEats.Api.Notifications.OrderNotificationHandler>();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(o =>
 {

@@ -18,6 +18,11 @@ public class AuthService : IAuthService
     private readonly TokenService _tokens;
     private readonly ILogger<AuthService> _log;
 
+    public User? GetById(int id)
+    {
+        lock (Gate) return Users.FirstOrDefault(u => u.Id == id);
+    }
+
     public AuthService(TokenService tokens, ILogger<AuthService> log)
     {
         _tokens = tokens;

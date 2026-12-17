@@ -12,12 +12,12 @@ public static class UserSeed
         var hasher = new PasswordHasher<User>();
         User Make(int id, string name, string phone,
                   string role, string password,
-                  int? restaurantId = null, bool verified = false)
+                  int? restaurantId = null, bool verified = false, string? email = null)
         {
             var user = new User
             {
                 Id = id, FullName = name, Phone = phone, Role = role,
-                RestaurantId = restaurantId, IsVerified = verified
+                RestaurantId = restaurantId, IsVerified = verified, Email = email
             };
             user.PasswordHash = hasher.HashPassword(user, password);
             return user;
@@ -25,8 +25,8 @@ public static class UserSeed
 
         return new List<User>
         {
-            Make(1, "Almaz Bekele", "0911234567", "Customer", "almaz123"),
-            Make(2, "Yod Abyssinia", "0912345678", "Restaurant", "yod12345", restaurantId: 1, verified: true),
+            Make(1, "Almaz Bekele", "0911234567", "Customer", "almaz123", email: "almaz@example.com"),
+            Make(2, "Yod Abyssinia", "0912345678", "Restaurant", "yod12345", restaurantId: 1, verified: true, email: "yod@example.com"),
             Make(3, "Dawit Tesfaye", "0711234567", "Courier", "dawit123")
         };
     }

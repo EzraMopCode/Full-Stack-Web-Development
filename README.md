@@ -918,3 +918,9 @@ dead-letter list a human can inspect. 400/401 are not retried.
 The idempotency key (notification + channel) means a retried
 send produces exactly one message; simulating two timeouts
 then success yields one .eml. (Expected from code.)
+
+### Exercise 7 — Events, not direct calls
+OrderService raises OrderPlaced / OrderStatusChanged and
+mentions no email or SMS. The handler renders and dispatches
+in the background, so 201 returns before any send. Day 68
+gives this a real background job.

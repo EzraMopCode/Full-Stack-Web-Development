@@ -28,17 +28,20 @@ public class OrderService : IOrderService
     private readonly IMenuService _menu;
     private readonly IClock _clock;
     private readonly DeliveryOptions _delivery;
+    private readonly Notifications.IOrderEventRaiser _events;
 
     public OrderService(ILogger<OrderService> log,
                         IRestaurantService restaurants,
                         IMenuService menu, IClock clock,
-                        IOptions<DeliveryOptions> delivery)
+                        IOptions<DeliveryOptions> delivery,
+                        Notifications.IOrderEventRaiser events)
     {
         _log = log;
         _restaurants = restaurants;
         _menu = menu;
         _clock = clock;
         _delivery = delivery.Value;
+        _events = events;
     }
 
     public Result<Order> Place(CreateOrderRequest req, int customerId)
@@ -97,6 +100,7 @@ public class OrderService : IOrderService
             _log.LogInformation(
                 "Order {OrderId} placed for {TotalEtb} ETB in {Area}",
                 order.Id, order.TotalEtb, order.Area);
+            _events.Raise(new Notifications.OrderPlaced(order));
             return Result<Order>.Ok(order);
         }
     }
@@ -126,6 +130,7 @@ public class OrderService : IOrderService
                 return Result<Order>.Fail("ORDER_ALREADY_CANCELLED",
                     "This order was already cancelled.", 409);
             order.Status = status;
+            _events.Raise(new Notifications.OrderStatusChanged(order));
             return Result<Order>.Ok(order);
         }
     }
