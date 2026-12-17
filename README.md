@@ -711,3 +711,16 @@ the customer it belongs to: identifiers and a name they know,
 no phone, no address, no password hash, nothing secret. The
 payload is encoded, not encrypted — anyone holding the token
 reads it, and changing one character breaks the signature.
+
+### Capstone — Week 13 authentication
+Register, login, refresh, logout; fifteen-minute access token
+(sub, jti, name, role); opaque refresh token with expiry,
+revocation and ReplacedBy; all four validations on, ClockSkew
+thirty seconds; `[Authorize]` on every non-public endpoint
+(orders, menu creation) with 401 documented; public reads stay
+public deliberately. Signing key in configuration, **temporary
+until Day 63**. Swagger has a Bearer box for trying protected
+endpoints. No password, hash or token is logged anywhere.
+Changing a password must revoke every refresh token for the user
+— no password-change endpoint exists yet, so that rule lands
+with it; reuse detection already revokes the whole chain.

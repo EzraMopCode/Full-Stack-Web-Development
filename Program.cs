@@ -76,6 +76,27 @@ builder.Services.AddSwaggerGen(o =>
     var xml = $"{System.Reflection.Assembly.GetExecutingAssembly()
         .GetName().Name}.xml";
     o.IncludeXmlComments(Path.Combine(AppContext.BaseDirectory, xml));
+    o.AddSecurityDefinition("Bearer", new Microsoft.OpenApi.Models
+        .OpenApiSecurityScheme
+    {
+        Type = Microsoft.OpenApi.Models.SecuritySchemeType.Http,
+        Scheme = "bearer", BearerFormat = "JWT",
+        Description = "Paste the accessToken from /auth/login."
+    });
+    o.AddSecurityRequirement(new Microsoft.OpenApi.Models
+        .OpenApiSecurityRequirement
+    {
+        [new Microsoft.OpenApi.Models.OpenApiSecurityScheme
+        {
+            Reference = new Microsoft.OpenApi.Models
+                .OpenApiReference
+            {
+                Type = Microsoft.OpenApi.Models.ReferenceType
+                    .SecurityScheme,
+                Id = "Bearer"
+            }
+        }] = Array.Empty<string>()
+    });
 });
 
 var app = builder.Build();
