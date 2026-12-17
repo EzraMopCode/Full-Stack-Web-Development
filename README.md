@@ -841,3 +841,9 @@ Reading the header consumes 8 bytes. Without `stream.Position
 start of the first segment, so viewers refuse or misrender it
 with no helpful error. The rewind is in PhotoService before
 storage. (Described from the format; not run live here.)
+
+### Exercise 6 — GUID names, 201
+Stored name is a GUID plus the allow-listed extension: no
+collision, no traversal by construction. Original name kept
+via Path.GetFileName for display only. 201 with Location
+pointing at the read endpoint. No server path in any response.
