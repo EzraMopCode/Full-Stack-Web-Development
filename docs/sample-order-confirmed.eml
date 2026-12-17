@@ -1,0 +1,21 @@
+From: Addis Eats <orders@example.com>
+To: almaz@example.com
+Subject: Your Addis Eats order is confirmed
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="addiseats"
+
+--addiseats
+Content-Type: text/plain; charset=utf-8
+
+Dear Almaz Bekele,
+Your order AE-2026-0001 for 720.00 ETB is confirmed.
+Placed at 19:40, 17 December 2026. Arriving in Bole.
+
+--addiseats
+Content-Type: text/html; charset=utf-8
+
+<p>Dear Almaz Bekele,</p>
+<p>Your order AE-2026-0001 for 720.00 ETB is confirmed.</p>
+<p>Placed at 19:40, 17 December 2026. Arriving in Bole.</p>
+
+--addiseats--

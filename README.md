@@ -930,3 +930,10 @@ gives this a real background job.
 In Amharic script the limit drops to 70 characters per
 segment, so the same message can silently cost double.
 Numbers are normalised to +251 form before sending.
+
+### Capstone — Week 14 notifications
+Three events (placed, status, cancelled), two channels
+(email, SMS), retries with idempotency and dead letters,
+transactional kinds exempt from preferences, generic subjects
+with no name/amount/area, outbox and credentials out of git.
+Sample messages under docs/. No request waits for a send.
