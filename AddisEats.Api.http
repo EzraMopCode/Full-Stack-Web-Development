@@ -144,3 +144,10 @@ POST {{host}}/api/v1/auth/logout
 Content-Type: application/json
 
 { "refreshToken": "PASTE_REFRESH_TOKEN_HERE" }
+
+### Day 62: courier token creating a menu item -> 403, not 401
+POST {{host}}/api/v1/menu
+Authorization: Bearer PASTE_COURIER_TOKEN_HERE
+Content-Type: application/json
+
+{ "restaurantId": 1, "name": "Kitfo", "category": "Mains", "priceEtb": 480.50 }

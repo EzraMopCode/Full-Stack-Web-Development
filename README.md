@@ -761,3 +761,9 @@ diagnostics throw — correct, it should never be anonymous. The
 touch it; its API key still guards it. Everything public carries
 explicit `[AllowAnonymous]`, so browse/auth keep working.
 (Expected from code; not observed live.)
+
+### Exercise 4 — Role on menu creation
+Menu creation requires the Restaurant role. A courier token is
+valid, so the answer is 403 Forbidden, not 401 — returning 401
+would send a well-written client into a refresh loop it can
+never escape. (Expected from code.)
