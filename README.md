@@ -999,3 +999,10 @@ messages to Redis (AddStackExchangeRedis) and every server
 delivers to its own sockets. Sticky sessions also work, at
 the cost of worse deployment and failover. One instance
 needs neither today; naming the fix is the assessed part.
+
+### Capstone — Week 14 live status
+Authorized hub, /hubs-only query token, group joins checked
+with the Day 62 handler, DTO pushes, frontend reconnect +
+re-join + refetch, hub documented above. Nothing important
+reaches the customer only over the socket: SMS remains the
+guaranteed path. Second-customer note in exercise 5.

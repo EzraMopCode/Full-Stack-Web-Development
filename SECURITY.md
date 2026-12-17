@@ -95,3 +95,10 @@ either is expected to answer 429. (Not observed live.)
 - Evidence: six answers above, hostile requests in .http. Yes.
 Live hostile-run results still owed: no dotnet on the build
 machine, so every expected response above needs one live pass.
+
+## Day 66 — Hub
+Hub payloads carry a DTO with id and status only: no token,
+entity, phone, address or money ever goes over the socket.
+Every group join is authorized with the Day 62 resource
+handler and refused with HubException; query-string tokens
+are accepted for /hubs paths only.
