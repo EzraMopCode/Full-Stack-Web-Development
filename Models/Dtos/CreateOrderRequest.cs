@@ -30,6 +30,7 @@ public class CreateOrderRequest : IValidatableObject
     /// <summary>The items being ordered.</summary>
     [Required(ErrorMessage = "An order needs at least one item.")]
     [MinLength(1, ErrorMessage = "An order needs at least one item.")]
+    [MaxLength(50, ErrorMessage = "At most 50 items per order.")]
     public List<OrderLineRequest> Items { get; set; } = new();
 
     /// <summary>True when the order is for a later time.</summary>

@@ -197,3 +197,10 @@ Content-Type: application/json
   "totalEtb": 1, "customerId": 999,
   "items": [ { "menuItemId": 1, "qty": 2 } ]
 }
+
+### hostile: oversized body -> 413 (send a 10 MB body to test)
+POST {{host}}/api/v1/orders
+Authorization: Bearer PASTE_CUSTOMER_TOKEN_HERE
+Content-Type: application/json
+
+{ "restaurantId": 1, "area": "Bole", "phone": "0911234567", "items": [ { "menuItemId": 1, "qty": 1 } ] }

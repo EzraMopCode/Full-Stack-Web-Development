@@ -4,7 +4,11 @@ using System.Text.Json.Serialization;
 // Register services first, then build the request pipeline.
 var builder = WebApplication.CreateBuilder(args);
 // Do not advertise the framework in a Server header.
-builder.WebHost.ConfigureKestrel(o => o.AddServerHeader = false);
+builder.WebHost.ConfigureKestrel(o =>
+{
+    o.AddServerHeader = false;
+    o.Limits.MaxRequestBodySize = 2 * 1024 * 1024;   // 2 MB
+});
 
 builder.Services.AddScoped<AddisEats.Api.Filters.AuditActionFilter>();
 builder.Services.AddControllers(o =>

@@ -62,3 +62,9 @@ not 401. Frontend origin kept in development config.
 nosniff, X-Frame-Options DENY, Referrer-Policy no-referrer,
 CSP default-src 'none', set in middleware before next; Kestrel
 Server header disabled. Screenshot needs the live run.
+
+## Exercise 6 — Payload caps
+Request body capped at 2 MB in Kestrel (default was 30 MB);
+order items MaxLength 50; page limit already clamped 1–50
+since Day 57, documented choice: clamp, not reject. A 10 MB
+body is expected to answer 413. (Not observed live.)
