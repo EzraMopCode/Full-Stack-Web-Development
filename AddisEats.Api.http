@@ -113,3 +113,16 @@ X-Api-Key: addis-admin-dev-key
 ### correlation id is echoed back on the response
 GET {{host}}/api/v1/restaurants
 X-Correlation-Id: ezra-test-123
+
+### Day 61: login as Almaz -> accessToken + refreshToken
+POST {{host}}/api/v1/auth/login
+Content-Type: application/json
+
+{ "phone": "0911234567", "password": "almaz123" }
+
+### protected call WITHOUT a token -> 401, not 500
+GET {{host}}/api/v1/orders/1
+
+### protected call WITH a token (paste accessToken from login)
+GET {{host}}/api/v1/orders/1
+Authorization: Bearer PASTE_ACCESS_TOKEN_HERE

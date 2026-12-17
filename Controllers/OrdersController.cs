@@ -1,12 +1,14 @@
 using AddisEats.Api.Models;
 using AddisEats.Api.Models.Dtos;
 using AddisEats.Api.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace AddisEats.Api.Controllers;
 
 [ApiController]
 [Tags("Orders")]
+[Authorize]   // any valid token; roles arrive Day 62
 [Route("api/v1/[controller]")]
 public class OrdersController : ControllerBase
 {
@@ -19,6 +21,7 @@ public class OrdersController : ControllerBase
     /// <response code="404">No such order.</response>
     // GET /api/v1/orders/{id} -> 200, or 404 when it does not exist.
         [ProducesResponseType(typeof(OrderDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
     [HttpGet("{id:int}")]
     public ActionResult<OrderDto> GetOne(int id)
@@ -40,6 +43,7 @@ public class OrdersController : ControllerBase
     // POST /api/v1/orders -> 201 with a Location header for the new order.
         [ProducesResponseType(typeof(OrderDto), StatusCodes.Status201Created)]
     [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status409Conflict)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status422UnprocessableEntity)]
@@ -63,6 +67,7 @@ public class OrdersController : ControllerBase
     // PATCH /api/v1/orders/{id}/status -> 200 with the updated order, or 404.
         [ProducesResponseType(typeof(OrderDto), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status409Conflict)]
     [HttpPatch("{id:int}/status")]

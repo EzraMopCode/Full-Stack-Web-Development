@@ -680,3 +680,10 @@ authorization (Day 59 order). Breaking it once — authorization
 first — was not observed live (no dotnet here); expected result
 once protected endpoints exist is 401 for a perfectly valid token,
 because identity is checked after permission.
+
+### Exercise 5 — Protecting orders
+`[Authorize]` on `OrdersController`, 401 added to every action's
+documented responses. A call without a token is expected to
+return 401 from the bearer middleware before the controller runs
+— not 500, and not our ProblemDetails shape (the framework
+challenge is bare; noted for Day 62/63).
