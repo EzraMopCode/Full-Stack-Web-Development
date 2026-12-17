@@ -969,3 +969,10 @@ order id and receive its updates: BOLA over WebSockets. With
 the Day 62 Read handler in Watch, a second customer invoking
 Watch on Almaz's order is expected to receive HubException
 "Not permitted." and join no group. (Expected from code.)
+
+### Exercise 6 — Reconnection
+When the socket drops, OnDisconnectedAsync fires server-side;
+the client reconnects with backoff and gets a NEW connection
+id with NO group membership — open and completely silent,
+which looks like a server bug. onreconnected re-invokes Watch.
+A "reconnecting" indicator is honest; stale data is not.
