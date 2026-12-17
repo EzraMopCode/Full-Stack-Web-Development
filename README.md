@@ -817,3 +817,9 @@ complete. See SECURITY.md for the checklist and evidence.
 `IFileStorage` + `LocalFileStorage` scoped, saving outside the
 project folder (never wwwroot), uploads in .gitignore. Resolved
 paths are verified inside the root before any disk access.
+
+### Exercise 2 — Upload endpoint
+`POST /api/v1/menu-items/{id}/photo`, VerifiedRestaurant policy
+plus owning-restaurant check from the claim, 5 MB
+RequestSizeLimit, full ProducesResponseType. Kestrel cap raised
+to 6 MB so the endpoint limit is the one that answers.

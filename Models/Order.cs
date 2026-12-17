@@ -18,4 +18,6 @@ public class Order
     public decimal TotalEtb { get; set; }
     public DateTime? ScheduledFor { get; set; }
     public OrderStatus Status { get; set; } = OrderStatus.Placed;
+    public string? ConfirmationPhoto { get; set; }
+    public string? ConfirmationOriginalName { get; set; }
 }

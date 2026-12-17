@@ -7,7 +7,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.WebHost.ConfigureKestrel(o =>
 {
     o.AddServerHeader = false;
-    o.Limits.MaxRequestBodySize = 2 * 1024 * 1024;   // 2 MB
+    o.Limits.MaxRequestBodySize = 6 * 1024 * 1024;   // endpoint caps at 5 MB
 });
 
 builder.Services.AddScoped<AddisEats.Api.Filters.AuditActionFilter>();
@@ -143,6 +143,7 @@ builder.Services.AddRateLimiter(o =>
 });
 builder.Services.AddScoped<AddisEats.Api.Storage.IFileStorage,
     AddisEats.Api.Storage.LocalFileStorage>();
+builder.Services.AddScoped<AddisEats.Api.Services.PhotoService>();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(o =>
 {
