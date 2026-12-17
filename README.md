@@ -811,3 +811,9 @@ start without it, by design. Full record in SECURITY.md.
 
 Day 63 capstone: HSTS outside development, security pass
 complete. See SECURITY.md for the checklist and evidence.
+
+## Day 64 — File Uploads
+### Exercise 1 — Storage
+`IFileStorage` + `LocalFileStorage` scoped, saving outside the
+project folder (never wwwroot), uploads in .gitignore. Resolved
+paths are verified inside the root before any disk access.

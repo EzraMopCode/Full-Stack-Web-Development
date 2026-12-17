@@ -141,6 +141,8 @@ builder.Services.AddRateLimiter(o =>
                     Window = TimeSpan.FromMinutes(1)
                 }));
 });
+builder.Services.AddScoped<AddisEats.Api.Storage.IFileStorage,
+    AddisEats.Api.Storage.LocalFileStorage>();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(o =>
 {
