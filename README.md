@@ -767,3 +767,12 @@ Menu creation requires the Restaurant role. A courier token is
 valid, so the answer is 403 Forbidden, not 401 — returning 401
 would send a well-written client into a refresh loop it can
 never escape. (Expected from code.)
+
+### Exercise 5 — Resource-based ownership
+Orders now carry `CustomerId` (set from the token, never the
+body) and an assigned `CourierId`. `OrderOwnerHandler` enforces
+customer-owns-it for Read and Cancel; `GetOne` loads, authorizes
+with `IAuthorizationService`, then acts, returning `Forbid()`
+403. Two customers, one order: owner expected 200, the other
+403 — the Broken Object Level Authorization hole closed.
+Placing an order now requires the Customer role.

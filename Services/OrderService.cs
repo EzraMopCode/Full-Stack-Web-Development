@@ -14,7 +14,7 @@ public class OrderService : IOrderService
     {
         new()
         {
-            Id = 1, RestaurantId = 1, Area = "Bole",
+            Id = 1, RestaurantId = 1, CustomerId = 1, CourierId = 3, Area = "Bole",
             Phone = "0911234567",
             Items = new() { new OrderLine(1, 2, 320m) },
             SubtotalEtb = 640m, DeliveryFeeEtb = 80m, TotalEtb = 720m
@@ -41,7 +41,7 @@ public class OrderService : IOrderService
         _delivery = delivery.Value;
     }
 
-    public Result<Order> Place(CreateOrderRequest req)
+    public Result<Order> Place(CreateOrderRequest req, int customerId)
     {
         // Template, not interpolation: names become queryable fields.
         // No phone number, no request body — see logging policy.
@@ -81,6 +81,7 @@ public class OrderService : IOrderService
             {
                 Id = Orders.Max(o => o.Id) + 1,
                 RestaurantId = req.RestaurantId,
+                CustomerId = customerId,
                 Area = req.Area,
                 Phone = req.Phone,
                 Items = lines,

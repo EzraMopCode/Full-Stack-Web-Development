@@ -13,8 +13,15 @@ namespace AddisEats.Api.Controllers;
 public class OrdersController : ControllerBase
 {
     private readonly IOrderService _orders;
+    private readonly Microsoft.AspNetCore.Authorization
+        .IAuthorizationService _auth;
 
-    public OrdersController(IOrderService orders) => _orders = orders;
+    public OrdersController(IOrderService orders,
+        Microsoft.AspNetCore.Authorization.IAuthorizationService auth)
+    {
+        _orders = orders;
+        _auth = auth;
+    }
 
     /// <summary>Reads one order by id.</summary>
     /// <response code="200">The order.</response>
@@ -24,10 +31,14 @@ public class OrdersController : ControllerBase
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
     [HttpGet("{id:int}")]
-    public ActionResult<OrderDto> GetOne(int id)
+    public async Task<ActionResult<OrderDto>> GetOne(int id)
     {
+        // Load, then authorize, then act. 404 first, then 403.
         var found = _orders.GetById(id);
         if (found is null) return OrderNotFound(id, HttpContext.TraceIdentifier);
+        var result = await _auth.AuthorizeAsync(User, found,
+            AddisEats.Api.Authorization.OrderOperations.Read);
+        if (!result.Succeeded) return Forbid();   // 403, not 401
         return found.ToDto();
     }
 
@@ -47,11 +58,15 @@ public class OrdersController : ControllerBase
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status409Conflict)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status422UnprocessableEntity)]
+    [Authorize(Roles = "Customer")]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status403Forbidden)]
     [HttpPost]
     public ActionResult<OrderDto> Create([FromBody] CreateOrderRequest req)
     {
         // The service decides; the controller only translates.
-        var result = _orders.Place(req);
+        var customerId = int.Parse(User.FindFirstValue(
+            System.Security.Claims.ClaimTypes.NameIdentifier)!);
+        var result = _orders.Place(req, customerId);
         if (!result.IsSuccess) return result.Error!.ToProblem(this);
         var order = result.Value!;
         return CreatedAtAction(nameof(GetOne),

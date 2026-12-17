@@ -151,3 +151,7 @@ Authorization: Bearer PASTE_COURIER_TOKEN_HERE
 Content-Type: application/json
 
 { "restaurantId": 1, "name": "Kitfo", "category": "Mains", "priceEtb": 480.50 }
+
+### cross-account: second customer reads Almaz's order 1 -> 403
+GET {{host}}/api/v1/orders/1
+Authorization: Bearer PASTE_SECOND_CUSTOMER_TOKEN_HERE

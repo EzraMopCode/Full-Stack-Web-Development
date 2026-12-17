@@ -8,6 +8,8 @@ public class Order
 {
     public int Id { get; init; }
     public int RestaurantId { get; set; }
+    public int CustomerId { get; set; }
+    public int? CourierId { get; set; }   // assigned courier
     public string Area { get; set; } = "";
     public string Phone { get; set; } = "";
     public List<OrderLine> Items { get; set; } = new();
