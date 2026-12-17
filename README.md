@@ -724,3 +724,26 @@ endpoints. No password, hash or token is logged anywhere.
 Changing a password must revoke every refresh token for the user
 — no password-change endpoint exists yet, so that rule lands
 with it; reuse detection already revokes the whole chain.
+
+## Day 62 — Authorization & Protected Routes
+
+### Exercise 1 — Permission matrix
+401 means "I do not know who you are" (refresh or log in);
+403 means "I know who you are, and no" (do not retry).
+
+| Operation | Anonymous | Customer | Restaurant | Courier |
+| --- | --- | --- | --- | --- |
+| Browse restaurants / menus | Yes | Yes | Yes | Yes |
+| Health / delivery settings | Yes | Yes | Yes | Yes |
+| Register / login / refresh / logout | Yes | Yes | Yes | Yes |
+| Place an order | No | Yes | No | No |
+| Read an order | No | Own only | Own restaurant | Assigned only |
+| Cancel an order (PATCH Cancelled) | No | Own only | Own restaurant | No |
+| Update order status | No | No | Own restaurant | Assigned only |
+| Create a menu item | No | No | Own restaurant, verified | No |
+| Diagnostics throw (Development) | No | Yes | Yes | Yes |
+
+"Own only" cells cannot be attributes — the answer depends on
+the row loaded. Resource handlers enforce them (exercises 5–6).
+404 before 403: a missing order is 404 for everyone; an existing
+order that is not yours is 403. Decided and documented here.
