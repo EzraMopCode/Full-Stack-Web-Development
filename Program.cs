@@ -30,7 +30,22 @@ builder.Services.Configure<Microsoft.AspNetCore.Mvc.ApiBehaviorOptions>(o =>
 builder.Services.AddCors(o => o.AddPolicy("frontend", p =>
     p.WithOrigins("http://localhost:5173")    // Vite frontend
      .AllowAnyHeader().AllowAnyMethod()));
-builder.Services.AddAuthentication();
+var jwt = builder.Configuration
+    .GetSection("Jwt").Get<AddisEats.Api.Options.JwtOptions>()!;
+builder.Services
+    .AddAuthentication(
+        Microsoft.AspNetCore.Authentication.JwtBearer
+            .JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer(o => o.TokenValidationParameters = new()
+    {
+        ValidateIssuer = true,            ValidIssuer = jwt.Issuer,
+        ValidateAudience = true,          ValidAudience = jwt.Audience,
+        ValidateLifetime = true,          ClockSkew = TimeSpan.FromSeconds(30),
+        ValidateIssuerSigningKey = true,
+        IssuerSigningKey = new Microsoft.IdentityModel.Tokens
+            .SymmetricSecurityKey(
+                System.Text.Encoding.UTF8.GetBytes(jwt.SigningKey))
+    });
 builder.Services.Configure<AddisEats.Api.Options.DeliveryOptions>(
     builder.Configuration.GetSection("Delivery"));
 builder.Services.AddScoped<AddisEats.Api.Services.IClock, AddisEats.Api.Services.SystemClock>();

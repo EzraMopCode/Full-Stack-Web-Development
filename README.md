@@ -671,3 +671,12 @@ temporary until Day 63.
 fifteen-minute JWT (sub, jti, name, role) plus a fourteen-day
 opaque refresh token stored server-side. Failure is one generic
 401 "Invalid phone or password." — never "no such user".
+
+### Exercise 4 — JwtBearer verification
+All four validations on (issuer, audience, lifetime, signing key),
+`ClockSkew` thirty seconds instead of the silent five-minute
+default. `UseAuthentication` sits after routing and before
+authorization (Day 59 order). Breaking it once — authorization
+first — was not observed live (no dotnet here); expected result
+once protected endpoints exist is 401 for a perfectly valid token,
+because identity is checked after permission.
