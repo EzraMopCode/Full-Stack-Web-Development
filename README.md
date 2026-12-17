@@ -860,3 +860,13 @@ Both upload flows delete the previous file after the new one is
 stored and the row repointed, so three uploads leave one file.
 File first, row second: a failure leaves an orphan wasting
 disk, never a row pointing at nothing.
+
+### Capstone — Week 14 uploads
+New catalogue codes: FILE_EMPTY, FILE_TOO_LARGE,
+FILE_TYPE_NOT_ALLOWED, FILE_SIGNATURE_INVALID (all 400).
+New routes: POST/GET /api/v1/menu-items/{id}/photo,
+POST/GET /api/v1/orders/{id}/confirmation-photo.
+Nothing under wwwroot, no client-chosen stored name, stream
+rewound, private photo never cached, replacement leaves one
+file, no server path in any error. Oversized upload expected
+413 from RequestSizeLimit / 400 FILE_TOO_LARGE from validation.

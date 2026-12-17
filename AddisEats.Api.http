@@ -216,3 +216,27 @@ Content-Type: image/jpeg
 
 this is not a jpeg
 ------AddisEats--
+
+### hostile: disallowed extension -> 400 FILE_TYPE_NOT_ALLOWED
+POST {{host}}/api/v1/menu-items/1/photo
+Authorization: Bearer PASTE_RESTAURANT_TOKEN_HERE
+Content-Type: multipart/form-data; boundary=----AddisEats
+
+------AddisEats
+Content-Disposition: form-data; name="file"; filename="payload.exe"
+Content-Type: image/jpeg
+
+MZ
+------AddisEats--
+
+### valid upload (use a real JPEG file from disk in your client)
+POST {{host}}/api/v1/menu-items/1/photo
+Authorization: Bearer PASTE_RESTAURANT_TOKEN_HERE
+Content-Type: multipart/form-data; boundary=----AddisEats
+
+------AddisEats
+Content-Disposition: form-data; name="file"; filename="doro.jpg"
+Content-Type: image/jpeg
+
+< ./doro.jpg
+------AddisEats--
