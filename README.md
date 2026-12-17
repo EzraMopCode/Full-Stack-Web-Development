@@ -962,3 +962,10 @@ is never used — that would be a data leak, not a feature.
 reconnect with backoff, Watch invoke, stop on unmount.
 Watching a status change appear without a request needs the
 live run.
+
+### Exercise 5 — Second customer watching
+Before the check, any authenticated customer could Watch any
+order id and receive its updates: BOLA over WebSockets. With
+the Day 62 Read handler in Watch, a second customer invoking
+Watch on Almaz's order is expected to receive HubException
+"Not permitted." and join no group. (Expected from code.)
