@@ -68,3 +68,11 @@ Request body capped at 2 MB in Kestrel (default was 30 MB);
 order items MaxLength 50; page limit already clamped 1–50
 since Day 57, documented choice: clamp, not reject. A 10 MB
 body is expected to answer 413. (Not observed live.)
+
+## Exercise 7 — Signing key out of the repository
+appsettings.json now carries an empty SigningKey; the app
+refuses to start without a real one from user secrets
+(development) or Jwt__SigningKey (production). The old
+development key was committed on Day 61, so it is treated as
+leaked and rotated: set a NEW long random value, never reuse
+the old one. Reading code unchanged — only the source moved.

@@ -803,3 +803,8 @@ order operation (Read, Cancel, UpdateStatus), `Forbid()` for
 every permissions failure, 401/403 documented. The `.http` file
 includes a cross-account attempt for every resource-protected
 endpoint. No endpoint returns 401 for a permissions failure.
+
+### Day 63 — API Security
+Before first run now: `dotnet user-secrets set "Jwt:SigningKey"
+"<a long random value, 32+ characters>"`. The app will not
+start without it, by design. Full record in SECURITY.md.

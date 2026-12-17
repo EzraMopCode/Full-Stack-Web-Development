@@ -46,6 +46,13 @@ builder.Services.AddCors(o => o.AddPolicy("frontend", p =>
      .AllowCredentials()));
 var jwt = builder.Configuration
     .GetSection("Jwt").Get<AddisEats.Api.Options.JwtOptions>()!;
+if (string.IsNullOrWhiteSpace(jwt.SigningKey) ||
+    jwt.SigningKey.Length < 32)
+    throw new InvalidOperationException(
+        "Jwt:SigningKey is missing or too short. Set it with " +
+        "dotnet user-secrets set \"Jwt:SigningKey\" \"<long random>\" " +
+        "in development, or the Jwt__SigningKey environment " +
+        "variable in production. Never commit it.");
 builder.Services
     .AddAuthentication(
         Microsoft.AspNetCore.Authentication.JwtBearer
