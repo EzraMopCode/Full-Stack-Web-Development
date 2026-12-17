@@ -906,3 +906,8 @@ because the renderer HtmlEncodes every substituted value; the
 text body strips the tags. Encode at substitution, not when
 storing: the stored name is correct, unsafe only in HTML.
 (Verified by reading the renderer; live .eml still owed.)
+
+### Exercise 5 — ETB and Addis time
+Totals render like `720.00 ETB`; placed-on UTC converts to
+Africa/Addis_Ababa for display; references look like
+`AE-2026-0001`. Seed addresses are example.com only.
