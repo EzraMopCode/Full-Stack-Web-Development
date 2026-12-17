@@ -687,3 +687,10 @@ documented responses. A call without a token is expected to
 return 401 from the bearer middleware before the controller runs
 — not 500, and not our ProblemDetails shape (the framework
 challenge is bare; noted for Day 62/63).
+
+### Exercise 6 — Refresh with rotation
+Each refresh issues a new pair, revokes the old token and sets
+`ReplacedBy`. Presenting the old token again is expected to
+return 401 **and** revoke every refresh token for that user,
+because reuse means someone kept a copy — theft made visible.
+A refresh token can only be used once. (Expected from code.)

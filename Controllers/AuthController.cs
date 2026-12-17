@@ -51,4 +51,23 @@ public class AuthController : ControllerBase
         if (!result.IsSuccess) return result.Error!.ToProblem(this);
         return result.Value!;
     }
+
+    /// <summary>Rotates a refresh token into a new pair.</summary>
+    /// <response code="200">New access + refresh; the old refresh
+    /// token is now dead.</response>
+    /// <response code="401">Unknown, expired or reused refresh
+    /// token. Reuse revokes every session for the user.</response>
+    [HttpPost("refresh")]
+    [ProducesResponseType(typeof(TokenResponse), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ValidationProblemDetails),
+        StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ProblemDetails),
+        StatusCodes.Status401Unauthorized)]
+    public ActionResult<TokenResponse> Refresh(
+        [FromBody] RefreshRequest req)
+    {
+        var result = _auth.Refresh(req.RefreshToken);
+        if (!result.IsSuccess) return result.Error!.ToProblem(this);
+        return result.Value!;
+    }
 }

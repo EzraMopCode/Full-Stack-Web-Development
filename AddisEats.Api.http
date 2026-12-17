@@ -126,3 +126,15 @@ GET {{host}}/api/v1/orders/1
 ### protected call WITH a token (paste accessToken from login)
 GET {{host}}/api/v1/orders/1
 Authorization: Bearer PASTE_ACCESS_TOKEN_HERE
+
+### refresh: old token dies, new pair issued (paste refreshToken)
+POST {{host}}/api/v1/auth/refresh
+Content-Type: application/json
+
+{ "refreshToken": "PASTE_REFRESH_TOKEN_HERE" }
+
+### presenting the SAME refresh token again -> 401, chain revoked
+POST {{host}}/api/v1/auth/refresh
+Content-Type: application/json
+
+{ "refreshToken": "PASTE_SAME_REFRESH_TOKEN_AGAIN" }

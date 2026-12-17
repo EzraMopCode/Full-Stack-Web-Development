@@ -80,8 +80,39 @@ public class AuthService : IAuthService
     }
 
     public Result<TokenResponse> Refresh(string refreshToken)
-        => Result<TokenResponse>.Fail("UNAUTHORIZED",
-            "Invalid phone or password.", 401);
+    {
+        lock (Gate)
+        {
+            var stored = RefreshTokens
+                .FirstOrDefault(r => r.Token == refreshToken);
+            if (stored is null)
+                return Result<TokenResponse>.Fail("UNAUTHORIZED",
+                    "Invalid refresh token.", 401);
+
+            if (!stored.IsActive)
+            {
+                // A revoked token presented again means someone kept
+                // an old copy: kill the whole chain for that user.
+                if (stored.RevokedUtc is not null)
+                {
+                    foreach (var r in RefreshTokens
+                                 .Where(r => r.UserId == stored.UserId))
+                        r.RevokedUtc ??= DateTime.UtcNow;
+                    _log.LogWarning(
+                        "Refresh token reuse for user {UserId}; " +
+                        "all sessions revoked", stored.UserId);
+                }
+                return Result<TokenResponse>.Fail("UNAUTHORIZED",
+                    "Invalid refresh token.", 401);
+            }
+
+            var user = Users.First(u => u.Id == stored.UserId);
+            var pair = IssuePair(user);
+            stored.RevokedUtc = DateTime.UtcNow;
+            stored.ReplacedBy = pair.RefreshToken;
+            return Result<TokenResponse>.Ok(pair);
+        }
+    }
 
     public void Logout(string refreshToken) { }
 }
