@@ -1,0 +1,40 @@
+# Security — Addis Eats API
+
+Day 63 threat model, answered against our own endpoints before
+changing code. Answers are from reading the code; live hostile
+requests are in AddisEats.Api.http and still need a live run.
+
+## Six questions
+1. **Without a token?** Browse restaurants/menus, health,
+   delivery, register/login/refresh/logout — each genuinely
+   public. FallbackPolicy makes everything else 401.
+2. **Wrong token?** Courier creating a menu item: 403.
+   Restaurant placing an order: 403 (Customer role). Customer
+   updating status: 403 (resource handler).
+3. **Change the id?** Order 1 read by another customer: 403
+   from OrderOwnerHandler (Day 62). Missing order: 404 first.
+4. **Extra fields?** `role` on register, `totalEtb` and
+   `customerId` on orders are not in the request DTOs, so the
+   binder discards them. Role is assigned, totals computed,
+   customer id taken from the token.
+5. **Far too much?** Page limit clamped 1–50 since Day 57.
+   Body size, collection size and request rate were open —
+   closed today (exercises 6 and 8).
+6. **What does the error tell?** ProblemDetails + code +
+   traceId only. No stack trace, no "no such user", generic
+   login 401. Server header removed today.
+
+## OWASP API Top 10, one sentence each
+1. BOLA — closed Day 62, resource handlers.
+2. Broken authentication — closed Day 61, hashed, short-lived,
+   rotating refresh, no enumeration.
+3. Property level — closed Day 55, DTOs both directions.
+4. Resource consumption — closing today: body, collection,
+   page and rate caps.
+5. Function level — closed Day 62, roles + FallbackPolicy.
+6. Business flows — rate limits on auth and ordering today.
+7. SSRF — no endpoint fetches a client-chosen URL.
+8. Misconfiguration — Swagger dev-only; CORS and headers today.
+9. Inventory — one version, v1, nothing old running.
+10. Third-party APIs — none consumed yet; payment responses
+    must be verified when they arrive.
