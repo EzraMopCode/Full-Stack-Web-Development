@@ -924,3 +924,9 @@ OrderService raises OrderPlaced / OrderStatusChanged and
 mentions no email or SMS. The handler renders and dispatches
 in the background, so 201 returns before any send. Day 68
 gives this a real background job.
+
+### Exercise 8 — SMS body
+`Addis Eats: order AE-2026-0001 confirmed. 720.00 ETB. Arriving in Bole.` — 71 characters, one message (limit 160).
+In Amharic script the limit drops to 70 characters per
+segment, so the same message can silently cost double.
+Numbers are normalised to +251 form before sending.
