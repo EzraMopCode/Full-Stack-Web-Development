@@ -8,4 +8,6 @@ public class User
     public string Phone { get; set; } = "";   // Ethiopian mobile
     public string PasswordHash { get; set; } = "";
     public string Role { get; set; } = "Customer";
+    public int? RestaurantId { get; set; }   // for Restaurant users
+    public bool IsVerified { get; set; }
 }

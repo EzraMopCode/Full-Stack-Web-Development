@@ -72,6 +72,12 @@ builder.Services.AddAuthorization(o =>
 builder.Services.AddSingleton<
     Microsoft.AspNetCore.Authorization.IAuthorizationHandler,
     AddisEats.Api.Authorization.OrderOwnerHandler>();
+builder.Services.AddSingleton<
+    Microsoft.AspNetCore.Authorization.IAuthorizationHandler,
+    AddisEats.Api.Authorization.RestaurantOrderHandler>();
+builder.Services.AddSingleton<
+    Microsoft.AspNetCore.Authorization.IAuthorizationHandler,
+    AddisEats.Api.Authorization.CourierOrderHandler>();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(o =>
 {

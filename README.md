@@ -776,3 +776,9 @@ with `IAuthorizationService`, then acts, returning `Forbid()`
 403. Two customers, one order: owner expected 200, the other
 403 — the Broken Object Level Authorization hole closed.
 Placing an order now requires the Customer role.
+
+### Exercise 6 — Restaurant and courier handlers
+`RestaurantOrderHandler` reads the `restaurantId` claim issued at
+login; `CourierOrderHandler` allows Read/UpdateStatus only on
+assigned orders. Three small handlers, one per "Own only" rule;
+any succeeding grants access, none interferes with another.
