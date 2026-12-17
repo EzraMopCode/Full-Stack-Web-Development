@@ -701,3 +701,13 @@ A refresh token can only be used once. (Expected from code.)
 with the still-valid access token afterwards still succeeds,
 briefly: logout ends the session, not the current access token —
 which is exactly why that token lives fifteen minutes.
+
+### Exercise 8 — Claims audit
+Expected payload (jwt.io, not observed live — no dotnet here):
+`sub` user id, `jti` token id, `name` display name, `role`,
+`iss` addiseats-api, `aud` addiseats-clients, `iat`, `exp`
+fifteen minutes later, `nbf`. Comfortable showing every one to
+the customer it belongs to: identifiers and a name they know,
+no phone, no address, no password hash, nothing secret. The
+payload is encoded, not encrypted — anyone holding the token
+reads it, and changing one character breaks the signature.
