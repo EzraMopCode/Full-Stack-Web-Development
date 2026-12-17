@@ -47,8 +47,37 @@ public class AuthService : IAuthService
     }
 
     public Result<TokenResponse> Login(LoginRequest req)
-        => Result<TokenResponse>.Fail("UNAUTHORIZED",
-            "Invalid phone or password.", 401);
+    {
+        lock (Gate)
+        {
+            var user = Users.FirstOrDefault(u => u.Phone == req.Phone);
+            // Say nothing useful: never reveal whether the phone
+            // exists, only that the pair did not match.
+            if (user is null ||
+                _hasher.VerifyHashedPassword(
+                    user, user.PasswordHash, req.Password)
+                    == PasswordVerificationResult.Failed)
+                return Result<TokenResponse>.Fail("UNAUTHORIZED",
+                    "Invalid phone or password.", 401);
+            _log.LogInformation("User {UserId} logged in", user.Id);
+            return Result<TokenResponse>.Ok(IssuePair(user));
+        }
+    }
+
+    // Caller must hold Gate. Access 15 minutes, refresh 14 days.
+    private TokenResponse IssuePair(User user)
+    {
+        var refresh = new RefreshToken
+        {
+            Token = Convert.ToHexString(
+                RandomNumberGenerator.GetBytes(32)).ToLowerInvariant(),
+            UserId = user.Id,
+            ExpiresUtc = DateTime.UtcNow.AddDays(14)
+        };
+        RefreshTokens.Add(refresh);
+        return new TokenResponse(
+            _tokens.IssueAccessToken(user), refresh.Token, 900);
+    }
 
     public Result<TokenResponse> Refresh(string refreshToken)
         => Result<TokenResponse>.Fail("UNAUTHORIZED",

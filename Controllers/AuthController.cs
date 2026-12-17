@@ -33,4 +33,22 @@ public class AuthController : ControllerBase
         return Created($"/api/v1/auth/users/{u.Id}",
             new UserDto(u.Id, u.FullName, u.Phone, u.Role));
     }
+
+    /// <summary>Logs in and returns an access + refresh pair.</summary>
+    /// <response code="200">Access token for 15 minutes, refresh
+    /// token for 14 days.</response>
+    /// <response code="401">Invalid phone or password.</response>
+    [HttpPost("login")]
+    [ProducesResponseType(typeof(TokenResponse), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ValidationProblemDetails),
+        StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ProblemDetails),
+        StatusCodes.Status401Unauthorized)]
+    public ActionResult<TokenResponse> Login(
+        [FromBody] LoginRequest req)
+    {
+        var result = _auth.Login(req);
+        if (!result.IsSuccess) return result.Error!.ToProblem(this);
+        return result.Value!;
+    }
 }

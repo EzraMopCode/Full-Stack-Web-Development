@@ -665,3 +665,9 @@ Almaz Bekele `0911234567` / `almaz123` (Customer), Yod Abyssinia
 — no password, no hash, ever. Duplicate phone is 409
 `PHONE_TAKEN`. The signing key sits in configuration, flagged
 temporary until Day 63.
+
+### Exercise 3 — Login
+`POST /api/v1/auth/login` verifies the hash and returns a
+fifteen-minute JWT (sub, jti, name, role) plus a fourteen-day
+opaque refresh token stored server-side. Failure is one generic
+401 "Invalid phone or password." — never "no such user".
