@@ -64,6 +64,10 @@ builder.Services.AddAuthorization(o =>
     // Every endpoint requires a token unless it opts out with
     // [AllowAnonymous]. Forgetting protection becomes a loud 401
     // instead of a silent security hole.
+    // AND, which attributes cannot express: role AND claim.
+    o.AddPolicy("VerifiedRestaurant", p => p
+        .RequireRole("Restaurant")
+        .RequireClaim("verified", "true"));
     o.FallbackPolicy = new Microsoft.AspNetCore.Authorization
         .AuthorizationPolicyBuilder()
         .RequireAuthenticatedUser()

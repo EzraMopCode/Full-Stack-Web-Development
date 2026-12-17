@@ -782,3 +782,10 @@ Placing an order now requires the Customer role.
 login; `CourierOrderHandler` allows Read/UpdateStatus only on
 assigned orders. Three small handlers, one per "Own only" rule;
 any succeeding grants access, none interferes with another.
+
+### Exercise 7 — VerifiedRestaurant policy
+Menu creation now uses the `VerifiedRestaurant` policy chaining
+role AND the `verified` claim. This could not be an
+`[Authorize(Roles = ...)]` attribute because attributes express
+OR only and cannot read a second claim at all. The claim ages
+with the token — another argument for fifteen minutes.
