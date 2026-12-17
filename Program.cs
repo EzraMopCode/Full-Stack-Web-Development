@@ -38,6 +38,10 @@ builder.Services.AddScoped<AddisEats.Api.Services.IPaymentProvider, AddisEats.Ap
 builder.Services.AddScoped<AddisEats.Api.Services.IMenuService, AddisEats.Api.Services.MenuService>();
 builder.Services.AddScoped<AddisEats.Api.Services.IRestaurantService, AddisEats.Api.Services.RestaurantService>();
 builder.Services.AddScoped<AddisEats.Api.Services.IOrderService, AddisEats.Api.Services.OrderService>();
+builder.Services.AddScoped<AddisEats.Api.Services.TokenService>();
+builder.Services.AddScoped<AddisEats.Api.Services.IAuthService, AddisEats.Api.Services.AuthService>();
+builder.Services.Configure<AddisEats.Api.Options.JwtOptions>(
+    builder.Configuration.GetSection("Jwt"));
 builder.Services.Configure<AddisEats.Api.Options.MenuOptions>(
     builder.Configuration.GetSection("Menu"));
 builder.Services.AddEndpointsApiExplorer();

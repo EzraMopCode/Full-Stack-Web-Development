@@ -658,3 +658,10 @@ action documents its responses, DTOs carry Addis examples, and
 Almaz Bekele `0911234567` / `almaz123` (Customer), Yod Abyssinia
 `0912345678` / `yod12345` (Restaurant), Dawit Tesfaye
 `0711234567` / `dawit123` (Courier). Dev-only credentials.
+
+### Exercise 2 — Register
+`POST /api/v1/auth/register` hashes with the framework
+`PasswordHasher` (PBKDF2, salted) and returns 201 with a `UserDto`
+— no password, no hash, ever. Duplicate phone is 409
+`PHONE_TAKEN`. The signing key sits in configuration, flagged
+temporary until Day 63.
