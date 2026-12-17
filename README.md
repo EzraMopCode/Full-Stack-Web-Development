@@ -888,3 +888,8 @@ OrderStatusChanged (Preparing/OnTheWay/Delivered/Cancelled).
 Payment failed is designed, not raised: no payment flow yet.
 Transactional kinds (placed, cancelled, payment failed) are
 exempt from preferences. No request waits for a send.
+
+### Exercise 2 — IEmailSender and file sender
+`EmailMessage` requires HTML and text bodies. Development
+sender writes `.eml` to a gitignored outbox outside the
+project; example.com addresses only.

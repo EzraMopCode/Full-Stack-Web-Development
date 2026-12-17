@@ -144,6 +144,8 @@ builder.Services.AddRateLimiter(o =>
 builder.Services.AddScoped<AddisEats.Api.Storage.IFileStorage,
     AddisEats.Api.Storage.LocalFileStorage>();
 builder.Services.AddScoped<AddisEats.Api.Services.PhotoService>();
+builder.Services.AddScoped<AddisEats.Api.Notifications.IEmailSender,
+    AddisEats.Api.Notifications.FileEmailSender>();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(o =>
 {
