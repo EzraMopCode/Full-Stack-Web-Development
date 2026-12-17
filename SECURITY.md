@@ -57,3 +57,8 @@ and headers scoped, credentials allowed. No AllowAnyOrigin.
 Remove localhost from the production configuration. UseCors
 runs before authentication so preflight OPTIONS is answered,
 not 401. Frontend origin kept in development config.
+
+## Exercise 5 — Security headers
+nosniff, X-Frame-Options DENY, Referrer-Policy no-referrer,
+CSP default-src 'none', set in middleware before next; Kestrel
+Server header disabled. Screenshot needs the live run.

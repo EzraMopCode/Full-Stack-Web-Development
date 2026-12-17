@@ -3,6 +3,8 @@ using System.Text.Json.Serialization;
 
 // Register services first, then build the request pipeline.
 var builder = WebApplication.CreateBuilder(args);
+// Do not advertise the framework in a Server header.
+builder.WebHost.ConfigureKestrel(o => o.AddServerHeader = false);
 
 builder.Services.AddScoped<AddisEats.Api.Filters.AuditActionFilter>();
 builder.Services.AddControllers(o =>
@@ -134,6 +136,7 @@ var app = builder.Build();
 
 // FIRST, before everything else, so it wraps the whole pipeline.
 app.UseMiddleware<AddisEats.Api.Middleware.ExceptionHandlingMiddleware>();
+app.UseMiddleware<AddisEats.Api.Middleware.SecurityHeadersMiddleware>();
 // Id before any logging, so the timing line already carries it.
 app.UseMiddleware<AddisEats.Api.Middleware.CorrelationIdMiddleware>();
 // Early, so it measures everything below it.
