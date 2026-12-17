@@ -834,3 +834,10 @@ file renamed .jpg is expected to answer 400
 FILE_SIGNATURE_INVALID; a real JPEG succeeds. Not a guarantee —
 re-encoding would be strongest — but layered with allow-list,
 size cap, GUID name and storage outside the web root.
+
+### Exercise 5 — The rewind
+Reading the header consumes 8 bytes. Without `stream.Position
+= 0` the stored file loses its first 8 bytes: the JPEG SOI and
+start of the first segment, so viewers refuse or misrender it
+with no helpful error. The rewind is in PhotoService before
+storage. (Described from the format; not run live here.)
