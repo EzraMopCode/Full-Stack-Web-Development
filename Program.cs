@@ -103,6 +103,44 @@ builder.Services.AddSingleton<
 builder.Services.AddSingleton<
     Microsoft.AspNetCore.Authorization.IAuthorizationHandler,
     AddisEats.Api.Authorization.CourierOrderHandler>();
+builder.Services.AddRateLimiter(o =>
+{
+    o.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+    o.OnRejected = async (ctx, token) =>
+    {
+        // Always Retry-After, or clients retry immediately.
+        ctx.HttpContext.Response.Headers.RetryAfter = "60";
+        await ctx.HttpContext.Response.WriteAsync(
+            "Too many requests. Retry after 60 seconds.", token);
+    };
+    // Partition by user where a token exists: carrier-grade
+    // address sharing means an IP-only limit can lock out a
+    // whole neighbourhood for one script.
+    o.AddPolicy("auth", ctx =>
+        System.Threading.RateLimiting.RateLimitPartition
+            .GetFixedWindowLimiter(
+                ctx.User.FindFirst("sub")?.Value
+                    ?? ctx.Connection.RemoteIpAddress?.ToString()
+                    ?? "unknown",
+                _ => new System.Threading.RateLimiting
+                    .FixedWindowRateLimiterOptions
+                {
+                    PermitLimit = 5,
+                    Window = TimeSpan.FromMinutes(1)
+                }));
+    o.AddPolicy("orders", ctx =>
+        System.Threading.RateLimiting.RateLimitPartition
+            .GetFixedWindowLimiter(
+                ctx.User.FindFirst("sub")?.Value
+                    ?? ctx.Connection.RemoteIpAddress?.ToString()
+                    ?? "unknown",
+                _ => new System.Threading.RateLimiting
+                    .FixedWindowRateLimiterOptions
+                {
+                    PermitLimit = 10,
+                    Window = TimeSpan.FromMinutes(1)
+                }));
+});
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(o =>
 {
@@ -169,7 +207,7 @@ app.Map("/admin", branch =>
         await ctx.Response.WriteAsync("Admin area."));
 });
 app.UseRouting();           // selects the endpoint, does not run it
-// app.UseRateLimiter();    // Day 63 — after routing, per-endpoint limits
+app.UseRateLimiter();      // after routing, per-endpoint limits
 // Authentication (who are you) must run before authorization (are you allowed).
 app.UseAuthentication();    // scheme arrives Day 61
 app.UseAuthorization();     // policies arrive Day 62

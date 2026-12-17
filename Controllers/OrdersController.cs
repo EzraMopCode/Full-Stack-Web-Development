@@ -60,6 +60,7 @@ public class OrdersController : ControllerBase
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status409Conflict)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status422UnprocessableEntity)]
     [Authorize(Roles = "Customer")]
+    [Microsoft.AspNetCore.RateLimiting.EnableRateLimiting("orders")]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status403Forbidden)]
     [HttpPost]
     public ActionResult<OrderDto> Create([FromBody] CreateOrderRequest req)

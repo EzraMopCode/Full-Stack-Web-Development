@@ -76,3 +76,8 @@ refuses to start without a real one from user secrets
 development key was committed on Day 61, so it is treated as
 leaked and rotated: set a NEW long random value, never reuse
 the old one. Reading code unchanged — only the source moved.
+
+## Exercise 8 — Rate limits
+Auth 5/minute, placing orders 10/minute, partitioned by user
+subject with IP fallback, 429 with Retry-After: 60. Exceeding
+either is expected to answer 429. (Not observed live.)
