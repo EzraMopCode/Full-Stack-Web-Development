@@ -911,3 +911,10 @@ storing: the stored name is correct, unsafe only in HTML.
 Totals render like `720.00 ETB`; placed-on UTC converts to
 Africa/Addis_Ababa for display; references look like
 `AE-2026-0001`. Seed addresses are example.com only.
+
+### Exercise 6 — Retry, backoff, idempotency
+Exponential backoff 1/2/4/8s, five-attempt cap, then a
+dead-letter list a human can inspect. 400/401 are not retried.
+The idempotency key (notification + channel) means a retried
+send produces exactly one message; simulating two timeouts
+then success yields one .eml. (Expected from code.)

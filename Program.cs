@@ -148,6 +148,14 @@ builder.Services.AddScoped<AddisEats.Api.Notifications.IEmailSender,
     AddisEats.Api.Notifications.FileEmailSender>();
 builder.Services.AddScoped<
     AddisEats.Api.Notifications.TemplateRenderer>();
+builder.Services.AddScoped<
+    AddisEats.Api.Notifications.INotificationChannel,
+    AddisEats.Api.Notifications.EmailChannel>();
+builder.Services.AddScoped<
+    AddisEats.Api.Notifications.INotificationChannel,
+    AddisEats.Api.Notifications.SmsChannel>();
+builder.Services.AddScoped<
+    AddisEats.Api.Notifications.NotificationDispatcher>();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(o =>
 {
