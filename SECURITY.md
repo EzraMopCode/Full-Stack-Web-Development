@@ -38,3 +38,9 @@ requests are in AddisEats.Api.http and still need a live run.
 9. Inventory — one version, v1, nothing old running.
 10. Third-party APIs — none consumed yet; payment responses
     must be verified when they arrive.
+
+## Exercise 2 — over-posting role
+RegisterRequest declares FullName, Phone, Password only; the
+service assigns Role = "Customer". Sending `"role":"Restaurant"`
+is discarded by the binder. Already safe before today; hostile
+request saved in the .http file. (Expected from code.)
