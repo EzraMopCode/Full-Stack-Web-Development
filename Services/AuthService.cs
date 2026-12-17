@@ -114,5 +114,14 @@ public class AuthService : IAuthService
         }
     }
 
-    public void Logout(string refreshToken) { }
+    public void Logout(string refreshToken)
+    {
+        lock (Gate)
+        {
+            var stored = RefreshTokens
+                .FirstOrDefault(r => r.Token == refreshToken);
+            if (stored is not null)
+                stored.RevokedUtc ??= DateTime.UtcNow;
+        }
+    }
 }

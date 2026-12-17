@@ -70,4 +70,15 @@ public class AuthController : ControllerBase
         if (!result.IsSuccess) return result.Error!.ToProblem(this);
         return result.Value!;
     }
+
+    /// <summary>Logs out by revoking the refresh token.</summary>
+    /// <response code="204">Logged out. The access token stays
+    /// valid until it expires, at most 15 minutes.</response>
+    [HttpPost("logout")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    public IActionResult Logout([FromBody] RefreshRequest req)
+    {
+        _auth.Logout(req.RefreshToken);
+        return NoContent();   // genuinely empty body
+    }
 }

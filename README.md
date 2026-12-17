@@ -694,3 +694,10 @@ Each refresh issues a new pair, revokes the old token and sets
 return 401 **and** revoke every refresh token for that user,
 because reuse means someone kept a copy — theft made visible.
 A refresh token can only be used once. (Expected from code.)
+
+### Exercise 7 — Logout
+`POST /api/v1/auth/logout` revokes the refresh row and returns
+204 with a genuinely empty body. Calling a protected endpoint
+with the still-valid access token afterwards still succeeds,
+briefly: logout ends the session, not the current access token —
+which is exactly why that token lives fifteen minutes.
