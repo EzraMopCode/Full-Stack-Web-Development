@@ -7,6 +7,7 @@ namespace AddisEats.Api.Controllers;
 // A verb path, deliberately: login is not a resource (Day 57).
 [ApiController]
 [Tags("Auth")]
+[Microsoft.AspNetCore.Authorization.AllowAnonymous]
 [Route("api/v1/auth")]
 public class AuthController : ControllerBase
 {

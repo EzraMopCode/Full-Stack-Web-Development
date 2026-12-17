@@ -747,3 +747,9 @@ with it; reuse detection already revokes the whole chain.
 the row loaded. Resource handlers enforce them (exercises 5–6).
 404 before 403: a missing order is 404 for everyone; an existing
 order that is not yours is 403. Decided and documented here.
+
+### Exercise 2 — Controller-level protection
+`[Authorize]` at controller level on Restaurants, Menu and Orders;
+`[AllowAnonymous]` written explicitly on the genuinely public
+browse, health, delivery and auth endpoints. Public on purpose,
+never by omission.

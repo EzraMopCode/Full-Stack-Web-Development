@@ -10,6 +10,7 @@ namespace AddisEats.Api.Controllers;
 
 [ApiController]
 [Tags("Menu")]
+[Authorize]
 [Route("api/v1/menu")]
 public class MenuController : ControllerBase
 {
@@ -24,6 +25,7 @@ public class MenuController : ControllerBase
 
     // GET /api/v1/menu?category=Mains -> 200 with the list.
         [ProducesResponseType(typeof(PagedResult<MenuItemDto>), StatusCodes.Status200OK)]
+    [AllowAnonymous]   // browse is public
     [HttpGet]
     public ActionResult<PagedResult<MenuItemDto>> GetAll(
         [FromQuery] string? category)
@@ -38,6 +40,7 @@ public class MenuController : ControllerBase
     // GET /api/v1/menu/1 -> 200, or 404 when there is no such item.
         [ProducesResponseType(typeof(MenuItemDto), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+    [AllowAnonymous]   // browse is public
     [HttpGet("{id:int}")]
     public ActionResult<MenuItemDto> GetById(int id)
         => _menu.GetById(id) is { } found
@@ -51,7 +54,6 @@ public class MenuController : ControllerBase
         [ProducesResponseType(typeof(MenuItemDto), StatusCodes.Status201Created)]
     [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
-    [Authorize]   // writing the menu is not public
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status401Unauthorized)]
     [HttpPost]
     public ActionResult<MenuItemDto> Create([FromBody] CreateMenuItemRequest request)

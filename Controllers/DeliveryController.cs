@@ -6,6 +6,7 @@ namespace AddisEats.Api.Controllers;
 
 [ApiController]
 [Tags("Delivery")]
+[Microsoft.AspNetCore.Authorization.AllowAnonymous]
 [Route("api/v1/delivery")]
 public class DeliveryController : ControllerBase
 {

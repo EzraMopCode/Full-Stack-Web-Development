@@ -4,6 +4,7 @@ namespace AddisEats.Api.Controllers;
 
 [ApiController]
 [Tags("Health")]
+[Microsoft.AspNetCore.Authorization.AllowAnonymous]
 [Route("api/v1/health")]
 public class HealthController : ControllerBase
 {

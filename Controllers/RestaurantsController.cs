@@ -1,12 +1,14 @@
 using AddisEats.Api.Models;
 using AddisEats.Api.Models.Dtos;
 using AddisEats.Api.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace AddisEats.Api.Controllers;
 
 [ApiController]
 [Tags("Restaurants")]
+[Authorize]
 [Route("api/v1/[controller]")]
 public class RestaurantsController : ControllerBase
 {
@@ -24,6 +26,7 @@ public class RestaurantsController : ControllerBase
     // The controller binds the query object and passes it unchanged.
         [ProducesResponseType(typeof(PagedResult<RestaurantDto>), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
+    [AllowAnonymous]   // browse is public
     [HttpGet]
     public ActionResult<PagedResult<RestaurantDto>> GetAll(
         [FromQuery] RestaurantQuery q)
@@ -37,6 +40,7 @@ public class RestaurantsController : ControllerBase
     // GET /api/v1/restaurants/{id} -> 200, or 404 when it does not exist.
         [ProducesResponseType(typeof(RestaurantDto), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+    [AllowAnonymous]   // browse is public
     [HttpGet("{id:int}")]
     public ActionResult<RestaurantDto> GetOne(int id)
     {
@@ -49,6 +53,7 @@ public class RestaurantsController : ControllerBase
     // A distinct literal path, so it can never collide with {id:int}.
         [ProducesResponseType(typeof(RestaurantDto), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+    [AllowAnonymous]   // browse is public
     [HttpGet("by-slug/{slug}")]
     public ActionResult<RestaurantDto> GetBySlug(string slug)
     {
@@ -61,6 +66,7 @@ public class RestaurantsController : ControllerBase
     // No such restaurant -> 404. Restaurant with no items -> 200 [].
         [ProducesResponseType(typeof(PagedResult<MenuItemDto>), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+    [AllowAnonymous]   // browse is public
     [HttpGet("{id:int}/menu")]
     public ActionResult<PagedResult<MenuItemDto>> GetMenu(
         int id, [FromQuery] string? category)
