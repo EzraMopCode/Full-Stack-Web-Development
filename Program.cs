@@ -27,9 +27,17 @@ builder.Services.Configure<Microsoft.AspNetCore.Mvc.ApiBehaviorOptions>(o =>
         return new Microsoft.AspNetCore.Mvc.BadRequestObjectResult(pd);
     };
 });
+// Named origins from configuration: development keeps the
+// Vite origin, production must not. CORS protects the user,
+// not the API — curl ignores it entirely.
+var corsOrigins = builder.Configuration
+    .GetSection("Cors:AllowedOrigins").Get<string[]>()
+    ?? Array.Empty<string>();
 builder.Services.AddCors(o => o.AddPolicy("frontend", p =>
-    p.WithOrigins("http://localhost:5173")    // Vite frontend
-     .AllowAnyHeader().AllowAnyMethod()));
+    p.WithOrigins(corsOrigins)
+     .WithMethods("GET", "POST", "PATCH", "DELETE")
+     .WithHeaders("Authorization", "Content-Type")
+     .AllowCredentials()));
 var jwt = builder.Configuration
     .GetSection("Jwt").Get<AddisEats.Api.Options.JwtOptions>()!;
 builder.Services

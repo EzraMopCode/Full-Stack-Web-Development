@@ -50,3 +50,10 @@ CreateOrderRequest has no totalEtb or customerId field. The
 total is computed from menu prices plus delivery fee (2x Doro
 Wat at restaurant 1 = 720 ETB, not 1), and CustomerId comes
 from the token. Already safe; hostile request saved.
+
+## Exercise 4 — CORS
+Named origins from `Cors:AllowedOrigins` configuration, methods
+and headers scoped, credentials allowed. No AllowAnyOrigin.
+Remove localhost from the production configuration. UseCors
+runs before authentication so preflight OPTIONS is answered,
+not 401. Frontend origin kept in development config.
