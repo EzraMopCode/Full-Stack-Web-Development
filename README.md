@@ -1136,3 +1136,10 @@ scope per job, email/SMS/hub/classification off the request
 path, sweeper and 21:00 digest scheduled, stopping token
 everywhere, no blocking calls, no unguarded singleton state.
 Before/after response times still owed from the live run.
+
+## Day 69 — Testing the API with Postman
+### Exercise 1 — Collection from the specification
+Collection organised into numbered folders (00 Setup,
+01 Restaurants, 02 Orders, 03 Security) matching controllers.
+The OpenAPI import cannot generate assertions, unique-data
+setup, or cross-account sequencing — those are hand-written.
