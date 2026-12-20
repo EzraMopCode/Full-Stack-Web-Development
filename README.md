@@ -1013,3 +1013,9 @@ guaranteed path. Second-customer note in exercise 5.
 order with the Day 62 Read handler, text required and length
 capped, stored immediately unclassified, 201 returned before
 any model is contacted.
+
+### Exercise 2 — IAiClient
+Domain method returning Result<Classification>; typed
+HttpClient via IHttpClientFactory, explicit 10-second timeout,
+key from user secrets `Ai:ApiKey`, temperature 0, max_tokens
+60, at most 3 attempts, 401/400 never retried.

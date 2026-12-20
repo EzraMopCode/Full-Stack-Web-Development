@@ -183,6 +183,20 @@ builder.Services.AddSignalR();
 builder.Services.AddScoped<AddisEats.Api.Hubs.OrderNotifier>();
 builder.Services.AddScoped<AddisEats.Api.Services.ComplaintService>();
 builder.Services.AddScoped<AddisEats.Api.Ai.ComplaintClassifier>();
+// Typed HttpClient, explicit 10s timeout, key from user
+// secrets (Ai:ApiKey) — never the repository, never default.
+builder.Services.AddHttpClient<AddisEats.Api.Ai.IAiClient,
+    AddisEats.Api.Ai.HostedAiClient>((sp, c) =>
+{
+    var cfg = sp.GetRequiredService<IConfiguration>();
+    c.BaseAddress = new Uri(
+        cfg["Ai:BaseUrl"] ?? "https://api.example.com");
+    c.Timeout = TimeSpan.FromSeconds(10);
+    if (!string.IsNullOrWhiteSpace(cfg["Ai:ApiKey"]))
+        c.DefaultRequestHeaders.Authorization =
+            new System.Net.Http.Headers.AuthenticationHeaderValue(
+                "Bearer", cfg["Ai:ApiKey"]);
+});
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(o =>
 {
