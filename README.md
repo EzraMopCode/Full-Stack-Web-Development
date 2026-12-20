@@ -1164,3 +1164,10 @@ Each request named after its outcome, status asserted on
 every request. Login rate-limit scenario: run login six
 times in a minute manually; asserting it inside the suite
 would poison later runs, so it is documented, not automated.
+
+### Exercise 5 — Schema tests
+List endpoint asserts JSON schema with
+additionalProperties false plus absence of ownerPhone and
+commissionRate. Returning the entity instead of the DTO is
+expected to fail both. (Not run here: no dotnet/Newman run
+yet — the report records that honestly.)
