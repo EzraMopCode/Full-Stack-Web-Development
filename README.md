@@ -1051,3 +1051,9 @@ here, fake client by default):
 SHA-256 of the stripped text is the cache key, 24 hours,
 failures never cached. The same complaint twice is expected
 to make one provider call. (Expected from code.)
+
+### Exercise 7 — Feature flag
+`Ai:Enabled` false (the default) swaps in FakeAiClient:
+complaints are still accepted, stored, and routed by keyword
+rules to a queue. The core flow never depends on the model,
+and switching off needs no redeploy.
