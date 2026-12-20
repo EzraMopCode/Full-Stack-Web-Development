@@ -1006,3 +1006,10 @@ with the Day 62 handler, DTO pushes, frontend reconnect +
 re-join + refetch, hub documented above. Nothing important
 reaches the customer only over the socket: SMS remains the
 guaranteed path. Second-customer note in exercise 5.
+
+## Day 67 — AI Model Integration
+### Exercise 1 — Complaints endpoint
+`POST /api/v1/orders/{id}/complaints`, authorized against the
+order with the Day 62 Read handler, text required and length
+capped, stored immediately unclassified, 201 returned before
+any model is contacted.

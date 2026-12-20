@@ -17,15 +17,21 @@ public class OrdersController : ControllerBase
         .IAuthorizationService _auth;
     private readonly PhotoService _photos;
     private readonly Storage.IFileStorage _storage;
+    private readonly ComplaintService _complaints;
+    private readonly Ai.ComplaintClassifier _classifier;
 
     public OrdersController(IOrderService orders,
         Microsoft.AspNetCore.Authorization.IAuthorizationService auth,
-        PhotoService photos, Storage.IFileStorage storage)
+        PhotoService photos, Storage.IFileStorage storage,
+        ComplaintService complaints,
+        Ai.ComplaintClassifier classifier)
     {
         _orders = orders;
         _auth = auth;
         _photos = photos;
         _storage = storage;
+        _complaints = complaints;
+        _classifier = classifier;
     }
 
     /// <summary>Reads one order by id.</summary>
@@ -179,5 +185,28 @@ public class OrdersController : ControllerBase
         return File(stream,
             MenuItemPhotosController.ContentTypeFor(
                 order.ConfirmationPhoto));
+    }
+
+    /// <summary>Raises a complaint. Stored first, classified later.</summary>
+    [HttpPost("{id:int}/complaints")]
+    [ProducesResponseType(typeof(ComplaintDto), StatusCodes.Status201Created)]
+    [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> RaiseComplaint(
+        int id, [FromBody] CreateComplaintRequest req)
+    {
+        var order = _orders.GetById(id);
+        if (order is null)
+            return OrderNotFound(id, HttpContext.TraceIdentifier);
+        var can = await _auth.AuthorizeAsync(User, order,
+            AddisEats.Api.Authorization.OrderOperations.Read);
+        if (!can.Succeeded) return Forbid();
+        var complaint = _complaints.Add(id, req.Text);
+        // 201 immediately: nothing waits for the model.
+        _ = Task.Run(() => _classifier.ClassifyAsync(complaint));
+        return Created($"/api/v1/orders/{id}/complaints/{complaint.Id}",
+            new ComplaintDto(complaint.Id, id, complaint.Category));
     }
 }

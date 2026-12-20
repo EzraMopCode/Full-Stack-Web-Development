@@ -181,6 +181,8 @@ builder.Services.AddSingleton<
     AddisEats.Api.Notifications.OrderNotificationHandler>();
 builder.Services.AddSignalR();
 builder.Services.AddScoped<AddisEats.Api.Hubs.OrderNotifier>();
+builder.Services.AddScoped<AddisEats.Api.Services.ComplaintService>();
+builder.Services.AddScoped<AddisEats.Api.Ai.ComplaintClassifier>();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(o =>
 {
