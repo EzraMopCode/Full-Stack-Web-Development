@@ -1123,3 +1123,9 @@ Interlocked or a concurrent collection.
 Searched the solution for `.Result` and `.Wait()`: zero
 blocking occurrences (only the Result<T> type and
 ctx.Result). Nothing to fix; async all the way down.
+
+### Exercise 8 — Request token in a job
+Enqueuing with the request CancellationToken means the job
+cancels itself when the response finishes — the token's
+lifetime is the request, not the work. Fixed by design:
+jobs receive the worker's stopping token instead.
