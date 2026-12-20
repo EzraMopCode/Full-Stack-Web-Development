@@ -1171,3 +1171,8 @@ additionalProperties false plus absence of ownerPhone and
 commissionRate. Returning the entity instead of the DTO is
 expected to fail both. (Not run here: no dotnet/Newman run
 yet — the report records that honestly.)
+
+### Exercise 6 — Cross-account test
+Second customer reads the first customer's order and asserts
+403 specifically — not merely "not 200", which a 401 or 500
+would also satisfy.
