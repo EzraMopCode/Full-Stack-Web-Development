@@ -1182,3 +1182,11 @@ Unique phone per run means no seed dependence and no manual
 database work between runs. Newman twice-in-a-row still
 owed on the live machine; if run two fails, fix the suite,
 not the database.
+
+### Exercise 8 — Report and run command
+Run: `newman run tests/AddisEats.postman_collection.json
+--environment tests/local.postman_environment.json
+--env-var "customerPassword=$TEST_PASSWORD"
+--reporters cli,htmlextra
+--reporter-htmlextra-export docs/api-tests.html`
+docs/api-tests.html currently records NOT RUN honestly.
