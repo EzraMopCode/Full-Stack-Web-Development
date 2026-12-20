@@ -1208,3 +1208,12 @@ controllers, hub. Moving UseCors after UseAuthentication is
 expected to 401 preflight OPTIONS and break every
 authenticated browser call; recorded as expected, suite not
 run here.
+
+### Exercise 4 — One order, five effects
+Placing one order should: store the order, queue customer
+email, queue SMS, alert the restaurant, push hub status on
+change, and write the audit log line. Registration check by
+reading: event raiser, handler, dispatcher channels, hub
+notifier and audit filter are all registered. Live count
+owed; a missing registration would fail silently, which is
+why the handler logs dispatch.
