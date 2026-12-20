@@ -1143,3 +1143,8 @@ Collection organised into numbered folders (00 Setup,
 01 Restaurants, 02 Orders, 03 Security) matching controllers.
 The OpenAPI import cannot generate assertions, unique-data
 setup, or cross-account sequencing — those are hand-written.
+
+### Exercise 2 — Environment template
+baseUrl and empty secret values committed; the password
+arrives via --env-var from a process environment variable,
+never stored in the repository.
