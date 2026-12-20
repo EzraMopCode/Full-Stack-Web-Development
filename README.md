@@ -1099,3 +1099,10 @@ one instance held forever, shared across jobs and threads.
 With ValidateScopes on (Day 70) startup refuses it. The
 worker resolves one scope per job instead. (Startup error
 described, not observed: no dotnet here.)
+
+### Exercise 4 — Email off the request path
+Order placed/status and complaint classification now enqueue
+jobs; controllers return 201 immediately and the worker
+sends. Response times before/after could not be measured
+here (no dotnet); measure on the live run: POST /orders
+should answer in milliseconds regardless of mail latency.

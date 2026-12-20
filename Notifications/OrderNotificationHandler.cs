@@ -10,13 +10,22 @@ namespace AddisEats.Api.Notifications;
 public class OrderNotificationHandler : IOrderEventRaiser
 {
     private readonly IServiceScopeFactory _scopes;
-    public OrderNotificationHandler(IServiceScopeFactory scopes) =>
+    private readonly Jobs.JobQueue _queue;
+    public OrderNotificationHandler(IServiceScopeFactory scopes,
+                                    Jobs.JobQueue queue)
+    {
         _scopes = scopes;
+        _queue = queue;
+    }
 
+    // Enqueue and return: the request never waits for email,
+    // SMS or the hub. No request token travels with the job.
     public void Raise(OrderPlaced e) =>
-        _ = Task.Run(() => HandlePlacedAsync(e.Order));
+        _ = _queue.EnqueueAsync(new Jobs.Job("OrderPlaced",
+            (sp, ct) => HandlePlacedAsync(e.Order)));
     public void Raise(OrderStatusChanged e) =>
-        _ = Task.Run(() => HandleStatusAsync(e.Order));
+        _ = _queue.EnqueueAsync(new Jobs.Job("OrderStatusChanged",
+            (sp, ct) => HandleStatusAsync(e.Order)));
 
     private async Task HandlePlacedAsync(Order order)
     {

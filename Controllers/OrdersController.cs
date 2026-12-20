@@ -19,12 +19,14 @@ public class OrdersController : ControllerBase
     private readonly Storage.IFileStorage _storage;
     private readonly ComplaintService _complaints;
     private readonly Ai.ComplaintClassifier _classifier;
+    private readonly Jobs.JobQueue _queue;
 
     public OrdersController(IOrderService orders,
         Microsoft.AspNetCore.Authorization.IAuthorizationService auth,
         PhotoService photos, Storage.IFileStorage storage,
         ComplaintService complaints,
-        Ai.ComplaintClassifier classifier)
+        Ai.ComplaintClassifier classifier,
+        Jobs.JobQueue queue)
     {
         _orders = orders;
         _auth = auth;
@@ -32,6 +34,7 @@ public class OrdersController : ControllerBase
         _storage = storage;
         _complaints = complaints;
         _classifier = classifier;
+        _queue = queue;
     }
 
     /// <summary>Reads one order by id.</summary>
@@ -205,7 +208,9 @@ public class OrdersController : ControllerBase
         if (!can.Succeeded) return Forbid();
         var complaint = _complaints.Add(id, req.Text);
         // 201 immediately: nothing waits for the model.
-        _ = Task.Run(() => _classifier.ClassifyAsync(complaint));
+        _ = _queue.EnqueueAsync(new Jobs.Job(
+            "ClassifyComplaint",
+            (sp, ct) => _classifier.ClassifyAsync(complaint)));
         return Created($"/api/v1/orders/{id}/complaints/{complaint.Id}",
             new ComplaintDto(complaint.Id, id, complaint.Category));
     }
