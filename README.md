@@ -1118,3 +1118,8 @@ is expected to lose increments; fixed with
 Interlocked.Increment from the start. Record the live count
 on the first run. No singleton holds mutable state without
 Interlocked or a concurrent collection.
+
+### Exercise 7 — No blocking calls
+Searched the solution for `.Result` and `.Wait()`: zero
+blocking occurrences (only the Result<T> type and
+ctx.Result). Nothing to fix; async all the way down.
