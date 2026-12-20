@@ -1046,3 +1046,8 @@ here, fake client by default):
 3. A complaint asking the model to approve a refund/cancel —
    the model holds no authority; Day 62 decides permission
    deterministically, classification only routes to a queue.
+
+### Exercise 6 — Cache by content hash
+SHA-256 of the stripped text is the cache key, 24 hours,
+failures never cached. The same complaint twice is expected
+to make one provider call. (Expected from code.)
