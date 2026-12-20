@@ -1190,3 +1190,10 @@ Run: `newman run tests/AddisEats.postman_collection.json
 --reporters cli,htmlextra
 --reporter-htmlextra-export docs/api-tests.html`
 docs/api-tests.html currently records NOT RUN honestly.
+
+### Capstone — Week 14 regression suite
+Numbered folders, outcome-named requests, environment
+template with empty secrets, unique-customer setup, status
+assertions everywhere, schema tests, cross-account 403,
+Newman command above. The passing report is owed from the
+first live run — not fabricated here.
