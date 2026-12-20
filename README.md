@@ -1111,3 +1111,10 @@ should answer in milliseconds regardless of mail latency.
 Hourly orphaned-file sweeper (Day 64 debt) and the daily
 restaurant digest at 21:00 Addis time. Stopping token passed
 to every Task.Delay, so shutdown does not wait for a timer.
+
+### Exercise 6 — Concurrency counter
+A plain `_count++` singleton under fifty concurrent requests
+is expected to lose increments; fixed with
+Interlocked.Increment from the start. Record the live count
+on the first run. No singleton holds mutable state without
+Interlocked or a concurrent collection.

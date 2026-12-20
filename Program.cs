@@ -203,6 +203,7 @@ builder.Services.AddHostedService<
     AddisEats.Api.Jobs.NotificationWorker>();
 builder.Services.AddHostedService<
     AddisEats.Api.Jobs.ScheduledJobs>();
+builder.Services.AddSingleton<AddisEats.Api.Jobs.RequestCounter>();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(o =>
 {
