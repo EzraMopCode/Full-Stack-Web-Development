@@ -197,6 +197,7 @@ builder.Services.AddHttpClient<AddisEats.Api.Ai.IAiClient,
             new System.Net.Http.Headers.AuthenticationHeaderValue(
                 "Bearer", cfg["Ai:ApiKey"]);
 });
+builder.Services.AddMemoryCache();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(o =>
 {
