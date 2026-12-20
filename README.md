@@ -1091,3 +1091,11 @@ and documented; durable queue is Module 7 territory.
 `Channel<Job>` bounded at 100 as a singleton;
 NotificationWorker BackgroundService reads it. Every queue
 is bounded.
+
+### Exercise 3 — Scopes in the worker
+Injecting a scoped service (the future DbContext) directly
+into a BackgroundService constructor is a captive dependency:
+one instance held forever, shared across jobs and threads.
+With ValidateScopes on (Day 70) startup refuses it. The
+worker resolves one scope per job instead. (Startup error
+described, not observed: no dotnet here.)
