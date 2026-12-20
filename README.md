@@ -1129,3 +1129,10 @@ Enqueuing with the request CancellationToken means the job
 cancels itself when the response finishes — the token's
 lifetime is the request, not the work. Fixed by design:
 jobs receive the worker's stopping token instead.
+
+### Capstone — Week 14 job system
+Job map written, bounded singleton queue, worker with one
+scope per job, email/SMS/hub/classification off the request
+path, sweeper and 21:00 digest scheduled, stopping token
+everywhere, no blocking calls, no unguarded singleton state.
+Before/after response times still owed from the live run.
