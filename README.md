@@ -1154,3 +1154,13 @@ Pre-request script registers a unique customer (random
 Ethiopian mobile) each run and captures the access token
 into the environment. Unique data, so the suite passes
 twice in a row untouched.
+
+### Exercise 4 — Twelve scenarios
+Register/login, list, filter/page, missing 404 with code,
+non-numeric 404, place 201+Location, missing field 400,
+client total ignored, cross-account 403, no token 401,
+rate limit and renamed upload covered in 03 Security.
+Each request named after its outcome, status asserted on
+every request. Login rate-limit scenario: run login six
+times in a minute manually; asserting it inside the suite
+would poison later runs, so it is documented, not automated.
