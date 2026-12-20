@@ -3,6 +3,13 @@ using System.Text.Json.Serialization;
 
 // Register services first, then build the request pipeline.
 var builder = WebApplication.CreateBuilder(args);
+// Fail at startup, not on one unlucky endpoint: missing
+// registrations and captive scoped services surface now.
+builder.Host.UseDefaultServiceProvider(o =>
+{
+    o.ValidateScopes = true;
+    o.ValidateOnBuild = true;
+});
 // Do not advertise the framework in a Server header.
 builder.WebHost.ConfigureKestrel(o =>
 {
@@ -87,8 +94,9 @@ builder.Services
                 System.Text.Encoding.UTF8.GetBytes(jwt.SigningKey))
         };
     });
-builder.Services.Configure<AddisEats.Api.Options.DeliveryOptions>(
-    builder.Configuration.GetSection("Delivery"));
+builder.Services.AddOptions<AddisEats.Api.Options.DeliveryOptions>()
+    .Bind(builder.Configuration.GetSection("Delivery"))
+    .ValidateDataAnnotations().ValidateOnStart();
 builder.Services.AddScoped<AddisEats.Api.Services.IClock, AddisEats.Api.Services.SystemClock>();
 builder.Services.AddScoped<AddisEats.Api.Services.IPaymentProvider, AddisEats.Api.Services.CbeBirrProvider>();
 builder.Services.AddScoped<AddisEats.Api.Services.IMenuService, AddisEats.Api.Services.MenuService>();
@@ -96,10 +104,12 @@ builder.Services.AddScoped<AddisEats.Api.Services.IRestaurantService, AddisEats.
 builder.Services.AddScoped<AddisEats.Api.Services.IOrderService, AddisEats.Api.Services.OrderService>();
 builder.Services.AddScoped<AddisEats.Api.Services.TokenService>();
 builder.Services.AddScoped<AddisEats.Api.Services.IAuthService, AddisEats.Api.Services.AuthService>();
-builder.Services.Configure<AddisEats.Api.Options.JwtOptions>(
-    builder.Configuration.GetSection("Jwt"));
-builder.Services.Configure<AddisEats.Api.Options.MenuOptions>(
-    builder.Configuration.GetSection("Menu"));
+builder.Services.AddOptions<AddisEats.Api.Options.JwtOptions>()
+    .Bind(builder.Configuration.GetSection("Jwt"))
+    .ValidateDataAnnotations().ValidateOnStart();
+builder.Services.AddOptions<AddisEats.Api.Options.MenuOptions>()
+    .Bind(builder.Configuration.GetSection("Menu"))
+    .ValidateDataAnnotations().ValidateOnStart();
 builder.Services.AddAuthorization(o =>
 {
     // Every endpoint requires a token unless it opts out with

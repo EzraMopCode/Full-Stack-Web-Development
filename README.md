@@ -1217,3 +1217,9 @@ reading: event raiser, handler, dispatcher channels, hub
 notifier and audit filter are all registered. Live count
 owed; a missing registration would fail silently, which is
 why the handler logs dispatch.
+
+### Exercise 5 — Validate on start
+ValidateDataAnnotations + ValidateOnStart on Delivery, Menu
+and Jwt options (signing key MinLength 32); ValidateScopes
+and ValidateOnBuild on the container. Errors expected at
+startup naming the exact key. (Not observed: no dotnet.)

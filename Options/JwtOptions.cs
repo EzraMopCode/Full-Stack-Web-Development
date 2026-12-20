@@ -1,10 +1,12 @@
+using System.ComponentModel.DataAnnotations;
+
 namespace AddisEats.Api.Options;
 
-// Signing key lives in configuration, never a literal in source.
-// The appsettings value is temporary until Day 63 secrets work.
+// Signing key from user secrets / environment, never source.
 public class JwtOptions
 {
-    public string Issuer { get; set; } = "addiseats-api";
-    public string Audience { get; set; } = "addiseats-clients";
+    [Required] public string Issuer { get; set; } = "addiseats-api";
+    [Required] public string Audience { get; set; } = "addiseats-clients";
+    [Required, MinLength(32)]
     public string SigningKey { get; set; } = "";
 }
