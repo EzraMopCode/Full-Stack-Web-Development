@@ -198,6 +198,9 @@ builder.Services.AddHttpClient<AddisEats.Api.Ai.IAiClient,
                 "Bearer", cfg["Ai:ApiKey"]);
 });
 builder.Services.AddMemoryCache();
+builder.Services.AddSingleton<AddisEats.Api.Jobs.JobQueue>();
+builder.Services.AddHostedService<
+    AddisEats.Api.Jobs.NotificationWorker>();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(o =>
 {

@@ -1086,3 +1086,8 @@ trusted for any decision.
 Bounded queue: a full queue applies backpressure instead of
 eating memory. In-memory queue loss on restart is accepted
 and documented; durable queue is Module 7 territory.
+
+### Exercise 2 — Bounded queue and worker
+`Channel<Job>` bounded at 100 as a singleton;
+NotificationWorker BackgroundService reads it. Every queue
+is bounded.
