@@ -1,3 +1,33 @@
+# Addis Eats API
+
+Backend for ordering and delivery from restaurants in Addis
+Ababa: browse, order, pay-later workflow, live status,
+notifications and complaint classification. Built over
+Module 4 (Days 54-70) as one growing project.
+
+## Running it
+Prerequisites: .NET 8 SDK. Set a NEW signing key (the Day 61
+dev key is in history and must be treated as leaked):
+`dotnet user-secrets set "Jwt:SigningKey" "<32+ random chars>"`
+Then: `dotnet run` — Swagger at http://localhost:5217/swagger.
+Optional AI: `Ai:Enabled`, `Ai:BaseUrl`, `Ai:ApiKey` in user
+secrets; off by default, complaints still work.
+
+## Architecture
+Controllers -> services -> in-memory stores (database is
+Module 5). Interfaces at every external boundary:
+IFileStorage, IEmailSender, INotificationChannel, IAiClient.
+Events decouple ordering from notifications; a bounded job
+queue and worker run deferred work off the request path.
+
+## Known limitations
+In-memory stores, so data resets on restart and one instance
+only (no SignalR backplane). Queue loss on restart. Email/SMS
+are file-based in development. AI is off by default with a
+keyword fake. Code has not yet had its first live build on
+the author's machine — see docs/AUDIT.md.
+
+---
 # AddisEats.Api
 
 Day 54 — Framework Foundations. One project that grows day to day.
@@ -1258,3 +1288,12 @@ http://localhost:5217/swagger, Newman command in Day 69.
 Steps that did not work here: dotnet is absent on this
 machine, so build, run and suite could not execute; the
 clone itself contains no bin/obj, outbox, uploads or secret.
+
+### Capstone — Week 14 integration
+Audit committed with honest gaps, band-1 items closed by
+reading, pipeline verified, options validated on start,
+failure drill and degradation matrix recorded, liveness/
+readiness split, README sections collected at the top.
+openapi.json and api-tests.html must be regenerated on the
+first live run — both currently say so honestly instead of
+pretending to be current.
