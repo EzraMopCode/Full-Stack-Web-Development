@@ -1148,3 +1148,9 @@ setup, or cross-account sequencing — those are hand-written.
 baseUrl and empty secret values committed; the password
 arrives via --env-var from a process environment variable,
 never stored in the repository.
+
+### Exercise 3 — Setup folder
+Pre-request script registers a unique customer (random
+Ethiopian mobile) each run and captures the access token
+into the environment. Unique data, so the suite passes
+twice in a row untouched.
