@@ -240,3 +240,10 @@ Content-Type: image/jpeg
 
 < ./doro.jpg
 ------AddisEats--
+
+### Day 67: raise a complaint -> 201 immediately, classified later
+POST {{host}}/api/v1/orders/1/complaints
+Authorization: Bearer PASTE_CUSTOMER_TOKEN_HERE
+Content-Type: application/json
+
+{ "text": "My food was late by an hour, call me on 0911234567" }

@@ -1063,3 +1063,13 @@ Ethiopian mobile numbers (09/07/+251) are replaced with
 [phone] before the call; before/after lengths are logged so
 the strip is provable without logging the text. No token,
 payment detail or database row is ever sent.
+
+### Capstone — Week 14 AI classification
+New catalogue codes: AI_UNPARSEABLE and AI_UNAVAILABLE, both
+502. IAiClient domain method, typed client with explicit
+timeout, key in user secrets, temperature 0, token budget,
+prompt with escape hatch, four validation steps, personal
+data stripped, content-hash cache, feature flag, complaint
+stored and 201 before the model, token counts logged and
+prompt never logged. No model output is rendered raw or
+trusted for any decision.
