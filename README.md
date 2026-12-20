@@ -1232,3 +1232,15 @@ code, ordering unaffected; worker unregistered -> 201s and
 a filling bounded queue; database (in-memory today) down ->
 fail fast. Run the drill live and replace this with what
 actually happened.
+
+### Exercise 7 — Degradation matrix
+| Unavailable | Ordering | Customer sees |
+| --- | --- | --- |
+| Nothing | Works | Everything |
+| Mail server | Works | No email; SMS arrives |
+| SMS provider | Works | No SMS; email arrives |
+| AI provider | Works | Complaints to general queue |
+| File storage | Works | Cannot upload a photo |
+| The hub | Works | Status by SMS only |
+| The database | Down | 503, honest message |
+Ordering depends on the store and nothing else.

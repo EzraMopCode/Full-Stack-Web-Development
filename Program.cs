@@ -214,6 +214,7 @@ builder.Services.AddHostedService<
 builder.Services.AddHostedService<
     AddisEats.Api.Jobs.ScheduledJobs>();
 builder.Services.AddSingleton<AddisEats.Api.Jobs.RequestCounter>();
+builder.Services.AddHealthChecks();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(o =>
 {
@@ -288,4 +289,15 @@ app.UseAuthentication();    // scheme arrives Day 61
 app.UseAuthorization();     // policies arrive Day 62
 app.MapControllers();       // terminal: controllers run last
 app.MapHub<AddisEats.Api.Hubs.OrderHub>("/hubs/orders");
+// Alive: do not restart me. Ready: send me traffic. No
+// detail exposed publicly.
+app.MapHealthChecks("/api/v1/health/live",
+    new Microsoft.AspNetCore.Diagnostics.HealthChecks
+        .HealthCheckOptions { Predicate = _ => false })
+    .AllowAnonymous();
+app.MapHealthChecks("/api/v1/health/ready",
+    new Microsoft.AspNetCore.Diagnostics.HealthChecks
+        .HealthCheckOptions
+        { Predicate = c => c.Tags.Contains("ready") })
+    .AllowAnonymous();
 app.Run();
