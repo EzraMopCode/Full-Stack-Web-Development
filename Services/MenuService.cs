@@ -60,4 +60,11 @@ public class MenuService : IMenuService
             return Common.Result<MenuItem>.Ok(item);
         }
     }
+
+    public IEnumerable<string> PhotoNames()
+    {
+        lock (Gate)
+            return Items.Where(i => i.PhotoStoredName is not null)
+                        .Select(i => i.PhotoStoredName!).ToList();
+    }
 }

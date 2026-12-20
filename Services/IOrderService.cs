@@ -10,4 +10,5 @@ public interface IOrderService
     Result<Order> Place(CreateOrderRequest req, int customerId);
     Order? GetById(int id);
     Result<Order> UpdateStatus(int id, OrderStatus status);
+    IEnumerable<string> ConfirmationNames();
 }

@@ -201,6 +201,8 @@ builder.Services.AddMemoryCache();
 builder.Services.AddSingleton<AddisEats.Api.Jobs.JobQueue>();
 builder.Services.AddHostedService<
     AddisEats.Api.Jobs.NotificationWorker>();
+builder.Services.AddHostedService<
+    AddisEats.Api.Jobs.ScheduledJobs>();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(o =>
 {

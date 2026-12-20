@@ -9,4 +9,5 @@ public interface IMenuService
     MenuItem? GetById(int id);
     IReadOnlyList<MenuItem> ForRestaurant(int restaurantId, string? category);
     Common.Result<MenuItem> Add(int restaurantId, string name, string category, decimal priceEtb);
+    IEnumerable<string> PhotoNames();
 }

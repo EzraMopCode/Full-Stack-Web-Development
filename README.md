@@ -1106,3 +1106,8 @@ jobs; controllers return 201 immediately and the worker
 sends. Response times before/after could not be measured
 here (no dotnet); measure on the live run: POST /orders
 should answer in milliseconds regardless of mail latency.
+
+### Exercise 5 — Scheduled jobs
+Hourly orphaned-file sweeper (Day 64 debt) and the daily
+restaurant digest at 21:00 Addis time. Stopping token passed
+to every Task.Delay, so shutdown does not wait for a timer.

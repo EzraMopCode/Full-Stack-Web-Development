@@ -134,4 +134,12 @@ public class OrderService : IOrderService
             return Result<Order>.Ok(order);
         }
     }
+
+    public IEnumerable<string> ConfirmationNames()
+    {
+        lock (Gate)
+            return Orders
+                .Where(o => o.ConfirmationPhoto is not null)
+                .Select(o => o.ConfirmationPhoto!).ToList();
+    }
 }
