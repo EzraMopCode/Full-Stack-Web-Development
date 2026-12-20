@@ -1024,3 +1024,11 @@ key from user secrets `Ai:ApiKey`, temperature 0, max_tokens
 Names all six categories, requires JSON only, instructs Other
 when unsure, and marks complaint text as data, not
 instructions.
+
+### Exercise 4 — Four validation steps
+Hand-crafted bad responses and expected handling: a code
+fence around JSON is extracted; a prose preamble ("Sure!
+Here is...") is skipped to the JSON block; an invented
+category ("Angry") becomes Other; confidence 1.5 clamps to
+1.0. Non-JSON answers AI_UNPARSEABLE 502. (Expected from
+code; parser is unit-testable on Day 69.)
