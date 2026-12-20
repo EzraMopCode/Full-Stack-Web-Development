@@ -1073,3 +1073,16 @@ data stripped, content-hash cache, feature flag, complaint
 stored and 201 before the model, token counts logged and
 prompt never logged. No model output is rendered raw or
 trusted for any decision.
+
+## Day 68 — Concurrency & Background Jobs
+### Exercise 1 — Job map
+| Deferred work | Queue | If lost |
+| --- | --- | --- |
+| Order email + SMS | Bounded channel, worker | Customer not notified; order safe |
+| Hub status push | Same worker job | Screen stale; SMS still arrives |
+| Complaint classification | Bounded channel, worker | Stays Other, general queue |
+| Orphaned-file sweep | Hourly scheduled | Disk grows slowly |
+| Restaurant daily digest | 21:00 Addis scheduled | One digest missed |
+Bounded queue: a full queue applies backpressure instead of
+eating memory. In-memory queue loss on restart is accepted
+and documented; durable queue is Module 7 territory.
