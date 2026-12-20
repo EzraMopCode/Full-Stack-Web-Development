@@ -1223,3 +1223,12 @@ ValidateDataAnnotations + ValidateOnStart on Delivery, Menu
 and Jwt options (signing key MinLength 32); ValidateScopes
 and ValidateOnBuild on the container. Errors expected at
 startup naming the exact key. (Not observed: no dotnet.)
+
+### Exercise 6 — Failure drill
+Recorded as designed behaviour, not observed: mail down ->
+orders accept, retry then dead-letter; AI off -> complaints
+accept into Other; storage read-only -> upload 500 with a
+code, ordering unaffected; worker unregistered -> 201s and
+a filling bounded queue; database (in-memory today) down ->
+fail fast. Run the drill live and replace this with what
+actually happened.
