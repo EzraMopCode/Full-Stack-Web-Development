@@ -1197,3 +1197,14 @@ template with empty secrets, unique-customer setup, status
 assertions everywhere, schema tests, cross-account 403,
 Newman command above. The passing report is owed from the
 first live run — not fabricated here.
+
+## Day 70 — Capstone Integration
+### Exercise 3 — Pipeline order
+Verified by reading Program.cs: exception, security
+headers, correlation, timing, Swagger (dev), HTTPS, HSTS
+(non-dev), CORS before authentication, /admin branch,
+routing, rate limiter, authentication, authorization,
+controllers, hub. Moving UseCors after UseAuthentication is
+expected to 401 preflight OPTIONS and break every
+authenticated browser call; recorded as expected, suite not
+run here.
