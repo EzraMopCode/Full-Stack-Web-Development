@@ -1057,3 +1057,9 @@ to make one provider call. (Expected from code.)
 complaints are still accepted, stored, and routed by keyword
 rules to a queue. The core flow never depends on the model,
 and switching off needs no redeploy.
+
+### Exercise 8 — Strip personal data
+Ethiopian mobile numbers (09/07/+251) are replaced with
+[phone] before the call; before/after lengths are logged so
+the strip is provable without logging the text. No token,
+payment detail or database row is ever sent.
