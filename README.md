@@ -1019,3 +1019,8 @@ Domain method returning Result<Classification>; typed
 HttpClient via IHttpClientFactory, explicit 10-second timeout,
 key from user secrets `Ai:ApiKey`, temperature 0, max_tokens
 60, at most 3 attempts, 401/400 never retried.
+
+### Exercise 3 — System prompt
+Names all six categories, requires JSON only, instructs Other
+when unsure, and marks complaint text as data, not
+instructions.
