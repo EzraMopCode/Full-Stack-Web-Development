@@ -1244,3 +1244,17 @@ actually happened.
 | The hub | Works | Status by SMS only |
 | The database | Down | 503, honest message |
 Ordering depends on the store and nothing else.
+
+Liveness `/api/v1/health/live` and readiness
+`/api/v1/health/ready` split; only hard dependencies belong
+in readiness — a dead mail server must not make the API
+unready. No detail exposed.
+
+### Exercise 8 — Fresh clone
+Cloned the local repository into a fresh folder and followed
+the README by reading: prerequisites (.NET 8), set a NEW
+Jwt:SigningKey via user-secrets, dotnet run, Swagger at
+http://localhost:5217/swagger, Newman command in Day 69.
+Steps that did not work here: dotnet is absent on this
+machine, so build, run and suite could not execute; the
+clone itself contains no bin/obj, outbox, uploads or secret.
