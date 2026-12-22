@@ -13,7 +13,34 @@ if (string.IsNullOrWhiteSpace(signingKey) || signingKey.Length < 32)
 
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
+builder.Services.AddSwaggerGen(o =>
+{
+    // Lets Swagger send the JWT: click Authorize, paste token.
+    var scheme = new Microsoft.OpenApi.Models
+        .OpenApiSecurityScheme
+    {
+        Name = "Authorization",
+        Type = Microsoft.OpenApi.Models.SecuritySchemeType.Http,
+        Scheme = "bearer",
+        BearerFormat = "JWT",
+        In = Microsoft.OpenApi.Models.ParameterLocation.Header
+    };
+    o.AddSecurityDefinition("Bearer", scheme);
+    o.AddSecurityRequirement(new Microsoft.OpenApi.Models
+        .OpenApiSecurityRequirement
+    {
+        [new Microsoft.OpenApi.Models.OpenApiSecurityScheme
+        {
+            Reference = new Microsoft.OpenApi.Models
+                .OpenApiReference
+            {
+                Type = Microsoft.OpenApi.Models
+                    .ReferenceType.SecurityScheme,
+                Id = "Bearer"
+            }
+        }] = Array.Empty<string>()
+    });
+});
 builder.Services.AddSingleton<Store>();
 builder.Services.AddScoped<AuthService>();
 builder.Services.AddScoped<ListingService>();

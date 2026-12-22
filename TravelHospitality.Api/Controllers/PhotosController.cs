@@ -19,7 +19,9 @@ public class PhotosController : ControllerBase
     }
 
     private int UserId => int.Parse(
-        User.FindFirst("sub")?.Value ?? "0");
+        User.FindFirst("sub")?.Value ??
+        User.FindFirst(System.Security.Claims.ClaimTypes
+            .NameIdentifier)?.Value ?? "0");
 
     // Host uploads one photo: size, extension and magic
     // bytes checked; stored under a GUID name outside wwwroot.

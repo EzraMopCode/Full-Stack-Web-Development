@@ -13,7 +13,9 @@ public class ReviewsController : ControllerBase
     public ReviewsController(Store store) => _store = store;
 
     private int UserId => int.Parse(
-        User.FindFirst("sub")?.Value ?? "0");
+        User.FindFirst("sub")?.Value ??
+        User.FindFirst(System.Security.Claims.ClaimTypes
+            .NameIdentifier)?.Value ?? "0");
 
     [AllowAnonymous]
     [HttpGet]

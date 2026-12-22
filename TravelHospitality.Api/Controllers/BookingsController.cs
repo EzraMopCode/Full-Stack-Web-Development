@@ -20,7 +20,9 @@ public class BookingsController : ControllerBase
     }
 
     private int UserId => int.Parse(
-        User.FindFirst("sub")?.Value ?? "0");
+        User.FindFirst("sub")?.Value ??
+        User.FindFirst(System.Security.Claims.ClaimTypes
+            .NameIdentifier)?.Value ?? "0");
 
     [HttpPost("listings/{listingId:int}/bookings")]
     public IActionResult Create(int listingId,
