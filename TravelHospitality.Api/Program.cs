@@ -1,0 +1,58 @@
+using System.Text;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.IdentityModel.Tokens;
+using TravelHospitality.Api.Services;
+
+var builder = WebApplication.CreateBuilder(args);
+
+// Signing key from user secrets / environment, never source.
+var signingKey = builder.Configuration["Jwt:SigningKey"];
+if (string.IsNullOrWhiteSpace(signingKey) || signingKey.Length < 32)
+    throw new InvalidOperationException(
+        "Set a 32+ character Jwt:SigningKey via user-secrets.");
+
+builder.Services.AddControllers();
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
+builder.Services.AddSingleton<Store>();
+builder.Services.AddScoped<AuthService>();
+builder.Services.AddScoped<ListingService>();
+builder.Services.AddScoped<BookingService>();
+
+builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer(o =>
+    {
+        o.TokenValidationParameters = new TokenValidationParameters
+        {
+            ValidateIssuer = true,
+            ValidateAudience = true,
+            ValidateLifetime = true,
+            ValidateIssuerSigningKey = true,
+            ValidIssuer = builder.Configuration["Jwt:Issuer"],
+            ValidAudience = builder.Configuration["Jwt:Audience"],
+            IssuerSigningKey = new SymmetricSecurityKey(
+                Encoding.UTF8.GetBytes(signingKey)),
+            ClockSkew = TimeSpan.FromSeconds(30)
+        };
+    });
+builder.Services.AddAuthorization();
+
+var origins = builder.Configuration
+    .GetSection("Cors:AllowedOrigins").Get<string[]>()
+    ?? Array.Empty<string>();
+builder.Services.AddCors(o => o.AddPolicy("frontend", p =>
+    p.WithOrigins(origins).AllowAnyHeader()
+     .WithMethods("GET", "POST", "PATCH", "DELETE")));
+
+var app = builder.Build();
+if (app.Environment.IsDevelopment())
+{
+    app.UseSwagger();
+    app.UseSwaggerUI();
+}
+app.UseHttpsRedirection();
+app.UseCors("frontend");       // preflight before authentication
+app.UseAuthentication();
+app.UseAuthorization();
+app.MapControllers();
+app.Run();
