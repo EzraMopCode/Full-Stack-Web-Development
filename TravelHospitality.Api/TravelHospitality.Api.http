@@ -1,0 +1,23 @@
+@host = http://localhost:5218
+
+### Health
+GET {{host}}/api/v1/health
+
+### Browse listings (hotel-listing page)
+GET {{host}}/api/v1/listings?city=Addis%20Ababa
+
+### Listing details (property-details page)
+GET {{host}}/api/v1/listings/1
+
+### Login guest
+POST {{host}}/api/v1/auth/login
+Content-Type: application/json
+
+{ "phone": "0911234567", "password": "almaz123" }
+
+### Book (paste token)
+POST {{host}}/api/v1/listings/1/bookings
+Authorization: Bearer PASTE_TOKEN_HERE
+Content-Type: application/json
+
+{ "checkIn": "2026-12-25", "checkOut": "2026-12-27", "guests": 2 }
