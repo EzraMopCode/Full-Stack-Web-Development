@@ -36,4 +36,73 @@ public class ListingsController : ControllerBase
             ? Problem(statusCode: 404, title: "Listing not found")
             : Ok(_listings.ToDto(listing));
     }
+
+    private int UserId => int.Parse(
+        User.FindFirst("sub")?.Value ??
+        User.FindFirst(System.Security.Claims.ClaimTypes
+            .NameIdentifier)?.Value ?? "0");
+
+    // Host creates a listing; HostId comes from the token.
+    [Authorize(Roles = "Host,Admin")]
+    [HttpPost]
+    public IActionResult Create([FromBody] ListingRequest req)
+    {
+        lock (_store.Gate)
+        {
+            var listing = new Listing
+            {
+                Id = _store.Listings.Count == 0
+                    ? 1 : _store.Listings.Max(l => l.Id) + 1,
+                HostId = UserId,
+                Title = req.Title, City = req.City,
+                Area = req.Area, Description = req.Description,
+                PricePerNightEtb = req.PricePerNightEtb,
+                MaxGuests = req.MaxGuests
+            };
+            _store.Listings.Add(listing);
+            return Created($"/api/v1/listings/{listing.Id}",
+                           _listings.ToDto(listing));
+        }
+    }
+
+    // Only the owning host may change or remove a listing.
+    [Authorize(Roles = "Host,Admin")]
+    [HttpPatch("{id:int}")]
+    public IActionResult Update(int id,
+                                [FromBody] ListingRequest req)
+    {
+        var listing = _listings.GetById(id);
+        if (listing is null)
+            return Problem(statusCode: 404,
+                           title: "Listing not found");
+        if (listing.HostId != UserId &&
+            !User.IsInRole("Admin"))
+            return Forbid();
+        listing.Title = req.Title;
+        listing.City = req.City;
+        listing.Area = req.Area;
+        listing.Description = req.Description;
+        listing.PricePerNightEtb = req.PricePerNightEtb;
+        listing.MaxGuests = req.MaxGuests;
+        return Ok(_listings.ToDto(listing));
+    }
+
+    [Authorize(Roles = "Host,Admin")]
+    [HttpDelete("{id:int}")]
+    public IActionResult Delete(int id)
+    {
+        lock (_store.Gate)
+        {
+            var listing = _store.Listings
+                .FirstOrDefault(l => l.Id == id);
+            if (listing is null)
+                return Problem(statusCode: 404,
+                               title: "Listing not found");
+            if (listing.HostId != UserId &&
+                !User.IsInRole("Admin"))
+                return Forbid();
+            _store.Listings.Remove(listing);
+            return NoContent();
+        }
+    }
 }
