@@ -18,3 +18,6 @@ Admin.
 ## Hard rule
 Overlapping confirmed bookings for one listing return
 409 BOOKING_TIME_TAKEN.
+
+Seed logins (development only): guest 0911234567/almaz123,
+host 0912345678/host12345.
