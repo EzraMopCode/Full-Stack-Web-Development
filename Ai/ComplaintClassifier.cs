@@ -1,4 +1,5 @@
 using AddisEats.Api.Models;
+using Microsoft.Extensions.Caching.Memory;
 
 namespace AddisEats.Api.Ai;
 
