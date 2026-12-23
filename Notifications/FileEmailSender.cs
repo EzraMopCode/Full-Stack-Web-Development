@@ -30,7 +30,7 @@ public class FileEmailSender : IEmailSender
             $"Subject: {subject}\n" +
             "MIME-Version: 1.0\n" +
             "Content-Type: multipart/alternative; " +
-            "boundary="addiseats"\n\n" +
+            "boundary=\"addiseats\"\n\n" +
             "--addiseats\n" +
             "Content-Type: text/plain; charset=utf-8\n\n" +
             message.TextBody + "\n--addiseats\n" +
