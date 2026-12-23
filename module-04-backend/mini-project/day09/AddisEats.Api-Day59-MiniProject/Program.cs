@@ -1,0 +1,76 @@
+using System.Text.Json;
+using System.Text.Json.Serialization;
+
+// Register services first, then build the request pipeline.
+var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddScoped<AddisEats.Api.Filters.AuditActionFilter>();
+builder.Services.AddControllers(o =>
+    o.Filters.AddService<AddisEats.Api.Filters.AuditActionFilter>())
+    .AddJsonOptions(o =>
+{
+    o.JsonSerializerOptions.PropertyNamingPolicy = JsonNamingPolicy.CamelCase;
+    o.JsonSerializerOptions.DefaultIgnoreCondition
+        = JsonIgnoreCondition.WhenWritingNull;
+    o.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());
+});
+// The automatic 400 keeps the ProblemDetails shape and gains
+// our catalogue code, so clients need one error path.
+builder.Services.Configure<Microsoft.AspNetCore.Mvc.ApiBehaviorOptions>(o =>
+{
+    o.InvalidModelStateResponseFactory = ctx =>
+    {
+        var pd = new Microsoft.AspNetCore.Mvc.ValidationProblemDetails(
+            ctx.ModelState) { Status = 400 };
+        pd.Extensions["code"] = "VALIDATION_FAILED";
+        pd.Extensions["traceId"] = ctx.HttpContext.TraceIdentifier;
+        return new Microsoft.AspNetCore.Mvc.BadRequestObjectResult(pd);
+    };
+});
+builder.Services.AddCors(o => o.AddPolicy("frontend", p =>
+    p.WithOrigins("http://localhost:5173")    // Vite frontend
+     .AllowAnyHeader().AllowAnyMethod()));
+builder.Services.AddAuthentication();
+builder.Services.Configure<AddisEats.Api.Options.DeliveryOptions>(
+    builder.Configuration.GetSection("Delivery"));
+builder.Services.AddScoped<AddisEats.Api.Services.IClock, AddisEats.Api.Services.SystemClock>();
+builder.Services.AddScoped<AddisEats.Api.Services.IPaymentProvider, AddisEats.Api.Services.CbeBirrProvider>();
+builder.Services.AddScoped<AddisEats.Api.Services.IMenuService, AddisEats.Api.Services.MenuService>();
+builder.Services.AddScoped<AddisEats.Api.Services.IRestaurantService, AddisEats.Api.Services.RestaurantService>();
+builder.Services.AddScoped<AddisEats.Api.Services.IOrderService, AddisEats.Api.Services.OrderService>();
+builder.Services.Configure<AddisEats.Api.Options.MenuOptions>(
+    builder.Configuration.GetSection("Menu"));
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
+
+var app = builder.Build();
+
+// FIRST, before everything else, so it wraps the whole pipeline.
+app.UseMiddleware<AddisEats.Api.Middleware.ExceptionHandlingMiddleware>();
+// Id before any logging, so the timing line already carries it.
+app.UseMiddleware<AddisEats.Api.Middleware.CorrelationIdMiddleware>();
+// Early, so it measures everything below it.
+app.UseMiddleware<AddisEats.Api.Middleware.RequestTimingMiddleware>();
+
+if (app.Environment.IsDevelopment())
+{
+    app.UseSwagger();
+    app.UseSwaggerUI();
+}
+
+app.UseHttpsRedirection();
+app.UseCors("frontend");     // preflight answered before routing
+// A branch with its own pipeline: /admin leaves the main chain.
+app.Map("/admin", branch =>
+{
+    branch.UseMiddleware<AddisEats.Api.Middleware.ApiKeyMiddleware>();
+    branch.Run(async ctx =>
+        await ctx.Response.WriteAsync("Admin area."));
+});
+app.UseRouting();           // selects the endpoint, does not run it
+// app.UseRateLimiter();    // Day 63 — after routing, per-endpoint limits
+// Authentication (who are you) must run before authorization (are you allowed).
+app.UseAuthentication();    // scheme arrives Day 61
+app.UseAuthorization();     // policies arrive Day 62
+app.MapControllers();       // terminal: controllers run last
+app.Run();

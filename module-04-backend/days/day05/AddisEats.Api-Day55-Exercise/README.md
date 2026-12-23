@@ -1,0 +1,143 @@
+# AddisEats.Api
+
+Day 54 — Framework Foundations. One project that grows day to day.
+
+Run it:
+
+```bash
+dotnet run
+```
+
+Swagger URL: http://localhost:5217/swagger
+
+## Day 54
+
+### Exercise 1 — Scaffold
+Scaffolded as a controllers Web API (`dotnet new webapi --use-controllers`),
+weather sample deleted. Swagger loads at the URL above in Development.
+
+### Exercise 2 — Health endpoint
+`GET /api/v1/health` returns 200 with the current UTC time and the
+environment name.
+
+### Exercise 3 — IClock
+`IClock` is registered as scoped and injected into `HealthController`.
+The endpoint still returns 200; the time now comes from the service,
+not from `DateTime.UtcNow` inside the controller.
+
+### Exercise 4 — Service lifetimes
+`SystemClock` now captures the time at construction. Calling
+`GET /api/v1/health` twice per lifetime:
+
+| Lifetime | Call 1 | Call 2 | Changes? |
+| --- | --- | --- | --- |
+| Transient | time A | time B | Yes — a new object is made every time it is asked for. |
+| Scoped | time A | time B | Yes across calls — one object per HTTP request, so each call is a new request. Inside one request, the same object is reused. |
+| Singleton | time A | time A | No — one object for the whole application. |
+
+Transient and scoped look the same with one injection per request;
+they differ inside a single request, where transient makes a new
+object per ask and scoped reuses one. Final registration kept: scoped.
+
+### Exercise 5 — Second payment provider
+`CbeBirrProvider` implements the same `IPaymentProvider` interface as
+`TeleBirrProvider`. Switching the app from TeleBirr to CBE Birr changed
+exactly one line in `Program.cs`:
+
+```csharp
+// before
+builder.Services.AddScoped<IPaymentProvider, TeleBirrProvider>();
+// after
+builder.Services.AddScoped<IPaymentProvider, CbeBirrProvider>();
+```
+
+No controller changed, because controllers depend on the interface.
+
+### Exercise 6 — DeliveryOptions
+`DeliveryOptions` is bound to the `Delivery` section in
+`appsettings.json` (`FreeAboveEtb` 1000, `DefaultFeeEtb` 80) and
+injected into `DeliveryController`. `GET /api/v1/delivery` returns
+200 with both values.
+
+### Exercise 7 — Missing registration
+Removing the `AddScoped<IClock, SystemClock>()` registration and calling
+`GET /api/v1/health` gives this exception:
+
+```
+System.InvalidOperationException: Unable to resolve service for type
+'AddisEats.Api.Services.IClock' while attempting to activate
+'AddisEats.Api.Controllers.HealthController'.
+```
+
+The message told me exactly which service registration was missing and
+which controller needed it. The registration is restored in `Program.cs`.
+
+### Exercise 8 — Middleware order
+With `UseAuthorization()` placed before `UseAuthentication()`, a
+protected endpoint rejects even a valid caller with 401, because nobody
+has been identified yet when the permission check runs. The correct
+order is restored in `Program.cs`: authentication first, then
+authorization — identify the caller before deciding what they may do.
+
+### Mini-project — The Addis Eats menu API
+`MenuService` sits behind `IMenuService`, registered as scoped.
+`MenuOptions.DefaultPageSize` comes from `appsettings.json` and is
+injected into `MenuController`.
+
+| Endpoint | Success | Failure |
+| --- | --- | --- |
+| `GET /api/v1/health` | 200 | — |
+| `GET /api/v1/delivery` | 200 | — |
+| `GET /api/v1/menu?category=Mains` | 200 | — |
+| `GET /api/v1/menu/{id}` | 200 | 404 when the item does not exist |
+| `POST /api/v1/menu` | 201 with `Location` header | 400 when `priceEtb` is not positive |
+
+Example POST body:
+
+```json
+{ "name": "Kitfo", "category": "Mains", "priceEtb": 550 }
+```
+
+## Day 55 — Building the First API
+
+### Exercise 1 — Structure
+Same `AddisEats.Api` project from Day 54, now with the four folders:
+`Controllers/`, `Services/`, `Models/` (with `Models/Dtos/`), `Data/`.
+Weather sample was already deleted on Day 54; `.gitignore` covers
+`bin/` and `obj/`.
+
+### Exercise 2 — Entity and DTO
+`Restaurant` is the stored entity; `RestaurantDto` is what HTTP sees.
+`ToDto()` copies only Id, Name, Area and DeliveryFeeEtb, so
+`OwnerPhone` and `CommissionRate` cannot leak in a response.
+
+### Exercise 3 — Seed data
+Twelve restaurants in `Data/RestaurantSeed.cs`, unevenly spread:
+Bole 5, Kazanchis 3, Piassa 2, Megenagna 2, with realistic ETB
+delivery fees.
+
+### Exercise 4 — Restaurant service
+`IRestaurantService` with `Search`, `GetById` and `CountAll`;
+`RestaurantService` runs the LINQ chain over the seed data. Registered
+as scoped and injected into `RestaurantsController`.
+
+### Exercise 5 — Restaurant collection
+`GET /api/v1/restaurants` with optional `area`, `page` (default 1) and
+`limit` (default 20), returning `{ data, page, pageSize }`. Results are
+ordered by name before paging, so at `limit=5` page 2 is different
+from page 1.
+
+### Exercise 6 — Nested menu route
+`GET /api/v1/restaurants/{id}/menu` with optional `category`.
+A menu for a restaurant that does not exist is 404, because the client
+asked about something that is not there; a real restaurant with no
+matching items is 200 with an empty array, because that is truthful.
+
+### Exercise 7 — Saved requests
+`AddisEats.Api.http` holds four requests: all restaurants, filtered
+and paged, one restaurant's menu, and the 404 case.
+
+### Exercise 8 — CORS
+CORS policy `frontend` allows the Module 3 Vite app at
+`http://localhost:5173`, applied with `UseCors` before authentication
+and `MapControllers`, so the browser accepts the API responses.

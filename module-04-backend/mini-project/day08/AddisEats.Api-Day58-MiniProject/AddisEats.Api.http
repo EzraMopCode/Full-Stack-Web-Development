@@ -1,0 +1,104 @@
+@host = http://localhost:5217
+
+### all restaurants
+GET {{host}}/api/v1/restaurants
+
+### filtered and paged
+GET {{host}}/api/v1/restaurants?area=Bole&page=1&limit=5
+
+### one restaurant menu
+GET {{host}}/api/v1/restaurants/1/menu
+
+### the 404 case
+GET {{host}}/api/v1/restaurants/9999
+
+### fails the int route constraint -> 404, not 400
+GET {{host}}/api/v1/restaurants/abc
+
+### multi-value areas filter
+GET {{host}}/api/v1/restaurants?areas=Bole&areas=Piassa
+
+### max delivery fee filter
+GET {{host}}/api/v1/restaurants?maxFeeEtb=80
+
+### by slug
+GET {{host}}/api/v1/restaurants/by-slug/yod-abyssinia
+
+### place an order -> 201 with Location
+POST {{host}}/api/v1/orders
+Content-Type: application/json
+
+{ "restaurantId": 1, "area": "Bole", "qty": 2 }
+
+### read one order
+GET {{host}}/api/v1/orders/1
+
+### update order status
+PATCH {{host}}/api/v1/orders/1/status
+Content-Type: application/json
+
+{ "status": "Preparing" }
+
+### unknown query parameter is ignored -> same result as without it
+GET {{host}}/api/v1/restaurants?area=Bole&unknown=1
+
+### limit is capped at 50 -> pageSize 50, never unbounded
+GET {{host}}/api/v1/restaurants?limit=100000
+
+### negative price -> 422 AMOUNT_INVALID problem body
+POST {{host}}/api/v1/menu
+Content-Type: application/json
+
+{ "restaurantId": 1, "name": "Kitfo", "category": "Mains", "priceEtb": 0 }
+
+### Day 58: order with items and phone -> 201, totals computed by server
+POST {{host}}/api/v1/orders
+Content-Type: application/json
+
+{ "restaurantId": 1, "area": "Bole", "phone": "0911234567",
+  "items": [ { "menuItemId": 1, "qty": 2 } ] }
+
+### attempt to order for 1 ETB: totalEtb is not a field, it is ignored
+POST {{host}}/api/v1/orders
+Content-Type: application/json
+
+{ "restaurantId": 1, "area": "Bole", "phone": "0911234567",
+  "totalEtb": 1, "items": [ { "menuItemId": 1, "qty": 2 } ] }
+
+### deliberate throw (Development only) -> 500 INTERNAL_ERROR, no stack trace
+GET {{host}}/api/v1/diagnostics/throw
+
+### bad phone and qty together -> 400, both fields reported at once
+POST {{host}}/api/v1/orders
+Content-Type: application/json
+
+{ "restaurantId": 1, "area": "Bole", "phone": "0811234567",
+  "items": [ { "menuItemId": 1, "qty": 0 } ] }
+
+### scheduled without a time -> 400 scheduledFor
+POST {{host}}/api/v1/orders
+Content-Type: application/json
+
+{ "restaurantId": 1, "area": "Bole", "phone": "0911234567",
+  "isScheduled": true, "items": [ { "menuItemId": 1, "qty": 1 } ] }
+
+### restaurant does not exist -> 404 RESTAURANT_NOT_FOUND
+POST {{host}}/api/v1/orders
+Content-Type: application/json
+
+{ "restaurantId": 999, "area": "Bole", "phone": "0911234567",
+  "items": [ { "menuItemId": 1, "qty": 1 } ] }
+
+### item from another restaurant -> 422 MENU_ITEM_NOT_IN_RESTAURANT
+POST {{host}}/api/v1/orders
+Content-Type: application/json
+
+{ "restaurantId": 1, "area": "Bole", "phone": "0911234567",
+  "items": [ { "menuItemId": 7, "qty": 1 } ] }
+
+### price with three decimals -> 400 priceEtb
+POST {{host}}/api/v1/menu
+Content-Type: application/json
+
+{ "restaurantId": 1, "name": "Kitfo", "category": "Mains",
+  "priceEtb": 480.505 }

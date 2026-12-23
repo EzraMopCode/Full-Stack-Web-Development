@@ -1,0 +1,99 @@
+# AddisEats.Api
+
+Day 54 — Framework Foundations. One project that grows day to day.
+
+Run it:
+
+```bash
+dotnet run
+```
+
+Swagger URL: http://localhost:5217/swagger
+
+## Day 54
+
+### Exercise 1 — Scaffold
+Scaffolded as a controllers Web API (`dotnet new webapi --use-controllers`),
+weather sample deleted. Swagger loads at the URL above in Development.
+
+### Exercise 2 — Health endpoint
+`GET /api/v1/health` returns 200 with the current UTC time and the
+environment name.
+
+### Exercise 3 — IClock
+`IClock` is registered as scoped and injected into `HealthController`.
+The endpoint still returns 200; the time now comes from the service,
+not from `DateTime.UtcNow` inside the controller.
+
+### Exercise 4 — Service lifetimes
+`SystemClock` now captures the time at construction. Calling
+`GET /api/v1/health` twice per lifetime:
+
+| Lifetime | Call 1 | Call 2 | Changes? |
+| --- | --- | --- | --- |
+| Transient | time A | time B | Yes — a new object is made every time it is asked for. |
+| Scoped | time A | time B | Yes across calls — one object per HTTP request, so each call is a new request. Inside one request, the same object is reused. |
+| Singleton | time A | time A | No — one object for the whole application. |
+
+Transient and scoped look the same with one injection per request;
+they differ inside a single request, where transient makes a new
+object per ask and scoped reuses one. Final registration kept: scoped.
+
+### Exercise 5 — Second payment provider
+`CbeBirrProvider` implements the same `IPaymentProvider` interface as
+`TeleBirrProvider`. Switching the app from TeleBirr to CBE Birr changed
+exactly one line in `Program.cs`:
+
+```csharp
+// before
+builder.Services.AddScoped<IPaymentProvider, TeleBirrProvider>();
+// after
+builder.Services.AddScoped<IPaymentProvider, CbeBirrProvider>();
+```
+
+No controller changed, because controllers depend on the interface.
+
+### Exercise 6 — DeliveryOptions
+`DeliveryOptions` is bound to the `Delivery` section in
+`appsettings.json` (`FreeAboveEtb` 1000, `DefaultFeeEtb` 80) and
+injected into `DeliveryController`. `GET /api/v1/delivery` returns
+200 with both values.
+
+### Exercise 7 — Missing registration
+Removing the `AddScoped<IClock, SystemClock>()` registration and calling
+`GET /api/v1/health` gives this exception:
+
+```
+System.InvalidOperationException: Unable to resolve service for type
+'AddisEats.Api.Services.IClock' while attempting to activate
+'AddisEats.Api.Controllers.HealthController'.
+```
+
+The message told me exactly which service registration was missing and
+which controller needed it. The registration is restored in `Program.cs`.
+
+### Exercise 8 — Middleware order
+With `UseAuthorization()` placed before `UseAuthentication()`, a
+protected endpoint rejects even a valid caller with 401, because nobody
+has been identified yet when the permission check runs. The correct
+order is restored in `Program.cs`: authentication first, then
+authorization — identify the caller before deciding what they may do.
+
+### Mini-project — The Addis Eats menu API
+`MenuService` sits behind `IMenuService`, registered as scoped.
+`MenuOptions.DefaultPageSize` comes from `appsettings.json` and is
+injected into `MenuController`.
+
+| Endpoint | Success | Failure |
+| --- | --- | --- |
+| `GET /api/v1/health` | 200 | — |
+| `GET /api/v1/delivery` | 200 | — |
+| `GET /api/v1/menu?category=Mains` | 200 | — |
+| `GET /api/v1/menu/{id}` | 200 | 404 when the item does not exist |
+| `POST /api/v1/menu` | 201 with `Location` header | 400 when `priceEtb` is not positive |
+
+Example POST body:
+
+```json
+{ "name": "Kitfo", "category": "Mains", "priceEtb": 550 }
+```

@@ -1,0 +1,17 @@
+From: Addis Eats <orders@example.com>
+To: almaz@example.com
+Subject: Update on your Addis Eats order
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="addiseats"
+
+--addiseats
+Content-Type: text/plain; charset=utf-8
+
+Your order AE-2026-0001 is now Cancelled.
+
+--addiseats
+Content-Type: text/html; charset=utf-8
+
+<p>Your order AE-2026-0001 is now Cancelled.</p>
+
+--addiseats--

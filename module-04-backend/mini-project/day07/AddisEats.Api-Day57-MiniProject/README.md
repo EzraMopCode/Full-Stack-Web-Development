@@ -1,0 +1,370 @@
+# AddisEats.Api
+
+Day 54 — Framework Foundations. One project that grows day to day.
+
+Run it:
+
+```bash
+dotnet run
+```
+
+Swagger URL: http://localhost:5217/swagger
+
+## Day 54
+
+### Exercise 1 — Scaffold
+Scaffolded as a controllers Web API (`dotnet new webapi --use-controllers`),
+weather sample deleted. Swagger loads at the URL above in Development.
+
+### Exercise 2 — Health endpoint
+`GET /api/v1/health` returns 200 with the current UTC time and the
+environment name.
+
+### Exercise 3 — IClock
+`IClock` is registered as scoped and injected into `HealthController`.
+The endpoint still returns 200; the time now comes from the service,
+not from `DateTime.UtcNow` inside the controller.
+
+### Exercise 4 — Service lifetimes
+`SystemClock` now captures the time at construction. Calling
+`GET /api/v1/health` twice per lifetime:
+
+| Lifetime | Call 1 | Call 2 | Changes? |
+| --- | --- | --- | --- |
+| Transient | time A | time B | Yes — a new object is made every time it is asked for. |
+| Scoped | time A | time B | Yes across calls — one object per HTTP request, so each call is a new request. Inside one request, the same object is reused. |
+| Singleton | time A | time A | No — one object for the whole application. |
+
+Transient and scoped look the same with one injection per request;
+they differ inside a single request, where transient makes a new
+object per ask and scoped reuses one. Final registration kept: scoped.
+
+### Exercise 5 — Second payment provider
+`CbeBirrProvider` implements the same `IPaymentProvider` interface as
+`TeleBirrProvider`. Switching the app from TeleBirr to CBE Birr changed
+exactly one line in `Program.cs`:
+
+```csharp
+// before
+builder.Services.AddScoped<IPaymentProvider, TeleBirrProvider>();
+// after
+builder.Services.AddScoped<IPaymentProvider, CbeBirrProvider>();
+```
+
+No controller changed, because controllers depend on the interface.
+
+### Exercise 6 — DeliveryOptions
+`DeliveryOptions` is bound to the `Delivery` section in
+`appsettings.json` (`FreeAboveEtb` 1000, `DefaultFeeEtb` 80) and
+injected into `DeliveryController`. `GET /api/v1/delivery` returns
+200 with both values.
+
+### Exercise 7 — Missing registration
+Removing the `AddScoped<IClock, SystemClock>()` registration and calling
+`GET /api/v1/health` gives this exception:
+
+```
+System.InvalidOperationException: Unable to resolve service for type
+'AddisEats.Api.Services.IClock' while attempting to activate
+'AddisEats.Api.Controllers.HealthController'.
+```
+
+The message told me exactly which service registration was missing and
+which controller needed it. The registration is restored in `Program.cs`.
+
+### Exercise 8 — Middleware order
+With `UseAuthorization()` placed before `UseAuthentication()`, a
+protected endpoint rejects even a valid caller with 401, because nobody
+has been identified yet when the permission check runs. The correct
+order is restored in `Program.cs`: authentication first, then
+authorization — identify the caller before deciding what they may do.
+
+### Mini-project — The Addis Eats menu API
+`MenuService` sits behind `IMenuService`, registered as scoped.
+`MenuOptions.DefaultPageSize` comes from `appsettings.json` and is
+injected into `MenuController`.
+
+| Endpoint | Success | Failure |
+| --- | --- | --- |
+| `GET /api/v1/health` | 200 | — |
+| `GET /api/v1/delivery` | 200 | — |
+| `GET /api/v1/menu?category=Mains` | 200 | — |
+| `GET /api/v1/menu/{id}` | 200 | 404 when the item does not exist |
+| `POST /api/v1/menu` | 201 with `Location` header | 400 when `priceEtb` is not positive |
+
+Example POST body:
+
+```json
+{ "restaurantId": 1, "name": "Kitfo", "category": "Mains", "priceEtb": 550 }
+```
+
+## Day 55 — Building the First API
+
+### Exercise 1 — Structure
+Same `AddisEats.Api` project from Day 54, now with the four folders:
+`Controllers/`, `Services/`, `Models/` (with `Models/Dtos/`), `Data/`.
+Weather sample was already deleted on Day 54; `.gitignore` covers
+`bin/` and `obj/`.
+
+### Exercise 2 — Entity and DTO
+`Restaurant` is the stored entity; `RestaurantDto` is what HTTP sees.
+`ToDto()` copies only Id, Name, Area and DeliveryFeeEtb, so
+`OwnerPhone` and `CommissionRate` cannot leak in a response.
+
+### Exercise 3 — Seed data
+Twelve restaurants in `Data/RestaurantSeed.cs`, unevenly spread:
+Bole 5, Kazanchis 3, Piassa 2, Megenagna 2, with realistic ETB
+delivery fees.
+
+### Exercise 4 — Restaurant service
+`IRestaurantService` with `Search`, `GetById` and `CountAll`;
+`RestaurantService` runs the LINQ chain over the seed data. Registered
+as scoped and injected into `RestaurantsController`.
+
+### Exercise 5 — Restaurant collection
+`GET /api/v1/restaurants` with optional `area`, `page` (default 1) and
+`limit` (default 20), returning `{ data, page, pageSize }`. Results are
+ordered by name before paging, so at `limit=5` page 2 is different
+from page 1.
+
+### Exercise 6 — Nested menu route
+`GET /api/v1/restaurants/{id}/menu` with optional `category`.
+A menu for a restaurant that does not exist is 404, because the client
+asked about something that is not there; a real restaurant with no
+matching items is 200 with an empty array, because that is truthful.
+
+### Exercise 7 — Saved requests
+`AddisEats.Api.http` holds four requests: all restaurants, filtered
+and paged, one restaurant's menu, and the 404 case.
+
+### Exercise 8 — CORS
+CORS policy `frontend` allows the Module 3 Vite app at
+`http://localhost:5173`, applied with `UseCors` before authentication
+and `MapControllers`, so the browser accepts the API responses.
+
+### Capstone — Week 11 checkpoint
+Three read endpoints over seeded data: twelve restaurants, six menu
+items each (72 items). No entity is returned from any endpoint; only
+DTOs leave the API.
+
+| Endpoint | Query parameters | Success | Failure |
+| --- | --- | --- | --- |
+| `GET /api/v1/restaurants` | `area`, `page` (1), `limit` (20) | 200 `{ data, page, pageSize }` | — |
+| `GET /api/v1/restaurants/{id}` | — | 200 | 404 when the restaurant does not exist |
+| `GET /api/v1/restaurants/{id}/menu` | `category` | 200, empty array when nothing matches | 404 when the restaurant does not exist |
+| `GET /api/v1/menu` | `category` | 200 | — |
+| `GET /api/v1/menu/{id}` | — | 200 | 404 when the item does not exist |
+| `POST /api/v1/menu` | — | 201 with `Location` | 400 when `priceEtb` is not positive |
+| `GET /api/v1/health` | — | 200 | — |
+| `GET /api/v1/delivery` | — | 200 | — |
+
+## Day 56 — Routing & Controllers
+
+### Exercise 1 — Route constraints
+Every id segment is now `{id:int}`. `GET /api/v1/restaurants/abc`
+returns 404, not 400: no route matches, so from the router's point of
+view that URL does not exist.
+
+### Exercise 2 — Route parameter name mismatch
+Renaming `GetOne(int id)` to `GetOne(int restaurantId)` while the
+template stays `{id:int}` makes the endpoint return 404 even for a
+restaurant that exists, because `restaurantId` binds to its default 0.
+It is not a compile error because binding matches names at run time;
+the compiler never checks the template against the parameter list.
+The correct matching name `id` is kept in the code.
+
+### Exercise 3 — Bound query object
+`RestaurantQuery` carries `Area`, `MaxFeeEtb`, `Page` (default 1) and
+`Limit` (default 20), bound with `[FromQuery]` and passed to the
+service unchanged. Filters are nullable, so "not supplied" (null) is
+different from a real value like `maxFeeEtb=0`.
+
+### Exercise 4 — Multi-value filter
+`Areas` is a list, so `?areas=Bole&areas=Piassa` filters across both
+areas (5 + 2 = 7 restaurants). Sending no `areas` returns everything,
+because the list starts empty (`= new()`), never null.
+
+### Exercise 5 — Ambiguous routes
+Adding `[HttpGet("{slug}")]` next to `[HttpGet("{id}")]` makes both
+templates match one segment, and the app fails with:
+
+```
+Microsoft.AspNetCore.Routing.Matching.AmbiguousMatchException:
+The request matched multiple endpoints. Matches:
+- RestaurantsController.GetOne
+- RestaurantsController.GetBySlug
+```
+
+Fixed two ways: the `:int` constraint from Exercise 1 (a slug like
+`yod-abyssinia` cannot satisfy it), and a distinct literal path,
+`GET /api/v1/restaurants/by-slug/{slug}`, which is the version kept.
+
+### Exercise 6 — ActionResult<T>
+`GetOne` now returns `ActionResult<RestaurantDto>`, so Swagger shows
+the `RestaurantDto` schema for the 200 response instead of an empty
+example. `NotFound()` still works; the generic only documents the
+happy path.
+
+### Exercise 7 — OrdersController
+`GET /api/v1/orders/{id:int}` returns 200 or 404.
+`POST /api/v1/orders` places an order and returns 201 via
+`CreatedAtAction`, with `Location: /api/v1/orders/{newId}` — a header
+that resolves because `GetOne` reads the same store.
+
+### Exercise 8 — JSON options
+camelCase property names, null values omitted, enums as strings.
+One response body, before and after:
+
+```json
+// before: enum as a number, nulls included
+{ "id": 1, "restaurantId": 1, "area": "Bole", "qty": 2, "status": 0 }
+// after: enum as a string, nulls omitted
+{ "id": 1, "restaurantId": 1, "area": "Bole", "qty": 2, "status": "Placed" }
+```
+
+### Capstone — Week 12 route table
+Every collection uses the same envelope:
+`{ data, page, pageSize, total }`. Single items are not wrapped.
+
+| Verb | Route | Constraints | Query parameters | Success | Failure |
+| --- | --- | --- | --- | --- | --- |
+| GET | `/api/v1/restaurants` | — | `area`, `areas` (repeat), `maxFeeEtb`, `page` (1), `limit` (20) | 200 envelope | 400 when a value cannot bind, e.g. `page=abc` |
+| GET | `/api/v1/restaurants/{id}` | `id:int` | — | 200 | 404 missing, or constraint fails |
+| GET | `/api/v1/restaurants/by-slug/{slug}` | — | — | 200 | 404 missing |
+| GET | `/api/v1/restaurants/{id}/menu` | `id:int` | `category` | 200 envelope, empty `data` when nothing matches | 404 restaurant missing |
+| GET | `/api/v1/menu` | — | `category` | 200 envelope | — |
+| GET | `/api/v1/menu/{id}` | `id:int` | — | 200 | 404 missing |
+| POST | `/api/v1/menu` | — | — | 201 + `Location` | 422 `AMOUNT_INVALID` non-positive `priceEtb` |
+| GET | `/api/v1/orders/{id}` | `id:int` | — | 200 | 404 missing |
+| POST | `/api/v1/orders` | — | — | 201 + `Location` | 400 when the body cannot bind |
+| PATCH | `/api/v1/orders/{id}/status` | `id:int` | — | 200 | 404 missing, 400 unknown status |
+| GET | `/api/v1/health` | — | — | 200 | — |
+| GET | `/api/v1/delivery` | — | — | 200 | — |
+
+## Day 57 — REST API Design
+
+### Exercise 1 — Complete route table
+
+| Method | Path | Purpose | Success | Failure |
+| --- | --- | --- | --- | --- |
+| GET | `/api/v1/restaurants` | List restaurants, filtered and paged | 200 | 400 binding failure, e.g. `page=abc` |
+| GET | `/api/v1/restaurants/{id}` | Read one restaurant | 200 | 404 `RESTAURANT_NOT_FOUND`; 404 constraint fails |
+| GET | `/api/v1/restaurants/by-slug/{slug}` | Read one restaurant by slug | 200 | 404 `RESTAURANT_NOT_FOUND` |
+| GET | `/api/v1/restaurants/{id}/menu` | List one restaurant's menu | 200, empty `data` allowed | 404 `RESTAURANT_NOT_FOUND` |
+| GET | `/api/v1/menu` | List menu items across restaurants | 200 | — |
+| GET | `/api/v1/menu/{id}` | Read one menu item | 200 | 404 `MENU_ITEM_NOT_FOUND` |
+| POST | `/api/v1/menu` | Create a menu item | 201 + `Location` | 400 binding; 422 `AMOUNT_INVALID` |
+| GET | `/api/v1/orders/{id}` | Read one order | 200 | 404 `ORDER_NOT_FOUND` |
+| POST | `/api/v1/orders` | Place an order | 201 + `Location` | 400 binding; 404 `RESTAURANT_NOT_FOUND`; 422 `VALIDATION_FAILED` |
+| PATCH | `/api/v1/orders/{id}/status` | Change an order's status | 200 | 400 unknown status; 404 `ORDER_NOT_FOUND`; 409 delivered/cancelled conflict |
+| GET | `/api/v1/health` | Service health | 200 | — |
+| GET | `/api/v1/delivery` | Delivery settings | 200 | — |
+
+### Exercise 2 — Identifier or filter?
+Every path segment, marked: `api` and `v1` are the version prefix;
+`restaurants`, `menu`, `orders`, `health`, `delivery` are collection
+names; `{id}` and `{slug}` are identifiers, so they belong in the
+path; `menu` under a restaurant and `status` under an order are
+sub-resources that belong to their parent; `by-slug` is a literal
+marker so the slug route cannot collide with `{id:int}`.
+Everything that only narrows a collection — `area`, `areas`,
+`maxFeeEtb`, `category`, `page`, `limit` — is a filter and already
+lives in the query string. Nothing was in the wrong place, so nothing
+moved; the audit itself is the record.
+
+### Exercise 3 — Verbs in paths
+No verb appears in any path in this API: the HTTP method carries the
+verb (`POST /orders` creates, `PATCH /orders/{id}/status` updates).
+The one operation that tempts a verb is cancelling an order, written
+three ways: (1) `PATCH /orders/{id}/status` with
+`{ "status": "Cancelled" }` — state as a sub-resource; (2)
+`POST /orders/{id}/cancellations` with a reason — the event as a
+resource; (3) `POST /orders/{id}/cancel` — a named verb, last resort.
+Chosen: option 1, already implemented, because cancellation is a
+status transition and needs no separate resource yet. A future
+`POST /api/v1/auth/login` will be a deliberate verb path, because
+login is not a resource.
+
+### Exercise 4 — Error catalogue
+Every error body uses the ProblemDetails shape (`type`, `title`,
+`status`, `detail`) plus a machine-readable `code` extension.
+Frontends switch on `code`, never on the message.
+
+| Code | Status | When | Message |
+| --- | --- | --- | --- |
+| `VALIDATION_FAILED` | 400 | A field is missing or malformed | Please check the highlighted fields. |
+| `UNAUTHORIZED` | 401 | No credentials, or invalid ones | Please log in again. |
+| `FORBIDDEN` | 403 | Known, and not permitted | You do not have permission to do that. |
+| `RESTAURANT_NOT_FOUND` | 404 | The restaurant id does not exist | We could not find that restaurant. |
+| `MENU_ITEM_NOT_FOUND` | 404 | The menu item id does not exist | We could not find that menu item. |
+| `ORDER_NOT_FOUND` | 404 | The order id does not exist | We could not find that order. |
+| `RESTAURANT_CLOSED` | 409 | Ordering outside opening hours | This restaurant is closed right now. |
+| `ORDER_ALREADY_DELIVERED` | 409 | Changing a delivered order | This order was already delivered. |
+| `ORDER_ALREADY_CANCELLED` | 409 | Changing a cancelled order | This order was already cancelled. |
+| `AMOUNT_INVALID` | 422 | A zero or negative ETB amount | The amount must be greater than zero. |
+| `PAYMENT_DECLINED` | 402 | TeleBirr refused the charge | Your payment was declined. Please try again. |
+| `INTERNAL_ERROR` | 500 | Our code failed | Something went wrong on our side. |
+
+### Exercise 5 — Status code scenarios
+- A search returning no rows: **200** — the request succeeded and
+  found nothing; 404 would falsely say the endpoint does not exist.
+- Cancelling an order already delivered: **409** — the request is
+  fine, but it clashes with the order's current state.
+- A request with a negative ETB total: **422** — it parsed cleanly
+  but breaks a business rule, so it is not a malformed 400.
+- A valid token belonging to a courier editing a menu: **403** — we
+  know who they are (not 401), they are simply not permitted.
+
+### Exercise 6 — Twelve route rewrites
+The class handout was not in Drive, so this is a practice set written
+for the exercise, each original breaking one naming rule:
+
+| Bad route | Rule broken | Rewrite |
+| --- | --- | --- |
+| `POST /createOrder` | verb in path | `POST /api/v1/orders` |
+| `GET /getRestaurantById?id=14` | verb; identifier in query | `GET /api/v1/restaurants/14` |
+| `GET /restaurant` | singular collection | `GET /api/v1/restaurants` |
+| `GET /menuItems` | camelCase | `GET /api/v1/menu-items` |
+| `GET /Menu_Items` | capitals and underscore | `GET /api/v1/menu-items` |
+| `GET /orders/91.json` | file extension | `GET /api/v1/orders/91` |
+| `GET /restaurants/` | trailing slash | `GET /api/v1/restaurants` |
+| `GET /restaurants/area/Bole` | filter in path | `GET /api/v1/restaurants?area=Bole` |
+| `POST /updateOrderStatus` | verb in path | `PATCH /api/v1/orders/91/status` |
+| `GET /listBoleRestaurants` | verb; filter baked into path | `GET /api/v1/restaurants?area=Bole` |
+| `POST /cancelOrder?id=91` | verb; identifier in query | `PATCH /api/v1/orders/91/status` |
+| `GET /restaurants/14/menu/7/reviews/3` | nesting three levels deep | `GET /api/v1/reviews/3` |
+
+### Exercise 7 — REST, GraphQL or gRPC?
+- **Public mobile API: REST.** It is cacheable, works through every
+  proxy and browser, and any client can use it without generated
+  code. The fixed response shape is a fair price for that reach.
+- **Internal service-to-service call: gRPC.** Both sides are ours, so
+  a contract-first schema with a generated, type-safe client removes
+  a whole class of drift bugs. It gives up browser-friendliness,
+  which does not matter between our own services.
+- **Dashboard needing six resources on one screen: GraphQL.** One
+  request asks for exactly the fields the screen shows, instead of
+  six REST round trips each returning fields nobody renders. The
+  cost is caching and query-complexity control, which a dashboard
+  behind login can afford.
+
+### Exercise 8 — Unknown query parameters
+Decision: **ignore** them, consistently on every endpoint (the
+framework default). Ignoring is friendlier to older and newer
+clients sending parameters this version does not know yet, and it
+keeps additive changes safe. The cost is that a client typo like
+`?arae=Bole` silently returns everything instead of an error; that
+trade-off is accepted and documented here.
+
+### Capstone — Week 12 design alignment
+No new features. `limit` is clamped to 1–50 and `page` to at least 1
+in `RestaurantQuery`, so no collection can be unbounded. Every error
+this API produces itself is now the one ProblemDetails shape with a
+catalogue `code`; binding failures already had that shape from the
+framework. A non-positive menu price is 422 `AMOUNT_INVALID` (it
+parsed cleanly, it breaks a business rule). Placing an order for a
+missing restaurant is 404, `qty` below 1 is 422, and changing a
+delivered or cancelled order is 409 — bad input never returns 500.
+200 reads and updates, 201 creates with `Location`; 204 is not used
+yet because this API has no delete operation, and adding one would
+be a new feature.

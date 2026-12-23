@@ -1,0 +1,42 @@
+using AddisEats.Api.Models;
+using AddisEats.Api.Options;
+using AddisEats.Api.Services;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Options;
+
+namespace AddisEats.Api.Controllers;
+
+[ApiController]
+[Route("api/v1/menu")]
+public class MenuController : ControllerBase
+{
+    private readonly IMenuService _menu;
+    private readonly MenuOptions _options;
+
+    public MenuController(IMenuService menu, IOptions<MenuOptions> options)
+    {
+        _menu = menu;
+        _options = options.Value;
+    }
+
+    // GET /api/v1/menu?category=Mains -> 200 with the list.
+    [HttpGet]
+    public IActionResult GetAll([FromQuery] string? category)
+        => Ok(_menu.GetAll(category).Take(_options.DefaultPageSize));
+
+    // GET /api/v1/menu/1 -> 200, or 404 when there is no such item.
+    [HttpGet("{id}")]
+    public IActionResult GetById(int id)
+        => _menu.GetById(id) is { } found ? Ok(found) : NotFound();
+
+    // POST /api/v1/menu -> 201 with Location, or 400 for a bad price.
+    [HttpPost]
+    public IActionResult Create([FromBody] CreateMenuItemRequest request)
+    {
+        if (request.PriceEtb <= 0m)
+            return BadRequest(new { Error = "PriceEtb must be positive." });
+
+        var created = _menu.Add(request.Name, request.Category, request.PriceEtb);
+        return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
+    }
+}

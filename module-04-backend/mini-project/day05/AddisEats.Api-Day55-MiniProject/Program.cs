@@ -1,0 +1,34 @@
+// Register services first, then build the request pipeline.
+var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddControllers();
+builder.Services.AddCors(o => o.AddPolicy("frontend", p =>
+    p.WithOrigins("http://localhost:5173")    // Vite frontend
+     .AllowAnyHeader().AllowAnyMethod()));
+builder.Services.AddAuthentication();
+builder.Services.Configure<AddisEats.Api.Options.DeliveryOptions>(
+    builder.Configuration.GetSection("Delivery"));
+builder.Services.AddScoped<AddisEats.Api.Services.IClock, AddisEats.Api.Services.SystemClock>();
+builder.Services.AddScoped<AddisEats.Api.Services.IPaymentProvider, AddisEats.Api.Services.CbeBirrProvider>();
+builder.Services.AddScoped<AddisEats.Api.Services.IMenuService, AddisEats.Api.Services.MenuService>();
+builder.Services.AddScoped<AddisEats.Api.Services.IRestaurantService, AddisEats.Api.Services.RestaurantService>();
+builder.Services.Configure<AddisEats.Api.Options.MenuOptions>(
+    builder.Configuration.GetSection("Menu"));
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
+
+var app = builder.Build();
+
+if (app.Environment.IsDevelopment())
+{
+    app.UseSwagger();
+    app.UseSwaggerUI();
+}
+
+app.UseHttpsRedirection();
+app.UseCors("frontend");     // before auth and MapControllers
+// Authentication (who are you) must run before authorization (are you allowed).
+app.UseAuthentication();
+app.UseAuthorization();
+app.MapControllers();
+app.Run();
