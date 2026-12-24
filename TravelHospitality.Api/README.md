@@ -11,6 +11,12 @@ in-memory store and resets when the app restarts. Database,
 payment, and notifications are future work (see Known
 Limitations). This is not yet production-complete.
 
+Verified 2026-12-23 on the developer PC (SDKs 10.0.403 /
+11.0.100, project targets net8.0): `dotnet build` succeeded
+and Swagger opened at http://localhost:5218/swagger. The full
+endpoint flow test (health, listings, guest booking, host
+confirm, 409 overlap) is the next verification step.
+
 ## Quick Start: Fresh Clone Setup
 
 Prerequisite: .NET 8 SDK (`dotnet --version` shows 8.x).
