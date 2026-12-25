@@ -23,6 +23,10 @@ public class BookingService
                 return (null, "LISTING_NOT_FOUND", 404);
             if (req.CheckOut <= req.CheckIn)
                 return (null, "DATES_INVALID", 422);
+            if (req.CheckIn < DateOnly.FromDateTime(DateTime.UtcNow))
+                return (null, "CHECKIN_IN_PAST", 422);
+            if (req.CheckOut.DayNumber - req.CheckIn.DayNumber > 90)
+                return (null, "STAY_TOO_LONG", 422);
             if (req.Guests > listing.MaxGuests)
                 return (null, "TOO_MANY_GUESTS", 422);
             // Hard rule: no overlapping confirmed booking.
