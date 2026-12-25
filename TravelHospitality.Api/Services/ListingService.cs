@@ -19,7 +19,8 @@ public class ListingService
     }
 
     public IReadOnlyList<ListingDto> Search(string? city,
-        decimal? maxPrice, int? guests, int page, int limit)
+        decimal? maxPrice, int? guests, int page, int limit,
+        string? sort = null)
     {
         lock (_store.Gate)
         {
@@ -31,7 +32,15 @@ public class ListingService
                 q = q.Where(l => l.PricePerNightEtb <= maxPrice);
             if (guests is not null)
                 q = q.Where(l => l.MaxGuests >= guests);
-            return q.OrderBy(l => l.PricePerNightEtb)
+            var ordered = sort?.ToLowerInvariant() switch
+            {
+                "price-desc" => q.OrderByDescending(
+                    l => l.PricePerNightEtb),
+                "rating" => q.OrderByDescending(
+                    l => ToDto(l).AverageRating ?? 0),
+                _ => q.OrderBy(l => l.PricePerNightEtb),
+            };
+            return ordered
                 .Skip((Math.Max(page, 1) - 1) *
                       Math.Clamp(limit, 1, 50))
                 .Take(Math.Clamp(limit, 1, 50))

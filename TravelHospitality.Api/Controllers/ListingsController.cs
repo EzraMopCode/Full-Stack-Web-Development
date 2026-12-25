@@ -23,8 +23,10 @@ public class ListingsController : ControllerBase
     [HttpGet]
     public IActionResult Search([FromQuery] string? city,
         [FromQuery] decimal? maxPrice, [FromQuery] int? guests,
-        [FromQuery] int page = 1, [FromQuery] int limit = 20) =>
-        Ok(_listings.Search(city, maxPrice, guests, page, limit));
+        [FromQuery] int page = 1, [FromQuery] int limit = 20,
+        [FromQuery] string? sort = null) =>
+        Ok(_listings.Search(city, maxPrice, guests, page, limit,
+                            sort));
 
     // Public details: feeds property-details.html.
     [AllowAnonymous]
