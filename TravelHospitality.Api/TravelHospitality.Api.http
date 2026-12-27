@@ -48,3 +48,31 @@ Content-Type: application/json
 ### 9. My bookings as guest
 GET {{host}}/api/v1/bookings/mine
 Authorization: Bearer {{guestToken}}
+
+### Cities for search dropdown
+GET {{base}}/api/v1/listings/cities
+
+### Filter by area and minimum price
+GET {{base}}/api/v1/listings?area=Bole&minPrice=1000&sort=price-desc
+
+### Price estimate
+GET {{base}}/api/v1/listings/1/estimate?checkIn=2026-12-28&checkOut=2026-12-30
+
+### Availability (confirmed ranges)
+GET {{base}}/api/v1/listings/1/availability
+
+### Current user (guest token)
+GET {{base}}/api/v1/auth/me
+Authorization: Bearer {{guestToken}}
+
+### Add favorite (guest token)
+POST {{base}}/api/v1/favorites/1
+Authorization: Bearer {{guestToken}}
+
+### My favorites (guest token)
+GET {{base}}/api/v1/favorites
+Authorization: Bearer {{guestToken}}
+
+### Host bookings (host token)
+GET {{base}}/api/v1/bookings/host
+Authorization: Bearer {{hostToken}}
