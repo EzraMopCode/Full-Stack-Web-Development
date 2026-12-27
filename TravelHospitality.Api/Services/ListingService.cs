@@ -20,12 +20,19 @@ public class ListingService
 
     public IReadOnlyList<ListingDto> Search(string? city,
         decimal? maxPrice, int? guests, int page, int limit,
-        decimal? minPrice = null, string? area = null,
+        decimal? minPrice = null, string? area = null, string? q = null,
         string? sort = null)
     {
         lock (_store.Gate)
         {
+            var searchText = q;
             var q = _store.Listings.AsEnumerable();
+            if (!string.IsNullOrWhiteSpace(searchText))
+                q = q.Where(l =>
+                    l.Title.Contains(searchText,
+                        StringComparison.OrdinalIgnoreCase) ||
+                    l.Description.Contains(searchText,
+                        StringComparison.OrdinalIgnoreCase));
             if (!string.IsNullOrWhiteSpace(city))
                 q = q.Where(l => l.City.Equals(city,
                     StringComparison.OrdinalIgnoreCase));
