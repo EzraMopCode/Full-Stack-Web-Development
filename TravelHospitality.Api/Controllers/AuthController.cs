@@ -34,6 +34,21 @@ public class AuthController : ControllerBase
             : Ok(new TokenResponse(token, 900));
     }
 
+    [Authorize]
+    [HttpPost("change-password")]
+    public IActionResult ChangePassword(
+        [FromBody] ChangePasswordRequest req)
+    {
+        var id = int.Parse(User.FindFirst("sub")?.Value ??
+            User.FindFirst(System.Security.Claims.ClaimTypes
+                .NameIdentifier)?.Value ?? "0");
+        return _auth.ChangePassword(id, req.CurrentPassword,
+                                    req.NewPassword)
+            ? Ok(new { changed = true })
+            : Problem(statusCode: 401,
+                      title: "Current password is wrong");
+    }
+
     // Current user from the JWT claims.
     [Authorize]
     [HttpGet("me")]

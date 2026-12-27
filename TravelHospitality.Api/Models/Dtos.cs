@@ -61,3 +61,10 @@ public class ReviewRequest
     [Required, StringLength(500)]
     public string Text { get; set; } = "";
 }
+
+public class ChangePasswordRequest
+{
+    [Required] public string CurrentPassword { get; set; } = "";
+    [Required, MinLength(8), StringLength(100)]
+    public string NewPassword { get; set; } = "";
+}

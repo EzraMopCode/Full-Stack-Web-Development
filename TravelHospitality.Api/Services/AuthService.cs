@@ -40,6 +40,22 @@ public class AuthService
         }
     }
 
+    public bool ChangePassword(int userId, string current,
+                               string next)
+    {
+        lock (_store.Gate)
+        {
+            var user = _store.Users.FirstOrDefault(
+                u => u.Id == userId);
+            if (user is null || _hasher.VerifyHashedPassword(
+                    user, user.PasswordHash, current)
+                == PasswordVerificationResult.Failed)
+                return false;
+            user.PasswordHash = _hasher.HashPassword(user, next);
+            return true;
+        }
+    }
+
     public string? Login(LoginRequest req)
     {
         User? user;
