@@ -29,7 +29,8 @@ public class ListingsController : ControllerBase
         [FromQuery] string? area = null,
         [FromQuery] string? q = null) =>
         Ok(_listings.Search(city, maxPrice, guests, page, limit,
-                            sort, minPrice, area, q));
+                            minPrice: minPrice, area: area,
+                            search: q, sort: sort));
 
     // Distinct cities for the search dropdown.
     [AllowAnonymous]
