@@ -153,3 +153,19 @@ listings search/details, JWT auth with roles, host listing
 CRUD, bookings with overlap protection, reviews from booked
 guests, photo upload, routes/integration notes, user-id claim
 + Swagger Authorize fix, and this README.
+
+## IBT Module 4 placement
+
+This backend lives in the IBT repository under
+`module-04-backend/travel-hospitality-backend/`
+(backend only). The university IP front end is a separate
+group project and does not need this API to run.
+
+New endpoints (2026-12-27): `GET /auth/me`,
+`POST /auth/change-password`, listing filters `minPrice`,
+`area`, `q`, `GET /listings/cities`, `GET /listings/mine`,
+`GET /listings/{id}/estimate`,
+`GET /listings/{id}/availability`, `GET /bookings/host`,
+`GET /bookings` (admin), `GET /bookings/{id}`,
+favorites `GET/POST/DELETE /favorites`, and
+`DELETE /listings/{id}/reviews/{reviewId}`.
