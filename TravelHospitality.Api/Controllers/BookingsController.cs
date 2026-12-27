@@ -45,6 +45,23 @@ public class BookingsController : ControllerBase
                 .Select(_bookings.ToDto).ToList());
     }
 
+    // Host sees bookings for own listings.
+    [Authorize(Roles = "Host,Admin")]
+    [HttpGet("bookings/host")]
+    public IActionResult HostBookings()
+    {
+        lock (_store.Gate)
+        {
+            var own = _store.Listings
+                .Where(l => l.HostId == UserId)
+                .Select(l => l.Id).ToHashSet();
+            return Ok(_store.Bookings
+                .Where(b => own.Contains(b.ListingId) ||
+                            User.IsInRole("Admin"))
+                .Select(_bookings.ToDto).ToList());
+        }
+    }
+
     // Guest cancels own; host confirms/declines own listing's.
     [HttpPatch("bookings/{id:int}/status")]
     public IActionResult SetStatus(int id,
