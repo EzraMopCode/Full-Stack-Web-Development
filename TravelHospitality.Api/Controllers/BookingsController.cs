@@ -62,6 +62,16 @@ public class BookingsController : ControllerBase
         }
     }
 
+    // Admin sees every booking.
+    [Authorize(Roles = "Admin")]
+    [HttpGet("bookings")]
+    public IActionResult All()
+    {
+        lock (_store.Gate)
+            return Ok(_store.Bookings
+                .Select(_bookings.ToDto).ToList());
+    }
+
     // Guest cancels own; host confirms/declines own listing's.
     [HttpPatch("bookings/{id:int}/status")]
     public IActionResult SetStatus(int id,
