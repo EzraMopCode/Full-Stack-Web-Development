@@ -62,4 +62,24 @@ public class ReviewsController : ControllerBase
                 new { review.Id, review.Rating, review.Text });
         }
     }
+
+    // Guest deletes own review; admin deletes any.
+    [Authorize]
+    [HttpDelete("{reviewId:int}")]
+    public IActionResult Delete(int listingId, int reviewId)
+    {
+        lock (_store.Gate)
+        {
+            var review = _store.Reviews.FirstOrDefault(r =>
+                r.Id == reviewId && r.ListingId == listingId);
+            if (review is null)
+                return Problem(statusCode: 404,
+                               title: "Review not found");
+            if (review.GuestId != UserId &&
+                !User.IsInRole("Admin"))
+                return Forbid();
+            _store.Reviews.Remove(review);
+            return NoContent();
+        }
+    }
 }
