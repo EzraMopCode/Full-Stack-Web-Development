@@ -94,6 +94,18 @@ builder.Services.AddCors(o => o.AddPolicy("frontend", p =>
      .WithMethods("GET", "POST", "PATCH", "DELETE")));
 
 var app = builder.Build();
+// Unhandled errors return problem details, not stack traces.
+app.UseExceptionHandler(errorApp => errorApp.Run(
+    async context =>
+    {
+        context.Response.StatusCode =
+            StatusCodes.Status500InternalServerError;
+        await context.Response.WriteAsJsonAsync(new
+        {
+            title = "INTERNAL_ERROR",
+            status = 500
+        });
+    }));
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
