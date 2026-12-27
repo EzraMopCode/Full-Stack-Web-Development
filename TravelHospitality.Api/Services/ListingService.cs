@@ -20,12 +20,12 @@ public class ListingService
 
     public IReadOnlyList<ListingDto> Search(string? city,
         decimal? maxPrice, int? guests, int page, int limit,
-        decimal? minPrice = null, string? area = null, string? q = null,
+        decimal? minPrice = null, string? area = null, string? search = null,
         string? sort = null)
     {
         lock (_store.Gate)
         {
-            var searchText = q;
+            var searchText = search;
             var q = _store.Listings.AsEnumerable();
             if (!string.IsNullOrWhiteSpace(searchText))
                 q = q.Where(l =>
