@@ -54,6 +54,29 @@ public class ListingsController : ControllerBase
             : Ok(_listings.ToDto(listing));
     }
 
+    // Price estimate before booking.
+    [AllowAnonymous]
+    [HttpGet("{id:int}/estimate")]
+    public IActionResult Estimate(int id,
+        [FromQuery] DateOnly checkIn,
+        [FromQuery] DateOnly checkOut)
+    {
+        var listing = _listings.GetById(id);
+        if (listing is null)
+            return Problem(statusCode: 404,
+                           title: "Listing not found");
+        var nights = checkOut.DayNumber - checkIn.DayNumber;
+        if (nights <= 0)
+            return Problem(statusCode: 422,
+                           title: "DATES_INVALID");
+        return Ok(new
+        {
+            listingId = id, nights,
+            pricePerNightEtb = listing.PricePerNightEtb,
+            totalEtb = nights * listing.PricePerNightEtb
+        });
+    }
+
     private int UserId => int.Parse(
         User.FindFirst("sub")?.Value ??
         User.FindFirst(System.Security.Claims.ClaimTypes
