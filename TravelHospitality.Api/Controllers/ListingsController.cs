@@ -77,6 +77,24 @@ public class ListingsController : ControllerBase
         });
     }
 
+    // Confirmed booked date ranges, for calendar display.
+    [AllowAnonymous]
+    [HttpGet("{id:int}/availability")]
+    public IActionResult Availability(int id)
+    {
+        lock (_store.Gate)
+        {
+            if (!_store.Listings.Any(l => l.Id == id))
+                return Problem(statusCode: 404,
+                               title: "Listing not found");
+            return Ok(_store.Bookings
+                .Where(b => b.ListingId == id &&
+                    b.Status == BookingStatus.Confirmed)
+                .Select(b => new { b.CheckIn, b.CheckOut })
+                .ToList());
+        }
+    }
+
     private int UserId => int.Parse(
         User.FindFirst("sub")?.Value ??
         User.FindFirst(System.Security.Claims.ClaimTypes
