@@ -58,6 +58,18 @@ public class ListingsController : ControllerBase
         User.FindFirst(System.Security.Claims.ClaimTypes
             .NameIdentifier)?.Value ?? "0");
 
+    // Host sees only own listings.
+    [Authorize(Roles = "Host,Admin")]
+    [HttpGet("mine")]
+    public IActionResult Mine()
+    {
+        lock (_store.Gate)
+            return Ok(_store.Listings
+                .Where(l => l.HostId == UserId ||
+                            User.IsInRole("Admin"))
+                .Select(_listings.ToDto).ToList());
+    }
+
     // Host creates a listing; HostId comes from the token.
     [Authorize(Roles = "Host,Admin")]
     [HttpPost]
