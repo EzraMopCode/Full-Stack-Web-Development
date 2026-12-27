@@ -16,6 +16,14 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(o =>
 {
+    o.SwaggerDoc("v1", new Microsoft.OpenApi.Models.OpenApiInfo
+    {
+        Title = "Travel & Hospitality Marketplace API",
+        Version = "v1",
+        Description = "IBT backend: listings, JWT auth, " +
+            "bookings with double-booking protection, " +
+            "reviews, favorites and photos."
+    });
     // Lets Swagger send the JWT: click Authorize, paste token.
     var scheme = new Microsoft.OpenApi.Models
         .OpenApiSecurityScheme
