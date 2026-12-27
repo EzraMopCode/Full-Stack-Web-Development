@@ -31,6 +31,17 @@ public class ListingsController : ControllerBase
         Ok(_listings.Search(city, maxPrice, guests, page, limit,
                             sort, minPrice, area, q));
 
+    // Distinct cities for the search dropdown.
+    [AllowAnonymous]
+    [HttpGet("cities")]
+    public IActionResult Cities()
+    {
+        lock (_store.Gate)
+            return Ok(_store.Listings.Select(l => l.City)
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .OrderBy(c => c).ToList());
+    }
+
     // Public details: feeds property-details.html.
     [AllowAnonymous]
     [HttpGet("{id:int}")]
