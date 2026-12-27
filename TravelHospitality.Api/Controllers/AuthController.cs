@@ -6,13 +6,13 @@ using TravelHospitality.Api.Services;
 namespace TravelHospitality.Api.Controllers;
 
 [ApiController]
-[AllowAnonymous]
 [Route("api/v1/auth")]
 public class AuthController : ControllerBase
 {
     private readonly AuthService _auth;
     public AuthController(AuthService auth) => _auth = auth;
 
+    [AllowAnonymous]
     [HttpPost("register")]
     public IActionResult Register([FromBody] RegisterRequest req)
     {
@@ -23,6 +23,7 @@ public class AuthController : ControllerBase
             new { user.Id, user.FullName, user.Role });
     }
 
+    [AllowAnonymous]
     [HttpPost("login")]
     public IActionResult Login([FromBody] LoginRequest req)
     {
@@ -32,4 +33,17 @@ public class AuthController : ControllerBase
                       title: "Invalid phone or password")
             : Ok(new TokenResponse(token, 900));
     }
+
+    // Current user from the JWT claims.
+    [Authorize]
+    [HttpGet("me")]
+    public IActionResult Me() => Ok(new
+    {
+        id = User.FindFirst("sub")?.Value ??
+             User.FindFirst(System.Security.Claims.ClaimTypes
+                 .NameIdentifier)?.Value,
+        name = User.Identity?.Name,
+        role = User.FindFirst(System.Security.Claims.ClaimTypes
+            .Role)?.Value
+    });
 }
