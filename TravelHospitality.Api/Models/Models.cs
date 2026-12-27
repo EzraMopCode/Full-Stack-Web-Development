@@ -46,3 +46,9 @@ public class Review
     public int Rating { get; init; }          // 1..5
     public string Text { get; init; } = "";
 }
+
+public class Favorite
+{
+    public int UserId { get; init; }
+    public int ListingId { get; init; }
+}

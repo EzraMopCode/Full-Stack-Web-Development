@@ -12,6 +12,7 @@ public class Store
     public List<Listing> Listings = new();
     public List<Booking> Bookings = new();
     public List<Review> Reviews = new();
+    public List<Favorite> Favorites = new();
 
     public Store()
     {
