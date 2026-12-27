@@ -72,6 +72,27 @@ public class BookingsController : ControllerBase
                 .Select(_bookings.ToDto).ToList());
     }
 
+    // One booking: guest, owning host, or admin only.
+    [HttpGet("bookings/{id:int}")]
+    public IActionResult Get(int id)
+    {
+        lock (_store.Gate)
+        {
+            var booking = _store.Bookings
+                .FirstOrDefault(b => b.Id == id);
+            if (booking is null)
+                return Problem(statusCode: 404,
+                               title: "Booking not found");
+            var listing = _store.Listings.FirstOrDefault(
+                l => l.Id == booking.ListingId);
+            if (booking.GuestId != UserId &&
+                listing?.HostId != UserId &&
+                !User.IsInRole("Admin"))
+                return Forbid();
+            return Ok(_bookings.ToDto(booking));
+        }
+    }
+
     // Guest cancels own; host confirms/declines own listing's.
     [HttpPatch("bookings/{id:int}/status")]
     public IActionResult SetStatus(int id,
