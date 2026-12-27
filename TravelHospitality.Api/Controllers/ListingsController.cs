@@ -25,9 +25,10 @@ public class ListingsController : ControllerBase
         [FromQuery] decimal? maxPrice, [FromQuery] int? guests,
         [FromQuery] int page = 1, [FromQuery] int limit = 20,
         [FromQuery] string? sort = null,
-        [FromQuery] decimal? minPrice = null) =>
+        [FromQuery] decimal? minPrice = null,
+        [FromQuery] string? area = null) =>
         Ok(_listings.Search(city, maxPrice, guests, page, limit,
-                            sort, minPrice));
+                            sort, minPrice, area));
 
     // Public details: feeds property-details.html.
     [AllowAnonymous]

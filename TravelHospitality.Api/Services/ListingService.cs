@@ -20,7 +20,7 @@ public class ListingService
 
     public IReadOnlyList<ListingDto> Search(string? city,
         decimal? maxPrice, int? guests, int page, int limit,
-        decimal? minPrice = null,
+        decimal? minPrice = null, string? area = null,
         string? sort = null)
     {
         lock (_store.Gate)
@@ -28,6 +28,9 @@ public class ListingService
             var q = _store.Listings.AsEnumerable();
             if (!string.IsNullOrWhiteSpace(city))
                 q = q.Where(l => l.City.Equals(city,
+                    StringComparison.OrdinalIgnoreCase));
+            if (!string.IsNullOrWhiteSpace(area))
+                q = q.Where(l => l.Area.Contains(area,
                     StringComparison.OrdinalIgnoreCase));
             if (minPrice is not null)
                 q = q.Where(l => l.PricePerNightEtb >= minPrice);
