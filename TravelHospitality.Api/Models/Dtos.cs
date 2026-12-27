@@ -38,8 +38,12 @@ public class RegisterRequest
 
 public class LoginRequest
 {
-    [Required] public string Phone { get; set; } = "";
-    [Required] public string Password { get; set; } = "";
+    [Required]
+    [RegularExpression(@"^(?:\+251|0)(?:9|7)\d{8}$",
+        ErrorMessage = "Enter an Ethiopian mobile number.")]
+    public string Phone { get; set; } = "";
+    [Required, StringLength(100)]
+    public string Password { get; set; } = "";
 }
 
 public record TokenResponse(string AccessToken,
