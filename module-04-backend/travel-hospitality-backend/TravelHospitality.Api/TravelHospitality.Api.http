@@ -1,0 +1,78 @@
+@host = http://localhost:5218
+@guestToken = paste-guest-access-token-here
+@hostToken = paste-host-access-token-here
+@bookingId = 1
+
+### 1. Health -> 200 Healthy
+GET {{host}}/api/v1/health
+
+### 2. Browse listings (hotel-listing page) -> 200, 4 seed listings
+GET {{host}}/api/v1/listings?city=Addis%20Ababa
+
+### 3. Listing details (property-details page)
+GET {{host}}/api/v1/listings/1
+
+### 4. Login guest -> copy accessToken into @guestToken above
+POST {{host}}/api/v1/auth/login
+Content-Type: application/json
+
+{ "phone": "0911234567", "password": "almaz123" }
+
+### 5. Book listing 1 as guest -> 201, note the booking id
+POST {{host}}/api/v1/listings/1/bookings
+Authorization: Bearer {{guestToken}}
+Content-Type: application/json
+
+{ "checkIn": "2026-12-28", "checkOut": "2026-12-30", "guests": 2 }
+
+### 6. Login host -> copy accessToken into @hostToken above
+POST {{host}}/api/v1/auth/login
+Content-Type: application/json
+
+{ "phone": "0912345678", "password": "host12345" }
+
+### 7. Host confirms the booking -> 200 Confirmed
+PATCH {{host}}/api/v1/bookings/{{bookingId}}/status
+Authorization: Bearer {{hostToken}}
+Content-Type: application/json
+
+{ "status": "Confirmed" }
+
+### 8. Guest books the same dates again -> 409 BOOKING_TIME_TAKEN
+POST {{host}}/api/v1/listings/1/bookings
+Authorization: Bearer {{guestToken}}
+Content-Type: application/json
+
+{ "checkIn": "2026-12-28", "checkOut": "2026-12-30", "guests": 2 }
+
+### 9. My bookings as guest
+GET {{host}}/api/v1/bookings/mine
+Authorization: Bearer {{guestToken}}
+
+### Cities for search dropdown
+GET {{base}}/api/v1/listings/cities
+
+### Filter by area and minimum price
+GET {{base}}/api/v1/listings?area=Bole&minPrice=1000&sort=price-desc
+
+### Price estimate
+GET {{base}}/api/v1/listings/1/estimate?checkIn=2026-12-28&checkOut=2026-12-30
+
+### Availability (confirmed ranges)
+GET {{base}}/api/v1/listings/1/availability
+
+### Current user (guest token)
+GET {{base}}/api/v1/auth/me
+Authorization: Bearer {{guestToken}}
+
+### Add favorite (guest token)
+POST {{base}}/api/v1/favorites/1
+Authorization: Bearer {{guestToken}}
+
+### My favorites (guest token)
+GET {{base}}/api/v1/favorites
+Authorization: Bearer {{guestToken}}
+
+### Host bookings (host token)
+GET {{base}}/api/v1/bookings/host
+Authorization: Bearer {{hostToken}}
