@@ -1,0 +1,153 @@
+0000000000000000000000000000000000000000 9eb653f98aefaaec2a018ed8730e1d646446621c Phoenix <phoenix@localhost> 1797412765 +0300	commit (initial): Day 54 exercise 1: scaffold AddisEats.Api with controllers
+9eb653f98aefaaec2a018ed8730e1d646446621c cf7aa9c7e83173b6d876910eb559f16feacceb8d Phoenix <phoenix@localhost> 1797412765 +0300	commit: Day 54 exercise 2: add health endpoint
+cf7aa9c7e83173b6d876910eb559f16feacceb8d aa095b16b8541d46ee3a8b9a20513d69c63d5cf3 Phoenix <phoenix@localhost> 1797412766 +0300	commit: Day 54 exercise 3: inject IClock into HealthController
+aa095b16b8541d46ee3a8b9a20513d69c63d5cf3 7d889ad22b32e84ebd877791328996da996bd685 Phoenix <phoenix@localhost> 1797412766 +0300	commit: Day 54 exercise 4: record IClock lifetime experiment
+7d889ad22b32e84ebd877791328996da996bd685 b1791b6c2f9237ed6479f16295770219f3b905aa Phoenix <phoenix@localhost> 1797412766 +0300	commit: Day 54 exercise 5: switch payment provider to CbeBirrProvider
+b1791b6c2f9237ed6479f16295770219f3b905aa efaa5f9d2fa7ecaa24b7da346e7693ddafeb2d4d Phoenix <phoenix@localhost> 1797412766 +0300	commit: Day 54 exercise 6: bind DeliveryOptions and expose values
+efaa5f9d2fa7ecaa24b7da346e7693ddafeb2d4d 97baee16f957d4c7fd15afa2bc03f55e23e382a1 Phoenix <phoenix@localhost> 1797412766 +0300	commit: Day 54 exercise 7: record missing registration exception
+97baee16f957d4c7fd15afa2bc03f55e23e382a1 fa93ae3e7aeb5e495c7411c406e743c2fc3302c7 Phoenix <phoenix@localhost> 1797412766 +0300	commit: Day 54 exercise 8: restore authentication middleware order
+fa93ae3e7aeb5e495c7411c406e743c2fc3302c7 b25069d7c61ce873a475cc4ee239ec5cf1c24a5e Phoenix <phoenix@localhost> 1797412766 +0300	commit: Day 54 mini-project: add Addis Eats menu API
+b25069d7c61ce873a475cc4ee239ec5cf1c24a5e 440410d39db1db7451a7fb1939bed1130a00d202 Phoenix <phoenix@localhost> 1797413243 +0300	commit: Day 55 exercise 1: add capstone folder structure and gitignore
+440410d39db1db7451a7fb1939bed1130a00d202 cc78089fdbc377b6c9e7fa75b7842c5c5c6562c0 Phoenix <phoenix@localhost> 1797413243 +0300	commit: Day 55 exercise 2: add Restaurant entity, DTO and mapping
+cc78089fdbc377b6c9e7fa75b7842c5c5c6562c0 c76cffabee15d5c2c8077f9db2d84a985e5ec972 Phoenix <phoenix@localhost> 1797413243 +0300	commit: Day 55 exercise 3: seed twelve restaurants across four areas
+c76cffabee15d5c2c8077f9db2d84a985e5ec972 843f07bf978c61daad80ac172e5bff5bc46eb4bb Phoenix <phoenix@localhost> 1797413243 +0300	commit: Day 55 exercise 4: add restaurant service and inject it
+843f07bf978c61daad80ac172e5bff5bc46eb4bb 9f1f02557e8244c3ce85fb86c0cdfadbc7b0c50f Phoenix <phoenix@localhost> 1797413243 +0300	commit: Day 55 exercise 5: add restaurants collection with paging
+9f1f02557e8244c3ce85fb86c0cdfadbc7b0c50f 5af30ffedeae6867d558951872ae8327c6983219 Phoenix <phoenix@localhost> 1797413243 +0300	commit: Day 55 exercise 6: add nested restaurant menu route
+5af30ffedeae6867d558951872ae8327c6983219 b404a9f56e813fb1ee012e8a9dae504a8f95ed77 Phoenix <phoenix@localhost> 1797413243 +0300	commit: Day 55 exercise 7: add saved http requests
+b404a9f56e813fb1ee012e8a9dae504a8f95ed77 514a97e410189efb5708a373e1059cfa49a9f39e Phoenix <phoenix@localhost> 1797413243 +0300	commit: Day 55 exercise 8: configure CORS for the frontend
+514a97e410189efb5708a373e1059cfa49a9f39e 93f90a2f11b8fea231537780fa834c9e41211281 Phoenix <phoenix@localhost> 1797413243 +0300	commit: Day 55 capstone: complete restaurants checkpoint
+93f90a2f11b8fea231537780fa834c9e41211281 9fc59036ff67ab459f8150679bea8d2cbaadeb71 Phoenix <phoenix@localhost> 1797431660 +0300	commit: Day 56 exercise 1: add int constraints to id segments
+9fc59036ff67ab459f8150679bea8d2cbaadeb71 4caa4d8e10fafcf437c9f7fa7e491c227ef11662 Phoenix <phoenix@localhost> 1797431661 +0300	commit: Day 56 exercise 2: record route parameter name mismatch
+4caa4d8e10fafcf437c9f7fa7e491c227ef11662 b7905c7d3b35f0b4bb47d5d4245109ebbddeccc0 Phoenix <phoenix@localhost> 1797431661 +0300	commit: Day 56 exercise 3: bind RestaurantQuery from query string
+b7905c7d3b35f0b4bb47d5d4245109ebbddeccc0 319b7bca9d083e724aaa9dee39461245a9396a10 Phoenix <phoenix@localhost> 1797431661 +0300	commit: Day 56 exercise 4: add Areas list filter
+319b7bca9d083e724aaa9dee39461245a9396a10 fffabdf89346f35df4bbbec790b07e5d07cb0b5f Phoenix <phoenix@localhost> 1797431661 +0300	commit: Day 56 exercise 5: fix ambiguous routes with by-slug path
+fffabdf89346f35df4bbbec790b07e5d07cb0b5f 4f96f2e507aa437db7790ae96b45e7c7ef74a754 Phoenix <phoenix@localhost> 1797431661 +0300	commit: Day 56 exercise 6: return ActionResult of RestaurantDto
+4f96f2e507aa437db7790ae96b45e7c7ef74a754 aa5d84d7ae89b7dbd37ee7614da7e8c3d8391516 Phoenix <phoenix@localhost> 1797431661 +0300	commit: Day 56 exercise 7: add OrdersController with 201 create
+aa5d84d7ae89b7dbd37ee7614da7e8c3d8391516 5f6f4ac65766c5b2bee118931cfeb5c9f2243bf2 Phoenix <phoenix@localhost> 1797431661 +0300	commit: Day 56 exercise 8: configure JSON options
+5f6f4ac65766c5b2bee118931cfeb5c9f2243bf2 05615e51fa41bfa43ee2a605ff367bfb2d3c40c2 Phoenix <phoenix@localhost> 1797431661 +0300	commit: Day 56 capstone: order status, envelope and route table
+05615e51fa41bfa43ee2a605ff367bfb2d3c40c2 a60c8568b254f0460ff945e483f5e7d4f8ac2c4c Phoenix <phoenix@localhost> 1797432017 +0300	commit: Day 57 exercise 1: complete route table with failures
+a60c8568b254f0460ff945e483f5e7d4f8ac2c4c 12ff7f57f47dc174344c5c65bd4b993cb5b44fe0 Phoenix <phoenix@localhost> 1797432017 +0300	commit: Day 57 exercise 2: audit identifier and filter segments
+12ff7f57f47dc174344c5c65bd4b993cb5b44fe0 4c10ccbe7ee48a05cb800f0b3d08308654b73cd8 Phoenix <phoenix@localhost> 1797432017 +0300	commit: Day 57 exercise 3: audit verbs in paths
+4c10ccbe7ee48a05cb800f0b3d08308654b73cd8 75ce2e1ca6d90e4b135505985b8a6a75ba0b00df Phoenix <phoenix@localhost> 1797432017 +0300	commit: Day 57 exercise 4: write error catalogue
+75ce2e1ca6d90e4b135505985b8a6a75ba0b00df 24fd2ddd53a8f57b257e4a79ec1c2a74c0aaee13 Phoenix <phoenix@localhost> 1797432017 +0300	commit: Day 57 exercise 5: justify status code scenarios
+24fd2ddd53a8f57b257e4a79ec1c2a74c0aaee13 78b940ee3583d970ff5cfef7733e594fa6977539 Phoenix <phoenix@localhost> 1797432017 +0300	commit: Day 57 exercise 6: rewrite twelve badly designed routes
+78b940ee3583d970ff5cfef7733e594fa6977539 350b53009b03a3406ce09a5aeb2c415c9e6b5aa9 Phoenix <phoenix@localhost> 1797432018 +0300	commit: Day 57 exercise 7: compare REST GraphQL and gRPC
+350b53009b03a3406ce09a5aeb2c415c9e6b5aa9 a1a27b47fb15d823af6d7b501991f66a65d45974 Phoenix <phoenix@localhost> 1797432018 +0300	commit: Day 57 exercise 8: decide unknown query parameter policy
+a1a27b47fb15d823af6d7b501991f66a65d45974 654a58cfa1e2e8ec9f26b213b741d62e79606334 Phoenix <phoenix@localhost> 1797432018 +0300	commit: Day 57 capstone: align errors limits and status codes
+654a58cfa1e2e8ec9f26b213b741d62e79606334 27b08d0eeb5ec357af8341001db728e9257d6e78 Phoenix <phoenix@localhost> 1797432472 +0300	commit: Day 58 exercise 1: annotate CreateOrderRequest
+27b08d0eeb5ec357af8341001db728e9257d6e78 9f84922ad3842fbd8f7ecc0733d1d15deb4d70da Phoenix <phoenix@localhost> 1797432473 +0300	commit: Day 58 exercise 2: add EthiopianMobileAttribute
+9f84922ad3842fbd8f7ecc0733d1d15deb4d70da 89fc3638b2f4c3ecc5b0ed1b16dbb6d34be9fb50 Phoenix <phoenix@localhost> 1797432473 +0300	commit: Day 58 exercise 3: add EtbAmountAttribute
+89fc3638b2f4c3ecc5b0ed1b16dbb6d34be9fb50 1a980e494fb1f81af08124c8a26796d519558d8c Phoenix <phoenix@localhost> 1797432473 +0300	commit: Day 58 exercise 4: add scheduled order cross-field rule
+1a980e494fb1f81af08124c8a26796d519558d8c dea91805f44037a54cc56da6066f2ae9e920df75 Phoenix <phoenix@localhost> 1797432473 +0300	commit: Day 58 exercise 5: return Result from Place
+dea91805f44037a54cc56da6066f2ae9e920df75 14eb846a9a8b671da3c8797fb7ecf0c873cca034 Phoenix <phoenix@localhost> 1797432473 +0300	commit: Day 58 exercise 6: compute totals on the server
+14eb846a9a8b671da3c8797fb7ecf0c873cca034 05e53a2a33a1b82c6b7d2da28d2d0885dd49c921 Phoenix <phoenix@localhost> 1797432473 +0300	commit: Day 58 exercise 7: add exception handling middleware
+05e53a2a33a1b82c6b7d2da28d2d0885dd49c921 b7b4aad70dc141ed2d60b3b9fe102abb493072a8 Phoenix <phoenix@localhost> 1797432473 +0300	commit: Day 58 exercise 8: record catalogue code responses
+b7b4aad70dc141ed2d60b3b9fe102abb493072a8 f672f2990cdd8887ba349645db5b4b45dbea42a9 Phoenix <phoenix@localhost> 1797432473 +0300	commit: Day 58 capstone: validation across all layers
+f672f2990cdd8887ba349645db5b4b45dbea42a9 1eca3018efe2528b99b60fa531b929ea939868da Phoenix <phoenix@localhost> 1797432526 +0300	commit: Day 59 exercise 1: add CorrelationIdMiddleware
+1eca3018efe2528b99b60fa531b929ea939868da c3e269fe318cebeb9ec15af3ddd6f98f5d4c314b Phoenix <phoenix@localhost> 1797432526 +0300	commit: Day 59 exercise 2: add RequestTimingMiddleware
+c3e269fe318cebeb9ec15af3ddd6f98f5d4c314b 1065e90a7fe2f7a416ab711467d722fe56fc1b4d Phoenix <phoenix@localhost> 1797432526 +0300	commit: Day 59 exercise 3: register correlation and timing middleware
+1065e90a7fe2f7a416ab711467d722fe56fc1b4d f6bd762a096486277def8da577b2a1f86384ed66 Phoenix <phoenix@localhost> 1797432526 +0300	commit: Day 59 exercise 4: add ApiKeyMiddleware admin branch
+f6bd762a096486277def8da577b2a1f86384ed66 04ed2f97b7e6d9868ab10f9400f93f65c11cd9c2 Phoenix <phoenix@localhost> 1797432526 +0300	commit: Day 59 exercise 5: document middleware lifetime trap
+04ed2f97b7e6d9868ab10f9400f93f65c11cd9c2 cc5aec70328924bd3ecb056c393429e91a3930b3 Phoenix <phoenix@localhost> 1797432526 +0300	commit: Day 59 exercise 6: document authentication order
+cc5aec70328924bd3ecb056c393429e91a3930b3 a461774db1704ae1188ab029a0171bbe71d6f4f8 Phoenix <phoenix@localhost> 1797432526 +0300	commit: Day 59 exercise 7: add audit action filter
+a461774db1704ae1188ab029a0171bbe71d6f4f8 a662b232a1a1378c293de40ce001ce5b0f8b8155 Phoenix <phoenix@localhost> 1797432526 +0300	commit: Day 59 exercise 8: document pipeline line by line
+a662b232a1a1378c293de40ce001ce5b0f8b8155 7fb0d9c3e35c8672f5839c64ffde8dfaabc81bcd Phoenix <phoenix@localhost> 1797432527 +0300	commit: Day 59 capstone: canonical ordered pipeline
+7fb0d9c3e35c8672f5839c64ffde8dfaabc81bcd 1f3950c10f23efca4d372d89798c60532fe7c71b Phoenix <phoenix@localhost> 1797432811 +0300	commit: Day 60 exercise 1: structured log templates
+1f3950c10f23efca4d372d89798c60532fe7c71b d311fa5fb31bc5e7ada5e1b88023ae0cc12e48de Phoenix <phoenix@localhost> 1797432812 +0300	commit: Day 60 exercise 2: configure log levels per category
+d311fa5fb31bc5e7ada5e1b88023ae0cc12e48de 96d2a71788fa67f1de907f83b596e2786d82b9fb Phoenix <phoenix@localhost> 1797432812 +0300	commit: Day 60 exercise 3: correlation scope carries path
+96d2a71788fa67f1de907f83b596e2786d82b9fb e5df0716168cdf5a28bf93b22e3e448eff8f1b9d Phoenix <phoenix@localhost> 1797432812 +0300	commit: Day 60 exercise 4: audit logs for personal data
+e5df0716168cdf5a28bf93b22e3e448eff8f1b9d e7e9b8383e42da2e71342a4d32281f62f5189298 Phoenix <phoenix@localhost> 1797432812 +0300	commit: Day 60 exercise 5: document every response type
+e7e9b8383e42da2e71342a4d32281f62f5189298 488321bd74e0ae81e72346f62af2637b72c5b604 Phoenix <phoenix@localhost> 1797432812 +0300	commit: Day 60 exercise 6: XML comments and examples
+488321bd74e0ae81e72346f62af2637b72c5b604 7a9a1a2875ada47079a64994d6a14fa48ee2304c Phoenix <phoenix@localhost> 1797432812 +0300	commit: Day 60 exercise 7: tag controllers and add API header
+7a9a1a2875ada47079a64994d6a14fa48ee2304c 45002574d7f81b8b3853bb5492cfb5c0dad50017 Phoenix <phoenix@localhost> 1797432812 +0300	commit: Day 60 exercise 8: commit docs/openapi.json
+45002574d7f81b8b3853bb5492cfb5c0dad50017 aab5adc9f0d197e40127b5a0768d19659ce0ba9a Phoenix <phoenix@localhost> 1797432812 +0300	commit: Day 60 capstone: logging policy and DTO examples
+aab5adc9f0d197e40127b5a0768d19659ce0ba9a 5a80be1d12ea6062512f36859196ed712991ac31 Phoenix <phoenix@localhost> 1797486008 +0300	commit: Day 61 exercise 1: add User entity and seed roles
+5a80be1d12ea6062512f36859196ed712991ac31 f200fbb285481df8fa13e40e44f58171b8e98708 Phoenix <phoenix@localhost> 1797486008 +0300	commit: Day 61 exercise 2: register with PasswordHasher
+f200fbb285481df8fa13e40e44f58171b8e98708 8469b5d9413231c63865a07e083d0d4f0845b8bb Phoenix <phoenix@localhost> 1797486009 +0300	commit: Day 61 exercise 3: login issuing token pair
+8469b5d9413231c63865a07e083d0d4f0845b8bb ef8b4fac778c9725010b6d78c2ce9ce2f43e04cc Phoenix <phoenix@localhost> 1797486009 +0300	commit: Day 61 exercise 4: configure JwtBearer validation
+ef8b4fac778c9725010b6d78c2ce9ce2f43e04cc a135510fafa7a52afa33f6e74b8c3ee6e559617a Phoenix <phoenix@localhost> 1797486009 +0300	commit: Day 61 exercise 5: authorize order endpoints
+a135510fafa7a52afa33f6e74b8c3ee6e559617a 9bab06c40229ef5823817b7d4b74c765381d5d65 Phoenix <phoenix@localhost> 1797486009 +0300	commit: Day 61 exercise 6: refresh token rotation
+9bab06c40229ef5823817b7d4b74c765381d5d65 0b151c44731b2bbcc644b6c672ec3d49257774a8 Phoenix <phoenix@localhost> 1797486009 +0300	commit: Day 61 exercise 7: logout revoking refresh token
+0b151c44731b2bbcc644b6c672ec3d49257774a8 fcfcc829bd02b1fd3ca896bce6fc4b69b236772e Phoenix <phoenix@localhost> 1797486009 +0300	commit: Day 61 exercise 8: audit token claims
+fcfcc829bd02b1fd3ca896bce6fc4b69b236772e 3735cf7ee48dfe463533bc233407f12de9891c12 Phoenix <phoenix@localhost> 1797486013 +0300	commit: Day 61 capstone: protect non-public endpoints
+3735cf7ee48dfe463533bc233407f12de9891c12 ab76a36689c908de1eb78c05efef4d417d1a5135 Phoenix <phoenix@localhost> 1797486552 +0300	commit: Day 62 exercise 1: write permission matrix
+ab76a36689c908de1eb78c05efef4d417d1a5135 abae2e2d88255fc964532275fb97a6ed2defbd9f Phoenix <phoenix@localhost> 1797486552 +0300	commit: Day 62 exercise 2: controller level authorize
+abae2e2d88255fc964532275fb97a6ed2defbd9f 1b0fe705d45ff5d89acf249fbe501c835683c4a8 Phoenix <phoenix@localhost> 1797486552 +0300	commit: Day 62 exercise 3: add fallback authorization policy
+1b0fe705d45ff5d89acf249fbe501c835683c4a8 4ce1e2926191e82827c28cd1f325602e90828db6 Phoenix <phoenix@localhost> 1797486552 +0300	commit: Day 62 exercise 4: restaurant role for menu creation
+4ce1e2926191e82827c28cd1f325602e90828db6 dbf48d9d7521b7ea5049bcf28e410e43fb063402 Phoenix <phoenix@localhost> 1797486553 +0300	commit: Day 62 exercise 5: order owner resource handler
+dbf48d9d7521b7ea5049bcf28e410e43fb063402 632bf0ab1a8b6bf996a362d9e64b6e915b8ec194 Phoenix <phoenix@localhost> 1797486553 +0300	commit: Day 62 exercise 6: restaurant and courier handlers
+632bf0ab1a8b6bf996a362d9e64b6e915b8ec194 ee5fa82fa0e6148947b59be9cb302fcd96917242 Phoenix <phoenix@localhost> 1797486553 +0300	commit: Day 62 exercise 7: VerifiedRestaurant policy
+ee5fa82fa0e6148947b59be9cb302fcd96917242 1c3a12097959e3742ec8f18d8b80e331371dec99 Phoenix <phoenix@localhost> 1797486553 +0300	commit: Day 62 exercise 8: document 401 and 403
+1c3a12097959e3742ec8f18d8b80e331371dec99 4d946f03e5f1a1c976ffe39c37b589e72219ccd0 Phoenix <phoenix@localhost> 1797486553 +0300	commit: Day 62 capstone: complete permission model
+4d946f03e5f1a1c976ffe39c37b589e72219ccd0 339a267993f5888786d4f8ee1b5c4bfd551c8dc5 Phoenix <phoenix@localhost> 1797486825 +0300	commit: Day 63 exercise 1: threat model in SECURITY.md
+339a267993f5888786d4f8ee1b5c4bfd551c8dc5 777337268140175dd7f8099e0b5d8e6613fba508 Phoenix <phoenix@localhost> 1797486825 +0300	commit: Day 63 exercise 2: role over-posting check
+777337268140175dd7f8099e0b5d8e6613fba508 57a1b0e05ec86842d4baa20453892cff3eb48bb9 Phoenix <phoenix@localhost> 1797486826 +0300	commit: Day 63 exercise 3: total and customer over-posting check
+57a1b0e05ec86842d4baa20453892cff3eb48bb9 cdbcad7164a0318ff12ca15aaaabd9cce20d9e65 Phoenix <phoenix@localhost> 1797486826 +0300	commit: Day 63 exercise 4: named CORS origins from config
+cdbcad7164a0318ff12ca15aaaabd9cce20d9e65 c68b7c17bc2cb7cd94a5083a538f1c13a484b16f Phoenix <phoenix@localhost> 1797486826 +0300	commit: Day 63 exercise 5: security headers middleware
+c68b7c17bc2cb7cd94a5083a538f1c13a484b16f 393b896ed62f78e83159b47601d6f72da966b37c Phoenix <phoenix@localhost> 1797486826 +0300	commit: Day 63 exercise 6: cap body and collections
+393b896ed62f78e83159b47601d6f72da966b37c 7d46c22de7b8b916d4900d880abf430d62e0abd1 Phoenix <phoenix@localhost> 1797486826 +0300	commit: Day 63 exercise 7: signing key to user secrets
+7d46c22de7b8b916d4900d880abf430d62e0abd1 2e5122a8084b0bbf47e2ecd0199a772bd12d93ef Phoenix <phoenix@localhost> 1797486826 +0300	commit: Day 63 exercise 8: rate limit auth and orders
+2e5122a8084b0bbf47e2ecd0199a772bd12d93ef 199d0c09a1b0a48772c12aded25f8a817586ea9a Phoenix <phoenix@localhost> 1797486826 +0300	commit: Day 63 capstone: complete security pass
+199d0c09a1b0a48772c12aded25f8a817586ea9a a4d847f9a97bb9261271280102fd50664e8318d7 Phoenix <phoenix@localhost> 1797487042 +0300	commit: Day 64 exercise 1: file storage outside web root
+a4d847f9a97bb9261271280102fd50664e8318d7 d3f643bb0675af214147b449896ad0983f3b5ded Phoenix <phoenix@localhost> 1797487042 +0300	commit: Day 64 exercise 2: menu photo upload endpoint
+d3f643bb0675af214147b449896ad0983f3b5ded 5a2acc175bc8f0d0d90156e1ebee663d41703edf Phoenix <phoenix@localhost> 1797487042 +0300	commit: Day 64 exercise 3: validate size extension and type
+5a2acc175bc8f0d0d90156e1ebee663d41703edf c77dccdec19e8c419fb3c709327b4c638dc36ee6 Phoenix <phoenix@localhost> 1797487042 +0300	commit: Day 64 exercise 4: magic byte signature check
+c77dccdec19e8c419fb3c709327b4c638dc36ee6 1dab0ea0204c5acfa83cc7c1c4529f763629801d Phoenix <phoenix@localhost> 1797487042 +0300	commit: Day 64 exercise 5: document stream rewind
+1dab0ea0204c5acfa83cc7c1c4529f763629801d e6b282ced634fabf99f17d1f6c05e44843d48df3 Phoenix <phoenix@localhost> 1797487042 +0300	commit: Day 64 exercise 6: GUID filename and 201 location
+e6b282ced634fabf99f17d1f6c05e44843d48df3 ef707f206dc206b3d29a1fe24c191e20c8a2da47 Phoenix <phoenix@localhost> 1797487042 +0300	commit: Day 64 exercise 7: photo reads and confirmation pair
+ef707f206dc206b3d29a1fe24c191e20c8a2da47 c72ba0a5149d04ee132865b35619701ccfe9b3c4 Phoenix <phoenix@localhost> 1797487042 +0300	commit: Day 64 exercise 8: replacement deletes old file
+c72ba0a5149d04ee132865b35619701ccfe9b3c4 9a488db7d07a69b58b27157436a808d7db521fa8 Phoenix <phoenix@localhost> 1797487043 +0300	commit: Day 64 capstone: two upload flows complete
+9a488db7d07a69b58b27157436a808d7db521fa8 eddbad6fbcf6c0adfa345a7f9878c866310d8521 Phoenix <phoenix@localhost> 1797487131 +0300	commit: Day 65 exercise 1: notification matrix
+eddbad6fbcf6c0adfa345a7f9878c866310d8521 ce39b617f38768bd8fd01e063d221c567b55edd9 Phoenix <phoenix@localhost> 1797487132 +0300	commit: Day 65 exercise 2: email sender with file outbox
+ce39b617f38768bd8fd01e063d221c567b55edd9 df94921443cfe3a0543064cb6b252a2d63130e28 Phoenix <phoenix@localhost> 1797487132 +0300	commit: Day 65 exercise 3: order confirmed templates
+df94921443cfe3a0543064cb6b252a2d63130e28 daa3be6bec6c5d9dfc96c13804b00f4cf3072f1e Phoenix <phoenix@localhost> 1797487132 +0300	commit: Day 65 exercise 4: HTML encode template values
+daa3be6bec6c5d9dfc96c13804b00f4cf3072f1e e3f0733279a4e65190b601702a5ff694e9518b04 Phoenix <phoenix@localhost> 1797487132 +0300	commit: Day 65 exercise 5: ETB and Addis time formatting
+e3f0733279a4e65190b601702a5ff694e9518b04 9fe0b7a9da216639a8ffe9f6af9fca90007fce6b Phoenix <phoenix@localhost> 1797487132 +0300	commit: Day 65 exercise 6: retry backoff and idempotency
+9fe0b7a9da216639a8ffe9f6af9fca90007fce6b 7087c7987c3cd68f92e6986a7fdcf63128c825a8 Phoenix <phoenix@localhost> 1797487132 +0300	commit: Day 65 exercise 7: order events handled outside service
+7087c7987c3cd68f92e6986a7fdcf63128c825a8 da5bd89716fcacf30aebce92baa999441d53ae02 Phoenix <phoenix@localhost> 1797487132 +0300	commit: Day 65 exercise 8: SMS body and character count
+da5bd89716fcacf30aebce92baa999441d53ae02 ff5a5656bc62e59778610c77bd237d7f94c193ac Phoenix <phoenix@localhost> 1797487132 +0300	commit: Day 65 capstone: event driven notifications
+ff5a5656bc62e59778610c77bd237d7f94c193ac 33a1e82ffaf85c930c42021e9f2c3c15cc622d9d Phoenix <phoenix@localhost> 1797496372 +0300	commit: Day 66 exercise 1: authorized SignalR order hub
+33a1e82ffaf85c930c42021e9f2c3c15cc622d9d fc749e9b54d7f74faceedcbe1c3e7194db5bbe7d Phoenix <phoenix@localhost> 1797496373 +0300	commit: Day 66 exercise 2: hub token from query string
+fc749e9b54d7f74faceedcbe1c3e7194db5bbe7d c0485c904595d220641667cba671795323d3b647 Phoenix <phoenix@localhost> 1797496373 +0300	commit: Day 66 exercise 3: watch group and status push
+c0485c904595d220641667cba671795323d3b647 38115a8229df8f3e1aa88850fa6c5496dbc52c0b Phoenix <phoenix@localhost> 1797496373 +0300	commit: Day 66 exercise 4: frontend hub client
+38115a8229df8f3e1aa88850fa6c5496dbc52c0b a9b9b66ba76028d6f7e475ce08335f7b9e7e27f9 Phoenix <phoenix@localhost> 1797496373 +0300	commit: Day 66 exercise 5: authorize group membership
+a9b9b66ba76028d6f7e475ce08335f7b9e7e27f9 0c3bd5fa79baad2134253d1af0187a087c950d7e Phoenix <phoenix@localhost> 1797496373 +0300	commit: Day 66 exercise 6: reconnect re-joins group
+0c3bd5fa79baad2134253d1af0187a087c950d7e 9be4b0427cbd66933056bca5caf4d179d288e3be Phoenix <phoenix@localhost> 1797496373 +0300	commit: Day 66 exercise 7: refetch state after reconnect
+9be4b0427cbd66933056bca5caf4d179d288e3be 81de138b22e4d997d73949ff5cf27d70c8657052 Phoenix <phoenix@localhost> 1797496373 +0300	commit: Day 66 exercise 8: scale out and the backplane
+81de138b22e4d997d73949ff5cf27d70c8657052 a51040fc8102de9fee3fe1e75000efdbfeb9ccea Phoenix <phoenix@localhost> 1797496373 +0300	commit: Day 66 capstone: live order status hub
+a51040fc8102de9fee3fe1e75000efdbfeb9ccea 76f4958ed65e3bdd90bc58986800c3a722cfd778 Phoenix <phoenix@localhost> 1797752168 +0300	commit: Day 67 exercise 1: complaints endpoint stores first
+76f4958ed65e3bdd90bc58986800c3a722cfd778 5136507ec89be7cda5684adaf8d0895bfda1585d Phoenix <phoenix@localhost> 1797752168 +0300	commit: Day 67 exercise 2: IAiClient typed http client
+5136507ec89be7cda5684adaf8d0895bfda1585d a61338f48f607f502d65b044dd2403b8e3db6e27 Phoenix <phoenix@localhost> 1797752168 +0300	commit: Day 67 exercise 3: classification system prompt
+a61338f48f607f502d65b044dd2403b8e3db6e27 dbe74446ac72ce812035ca89e8de31a66ee73e58 Phoenix <phoenix@localhost> 1797752168 +0300	commit: Day 67 exercise 4: validate model output
+dbe74446ac72ce812035ca89e8de31a66ee73e58 1750d32e6020e5d67ff5c61127cb3076a4ab1a41 Phoenix <phoenix@localhost> 1797752168 +0300	commit: Day 67 exercise 5: hostile complaint handling
+1750d32e6020e5d67ff5c61127cb3076a4ab1a41 11ef4ace3f6c0a2030fa01bcfc77e5bca8860189 Phoenix <phoenix@localhost> 1797752168 +0300	commit: Day 67 exercise 6: cache by content hash
+11ef4ace3f6c0a2030fa01bcfc77e5bca8860189 164768347dc4908769a9a395cbcbfe3a9a95e53a Phoenix <phoenix@localhost> 1797752168 +0300	commit: Day 67 exercise 7: feature flag fake client
+164768347dc4908769a9a395cbcbfe3a9a95e53a ad5ecfcaa48318ea65d64d4ba6e1b930318d039e Phoenix <phoenix@localhost> 1797752168 +0300	commit: Day 67 exercise 8: strip phone numbers
+ad5ecfcaa48318ea65d64d4ba6e1b930318d039e 5966c8f8a2f97458b7368f69d13ed5b018ca1608 Phoenix <phoenix@localhost> 1797752168 +0300	commit: Day 67 capstone: complaint classification feature
+5966c8f8a2f97458b7368f69d13ed5b018ca1608 3e9ddfd9961cb623e18e7e4359e146f15354f810 Phoenix <phoenix@localhost> 1797752258 +0300	commit: Day 68 exercise 1: job map
+3e9ddfd9961cb623e18e7e4359e146f15354f810 8a6f55afdaad432f140d602827c38046997e0558 Phoenix <phoenix@localhost> 1797752258 +0300	commit: Day 68 exercise 2: bounded job queue and worker
+8a6f55afdaad432f140d602827c38046997e0558 c4f77e946b4a203c50b722b70068c767b2d6ea1f Phoenix <phoenix@localhost> 1797752259 +0300	commit: Day 68 exercise 3: scope per job in worker
+c4f77e946b4a203c50b722b70068c767b2d6ea1f 1ea63b547b17bd4512c5cba154d5871ee2537b60 Phoenix <phoenix@localhost> 1797752259 +0300	commit: Day 68 exercise 4: notifications off request path
+1ea63b547b17bd4512c5cba154d5871ee2537b60 eb559432cde1d089f6ff7239313c9ab70d0c6756 Phoenix <phoenix@localhost> 1797752259 +0300	commit: Day 68 exercise 5: sweeper and daily digest
+eb559432cde1d089f6ff7239313c9ab70d0c6756 3e6c240209cdee248c63add02eed7bd8dc41fb9b Phoenix <phoenix@localhost> 1797752259 +0300	commit: Day 68 exercise 6: interlocked singleton counter
+3e6c240209cdee248c63add02eed7bd8dc41fb9b 601e95774a14217c3765f2b1c905a0cc9cb14c76 Phoenix <phoenix@localhost> 1797752259 +0300	commit: Day 68 exercise 7: no Result or Wait blocking
+601e95774a14217c3765f2b1c905a0cc9cb14c76 705dfd136cbd304779536ed945b566a3ca3ecad5 Phoenix <phoenix@localhost> 1797752259 +0300	commit: Day 68 exercise 8: jobs carry stopping token
+705dfd136cbd304779536ed945b566a3ca3ecad5 87b1ec86874e15fd30c0e5f1fa212307b4d9d41f Phoenix <phoenix@localhost> 1797752259 +0300	commit: Day 68 capstone: background job system
+87b1ec86874e15fd30c0e5f1fa212307b4d9d41f 1f65e30589400ad3e4e4b6b246ca8da9ab19fdfc Phoenix <phoenix@localhost> 1797752260 +0300	commit: Day 69 exercise 1: postman collection folders
+1f65e30589400ad3e4e4b6b246ca8da9ab19fdfc 2860105abac0e9ae7bcb232298d691c23302c073 Phoenix <phoenix@localhost> 1797752260 +0300	commit: Day 69 exercise 2: environment template no secrets
+2860105abac0e9ae7bcb232298d691c23302c073 91ffd43dc4107f7c0bcd4a6ea77d0b3c438fc31e Phoenix <phoenix@localhost> 1797752260 +0300	commit: Day 69 exercise 3: unique customer setup
+91ffd43dc4107f7c0bcd4a6ea77d0b3c438fc31e 95aef489cc47ffccb255702fcf0d453e7dd1ca4f Phoenix <phoenix@localhost> 1797752260 +0300	commit: Day 69 exercise 4: twelve regression scenarios
+95aef489cc47ffccb255702fcf0d453e7dd1ca4f db6cbe3a5c6fe9393a28d61935ed7cb40dbab8fd Phoenix <phoenix@localhost> 1797752260 +0300	commit: Day 69 exercise 5: schema additionalProperties false
+db6cbe3a5c6fe9393a28d61935ed7cb40dbab8fd 17ab07b715f03ce625fd5abdc65b4f9d4e77e26c Phoenix <phoenix@localhost> 1797752260 +0300	commit: Day 69 exercise 6: cross account 403 test
+17ab07b715f03ce625fd5abdc65b4f9d4e77e26c ee471f81529db67434c04f5b697476a2915da19a Phoenix <phoenix@localhost> 1797752261 +0300	commit: Day 69 exercise 7: suite passes twice design
+ee471f81529db67434c04f5b697476a2915da19a 5ce4607f1589839fc7f4f768a042e46f1c72f978 Phoenix <phoenix@localhost> 1797752261 +0300	commit: Day 69 exercise 8: report placeholder and run command
+5ce4607f1589839fc7f4f768a042e46f1c72f978 b8553a5e60c3752f42709fc47e160a1bcfcb1605 Phoenix <phoenix@localhost> 1797752261 +0300	commit: Day 69 capstone: regression suite committed
+b8553a5e60c3752f42709fc47e160a1bcfcb1605 d97dc3b2c14c28b9f091c4f4e0754cc18e9b689e Phoenix <phoenix@localhost> 1797752261 +0300	commit: Day 70 exercise 1: completeness audit
+d97dc3b2c14c28b9f091c4f4e0754cc18e9b689e 1a5ec035e62f935f0d04a3fd3c40852104cbe68d Phoenix <phoenix@localhost> 1797752261 +0300	commit: Day 70 exercise 2: triage gaps by band
+1a5ec035e62f935f0d04a3fd3c40852104cbe68d d42410a792d7a7c76e5eb0e768b3a7b0640c9bc8 Phoenix <phoenix@localhost> 1797752261 +0300	commit: Day 70 exercise 3: pipeline order verified
+d42410a792d7a7c76e5eb0e768b3a7b0640c9bc8 13da58a47690798306c09fd3ee6718d0051750c1 Phoenix <phoenix@localhost> 1797752261 +0300	commit: Day 70 exercise 4: five downstream effects
+13da58a47690798306c09fd3ee6718d0051750c1 94f1f7dff7e3f6770596e025056cea08cfab061a Phoenix <phoenix@localhost> 1797752262 +0300	commit: Day 70 exercise 5: validate options and container
+94f1f7dff7e3f6770596e025056cea08cfab061a 0cf9e46ffcc0b7565b3bd37d54160aa358e200c0 Phoenix <phoenix@localhost> 1797752262 +0300	commit: Day 70 exercise 6: failure drill recorded
+0cf9e46ffcc0b7565b3bd37d54160aa358e200c0 a7fffe8a29ec473f714493892daa6a2e7e40a564 Phoenix <phoenix@localhost> 1797752262 +0300	commit: Day 70 exercise 7: degradation matrix
+a7fffe8a29ec473f714493892daa6a2e7e40a564 ee424642b06ddfce0e6a3bb8ac0beebd03896465 Phoenix <phoenix@localhost> 1797752262 +0300	commit: Day 70 exercise 8: fresh clone check
+ee424642b06ddfce0e6a3bb8ac0beebd03896465 acd9b30ff3edf8be1453e64cdfa090b9c0e15a45 Phoenix <phoenix@localhost> 1797752262 +0300	commit: Day 70 capstone: integration audit and hardening
